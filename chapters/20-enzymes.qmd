@@ -1,0 +1,237 @@
+# Enzymes {#sec-enzymes}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- explain catalysis as a modification of the free-energy landscape;
+- derive Michaelis–Menten kinetics and its reversible (Haldane) form;
+- analyse inhibition with binding polynomials;
+- relate enzymatic flux to affinity and dissipation;
+- interpret single-enzyme turnover statistics.
+
+:::
+
+<!-- objectives:end -->
+
+Enzymes accelerate reactions by factors of up to $10^{17}$ while leaving their equilibria untouched. They make metabolism fast enough to sustain life and are the main targets of its regulation. This chapter brings the whole toolkit of the book to bear on enzyme catalysis: landscapes explain how enzymes work, deterministic kinetics gives the Michaelis–Menten and Haldane relations, thermodynamics fixes the direction and the dissipation, and stochastic kinetics describes single enzyme molecules turning over one substrate at a time.
+
+## How enzymes work: the landscape view
+
+On the free-energy landscape of @sec-macromolecules, an uncatalysed reaction $S\to P$ has a single high barrier. The enzyme provides an alternative path, $E+S\rightleftharpoons ES\rightleftharpoons EP\rightleftharpoons E+P$, whose barriers are lower. The minima $E+S$ and $E+P$ have the same relative height as $S$ and $P$ in the uncatalysed reaction, because the enzyme is regenerated unchanged. Hence:
+
+1. **Enzymes do not change equilibria.** The ratio of forward to backward overall rates is fixed by $\mu_S - \mu_P$ (detailed balance), not by the enzyme.
+2. **Enzymes accelerate both directions equally**, by lowering the barriers of the catalysed path. By transition-state theory, a rate enhancement of $10^{10}$ corresponds to lowering $\Delta G^\ddagger$ by $RT\ln10^{10}\approx57$ kJ mol$^{-1}$.
+3. **Catalysis requires binding the transition state more tightly than the substrate.** If the enzyme bound $S$ and the transition state equally, both minimum and saddle would drop together and the barrier from $ES$ would be unchanged. Tight substrate binding without transition-state stabilization *slows* catalysis by creating a deep $ES$ trap. This is Pauling's principle, and it underlies the design of transition-state analogue inhibitors.
+
+![Free-energy profiles of an uncatalysed reaction (dashed) and its enzymatic pathway (solid). The enzyme lowers the barriers but leaves the free energies of the end states, and hence the equilibrium constant, unchanged.](../figures/ch20-landscape){#fig-ch20-landscape width=85%}
+
+## Michaelis–Menten kinetics
+
+### The irreversible scheme
+
+For $E + S\underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}ES\xrightarrow{k_{\mathrm{cat}}}E+P$ with substrate in excess, the quasi-steady-state reduction of @sec-timescales gives
+$$
+v = \frac{k_{\mathrm{cat}}e_T\,s}{K_M + s},\qquad K_M = \frac{k_{-1}+k_{\mathrm{cat}}}{k_1},
+$$ {#eq-mm}
+where $s$ is the substrate concentration and $e_T$ the total enzyme concentration. The parameters have direct meanings:
+
+- $k_{\mathrm{cat}}$ (turnover number): maximal number of catalytic events per enzyme per unit time, reached at saturating substrate.
+- $K_M$: the substrate concentration giving half-maximal rate. It equals the dissociation constant $K_S = k_{-1}/k_1$ only if $k_{\mathrm{cat}}\ll k_{-1}$.
+- $k_{\mathrm{cat}}/K_M$ (**specificity constant**): the effective second-order rate constant at low substrate, $v\approx(k_{\mathrm{cat}}/K_M)e_Ts$. It cannot exceed the diffusion limit, $\sim10^8$–$10^9$ M$^{-1}$s$^{-1}$ (@sec-kinetics). When two substrates compete for one enzyme, the ratio of their specificity constants is the ratio of their rates at equal concentrations.
+
+The Michaelis–Menten function is formally a Langmuir isotherm (@sec-binding): $v/V_{\mathrm{max}}$ is the fraction of enzyme in the $ES$ state.
+
+### Reversible Michaelis–Menten and the Haldane relation
+
+All reactions are reversible. For $E+S\rightleftharpoons ES\rightleftharpoons E+P$ with all steps reversible, the steady-state rate is
+$$
+v = \frac{\dfrac{V_{\mathrm{f}}}{K_S^M}s - \dfrac{V_{\mathrm{r}}}{K_P^M}p}{1 + \dfrac{s}{K_S^M} + \dfrac{p}{K_P^M}},
+$$ {#eq-reversible-mm}
+where $V_{\mathrm{f}}$, $V_{\mathrm{r}}$ are the maximal forward and reverse rates and $K_S^M$, $K_P^M$ the Michaelis constants for substrate and product. At equilibrium $v=0$, which gives the **Haldane relation**
+$$
+K_{\mathrm{eq}} = \frac{\bar p}{\bar s} = \frac{V_{\mathrm{f}}K_P^M}{V_{\mathrm{r}}K_S^M}.
+$$ {#eq-haldane}
+Kinetic parameters are not independent: they are constrained by thermodynamics. An enzyme cannot be "good in the forward direction" without being proportionally good in the reverse direction, unless it also binds product less tightly. This is detailed balance applied to a composite mechanism.
+
+The numerator of @eq-reversible-mm can be rewritten with $\mathcal A = -\Delta_{\mathrm{r}}G = RT\ln(K_{\mathrm{eq}}s/p)$ as
+$$
+v = v_+\left(1 - e^{-\mathcal A/RT}\right),\qquad v_+ = \frac{V_{\mathrm{f}}s/K_S^M}{1 + s/K_S^M + p/K_P^M}.
+$$ {#eq-enzyme-flux-force}
+This is the flux–force relation for an enzyme. **Thermodynamics fixes the fraction of the forward flux that survives as net flux.** For an enzyme operating at $\mathcal A = RT$, only 63 % of its catalytic activity produces net product; at $\mathcal A = 0.1RT$, only 10 %. Near-equilibrium enzymes are inefficient in this sense. A metabolic pathway that must carry a high flux with little enzyme concentrates its driving force on a few steps, which then become the natural control points.
+
+![Reversible Michaelis–Menten kinetics with $K_{\mathrm{eq}} = 10$ and the reverse parameters fixed by the Haldane relation. With product present, the net rate changes sign at $s = p/K_{\mathrm{eq}}$ (dots), where the reaction is at equilibrium, whatever the enzyme's kinetic constants.](../figures/ch20-reversible-mm){#fig-ch20-reversible-mm width=85%}
+
+## Inhibition and the binding polynomial
+
+Inhibitors are ligands, and the binding polynomials of @sec-binding give their effects at once. With rapid binding equilibria:
+
+- **Competitive inhibitor** $I$ binds free $E$ only (dissociation constant $K_I$): the enzyme's binding polynomial is $1 + s/K_S + i/K_I$, so $K_M^{\mathrm{app}} = K_M(1+i/K_I)$ and $V_{\mathrm{max}}$ is unchanged.
+- **Uncompetitive inhibitor** binds $ES$ only: $V_{\mathrm{max}}^{\mathrm{app}} = V_{\mathrm{max}}/(1+i/K_I')$ and $K_M^{\mathrm{app}} = K_M/(1+i/K_I')$.
+- **Mixed inhibitor** binds $E$ (dissociation constant $K_I$) and $ES$ ($K_I'$). Free enzyme is distributed over $E$ and $EI$, so its weight is multiplied by $1+i/K_I$; the complex is distributed over $ES$ and $ESI$, so its weight is multiplied by $1+i/K_I'$. Only $ES$ turns over, which gives
+$$
+v = \frac{V_{\mathrm{max}}\,s}{K_M\left(1+\dfrac{i}{K_I}\right) + s\left(1+\dfrac{i}{K_I'}\right)},\qquad
+V_{\mathrm{max}}^{\mathrm{app}} = \frac{V_{\mathrm{max}}}{1+i/K_I'},\quad K_M^{\mathrm{app}} = K_M\frac{1+i/K_I}{1+i/K_I'} .
+$$ {#eq-mixed-inhibition}
+Competitive ($K_I'\to\infty$) and uncompetitive ($K_I\to\infty$) inhibition are its limits. The special case $K_I = K_I'$, **noncompetitive** inhibition, lowers $V_{\mathrm{max}}$ and leaves $K_M$ unchanged: the inhibitor simply removes a fixed fraction of enzyme from service. In a double-reciprocal plot ($1/v$ against $1/s$), competitive inhibitors change the slope, uncompetitive ones the intercept, and mixed ones both, with lines that cross to the left of the $1/v$ axis.
+
+Allosteric enzymes, with several catalytic subunits and effector sites, are described by MWC-type binding polynomials, with catalysis occurring preferentially in the R state. Their sigmoidal rate laws give metabolic pathways switch-like responses to effectors.
+
+![Michaelis–Menten kinetics with and without inhibitors. A competitive inhibitor raises the apparent $K_M$ but not $V_{\mathrm{max}}$; an uncompetitive inhibitor lowers both.](../figures/ch20-inhibition){#fig-ch20-inhibition width=85%}
+
+## Two-substrate reactions
+
+Most enzymes have two substrates: kinases bind ATP and an acceptor, dehydrogenases bind NAD$^+$ and a reduced substrate, aminotransferases exchange an amino group between two partners. For $A + B\rightleftharpoons P + Q$, the mechanisms fall into two families, which differ in whether all substrates are bound at the same time.
+
+**Sequential mechanisms** form a ternary complex $EAB$ before any product leaves. Binding may be *ordered* ($A$ must bind first) or *random*. Under rapid-equilibrium binding with $A$ binding first (dissociation constant $K_{iA}$) and then $B$ ($K_B$), the occupancy of the productive complex follows from the binding polynomial $1 + a/K_{iA} + ab/(K_{iA}K_B)$. The initial rate is
+$$
+v = \frac{V_{\mathrm{max}}\,ab}{K_{iA}K_B + K_Ba + ab}.
+$$
+The general steady-state treatment adds a term in $b$ alone and gives the standard form
+$$
+v = \frac{V_{\mathrm{max}}\,ab}{K_{iA}K_B + K_Ba + K_Ab + ab},
+$$ {#eq-bisubstrate-sequential}
+in which $K_A$ and $K_B$ are the Michaelis constants for each substrate at saturating levels of the other, and $K_{iA}$ is the dissociation constant of $EA$. Random rapid-equilibrium binding gives the same form, with the thermodynamic box constraint $K_{iA}K_B = K_AK_{iB}$ of @sec-binding.
+
+**Ping-pong mechanisms** release the first product before the second substrate binds. The enzyme shuttles between two forms, $E$ and a modified $F$ (for aminotransferases, the pyridoxamine form):
+$$
+E + A\rightleftharpoons EA\rightleftharpoons F + P,\qquad F + B\rightleftharpoons FB\rightleftharpoons E + Q .
+$$
+Because no complex contains both substrates, there is no product $K_{iA}K_B$ in the denominator:
+$$
+v = \frac{V_{\mathrm{max}}\,ab}{K_Ba + K_Ab + ab}.
+$$ {#eq-pingpong}
+
+**Diagnosis.** At fixed $b$, a plot of $1/v$ against $1/a$ is a straight line with slope $(K_A + K_{iA}K_B/b)/V_{\mathrm{max}}$ for the sequential mechanism, and $K_A/V_{\mathrm{max}}$ for ping-pong. Varying $b$ therefore gives a family of lines that **intersect** for sequential mechanisms and are **parallel** for ping-pong ones. Product inhibition patterns and isotope exchange then distinguish ordered from random binding. Each mechanism has its own Haldane relations linking $K_{\mathrm{eq}}$ to the kinetic constants, by the same detailed-balance argument as for one substrate.
+
+![Double-reciprocal plots of initial rates against the concentration $a$ of the first substrate, at three concentrations $b$ of the second. Sequential mechanisms (@eq-bisubstrate-sequential, here with $K_{iA} = K_A = K_B$) give lines that intersect; ping-pong mechanisms (@eq-pingpong) give parallel lines.](../figures/ch20-bisubstrate){#fig-ch20-bisubstrate width=85%}
+
+## Dependence on pH and temperature
+
+**pH.** Catalysis usually requires particular protonation states of active-site groups. If only the form $EH$ of the free enzyme binds substrate productively, with acid dissociation constants $K_1$ (for $EH_2^+\rightleftharpoons EH + H^+$) and $K_2$ (for $EH\rightleftharpoons E^- + H^+$), then the fraction of enzyme in the active form is $1/(1 + h/K_1 + K_2/h)$, with $h = [\mathrm H^+]$, and
+$$
+\frac{k_{\mathrm{cat}}}{K_M}(h) = \frac{(k_{\mathrm{cat}}/K_M)_{\mathrm{max}}}{1 + h/K_1 + K_2/h}.
+$$
+On a plot of $\log(k_{\mathrm{cat}}/K_M)$ against pH, this bell-shaped curve has limiting slopes $+1$ and $-1$ that meet at the p$K_a$ values of the **free enzyme** (or free substrate). The same analysis applied to $k_{\mathrm{cat}}$ reports the p$K_a$ values in the **enzyme–substrate complex**. Both are often shifted from their solution values by the electrostatic effects of @sec-interacting; for example, the catalytic glutamate of lysozyme has a p$K_a$ near 6, about 2 units above that of a free glutamate side chain.
+
+**Temperature.** By transition-state theory (@sec-kinetics), $k_{\mathrm{cat}} = (k_{\mathrm{B}}T/h)\,e^{\Delta S^\ddagger/R}e^{-\Delta H^\ddagger/RT}$, which rises with temperature. The enzyme is also folded only with probability $f_N(T) = 1/(1+e^{-\Delta G_{\mathrm{unf}}(T)/RT})$ (@sec-macromolecules). The observed activity, roughly $k_{\mathrm{cat}}(T)f_N(T)$, therefore has an **optimum** a few degrees below the melting temperature, and the optimum depends on the assay time when unfolding is irreversible. Enzymes from cold-adapted organisms typically have lower $\Delta H^\ddagger$ and less stable folds than their thermophilic homologues: activity and stability trade off.
+
+## Metabolic control analysis
+
+Which enzyme controls the flux through a pathway? The intuitive notion of a single "rate-limiting step" is replaced by a quantitative one. Let $J$ be the steady-state flux of a pathway and $e_i$ the concentration of enzyme $i$. The **flux control coefficient** of enzyme $i$ is
+$$
+C^J_i = \frac{\partial\ln J}{\partial\ln e_i},
+$$
+the fractional change in flux per fractional change in enzyme. The **elasticity** of the rate $v_i$ with respect to a metabolite $x$ is $\varepsilon^i_x = \partial\ln v_i/\partial\ln x$, a local, single-enzyme property.
+
+**Summation theorem.** If every rate is proportional to its enzyme concentration, $v_i = e_if_i(\mathbf x)$, then multiplying *all* enzyme concentrations by the same factor $\lambda$ multiplies all rates by $\lambda$ and leaves the steady-state metabolite concentrations unchanged. The flux becomes $\lambda J$, and Euler's theorem for homogeneous functions (@sec-math) gives
+$$
+\sum_iC^J_i = 1 .
+$$ {#eq-mca-summation}
+Control is shared: if one enzyme has high control, the others must have little.
+
+**Connectivity theorem.** Perturb one intermediate $x$ by changing two enzymes in such a way that their effects on $x$ cancel; the flux is then unchanged. Working this through gives
+$$
+\sum_iC^J_i\,\varepsilon^i_x = 0
+$$ {#eq-mca-connectivity}
+for every intermediate $x$. For a two-step pathway $S\xrightarrow{1}X\xrightarrow{2}P$, the two theorems give
+$$
+C^J_1 = \frac{\varepsilon^2_x}{\varepsilon^2_x - \varepsilon^1_x},\qquad C^J_2 = \frac{-\varepsilon^1_x}{\varepsilon^2_x - \varepsilon^1_x},
+$$
+where $\varepsilon^1_x<0$ (product inhibition and the reverse reaction of step 1) and $\varepsilon^2_x>0$.
+
+**The thermodynamic link.** For an enzyme with flux $v = v_+(1-e^{-\mathcal A/RT})$ (@eq-enzyme-flux-force), the elasticity towards its product contains the term $-v_-/v = -1/(e^{\mathcal A/RT}-1)$, which diverges as $\mathcal A\to0$. **Near-equilibrium enzymes are extremely sensitive to their products**, so by the connectivity theorem they have little control over the flux, however slow they are in isolation. Flux control therefore concentrates on steps far from equilibrium, which is the quantitative version of the remark in @sec-ness that regulated steps are those that dissipate most of the free energy.
+
+## Thermodynamics of enzymatic flux
+
+Each turnover converts one $S$ into one $P$ and dissipates the affinity $\mathcal A = \mu_S - \mu_P$. At steady state the rate of free-energy dissipation per unit volume is
+$$
+T\sigma = v\,\mathcal A\ \ge0 .
+$$
+Increasing enzyme concentration or substrate concentration speeds up the reaction and increases dissipation proportionally. The only way to run an enzymatic reaction reversibly is at zero net rate. If the enzyme's binding step is at equilibrium (rapid-equilibrium regime), it dissipates nothing, and all dissipation occurs in the catalytic and product-release steps (@sec-timescales).
+
+**Coupled enzymes.** When an enzyme couples two reactions (hexokinase couples ATP hydrolysis to glucose phosphorylation, @sec-chem-eq), the relevant affinity is that of the overall coupled reaction. The enzyme's mechanism must prevent the exergonic reaction from proceeding alone ("slippage"). The degree of coupling of @sec-lit quantifies how well it succeeds, and uncoupled turnover appears thermodynamically as wasted dissipation.
+
+## Single-enzyme kinetics
+
+With fluorogenic substrates, the turnovers of an individual enzyme molecule can be observed one by one. Each turnover is a stochastic event. Consider the scheme $E+S\rightleftharpoons ES\to E+P$ at constant $s$. It is a Markov process on two enzyme states, $E$ (exit propensity $k_1s$) and $ES$ (exit propensities $k_{-1}$ back to $E$ and $k_{\mathrm{cat}}$ forward to $E+P$). Let $\tau$ be the waiting time between consecutive product releases.
+
+**Mean waiting time.** Starting in $E$, the enzyme waits on average $1/k_1s$ to bind, then in $ES$ for $1/(k_{-1}+k_{\mathrm{cat}})$, after which it completes with probability $\pi = k_{\mathrm{cat}}/(k_{-1}+k_{\mathrm{cat}})$ or returns to $E$. The number of binding attempts before success is geometric with mean $1/\pi$, so
+$$
+\langle\tau\rangle = \frac1\pi\left(\frac{1}{k_1s} + \frac{1}{k_{-1}+k_{\mathrm{cat}}}\right) = \frac{1}{k_{\mathrm{cat}}} + \frac{K_M}{k_{\mathrm{cat}}s} .
+$$
+Hence
+$$
+\frac{1}{\langle\tau\rangle} = \frac{k_{\mathrm{cat}}s}{K_M + s},
+$$ {#eq-single-molecule-mm}
+the **single-molecule Michaelis–Menten equation**. The ensemble rate law holds for a single enzyme as a statement about the mean turnover time, even though individual waiting times are random.
+
+**Beyond the mean.** The full waiting-time distribution is a difference of two exponentials (it has a rising phase, because at least two steps are required), and its relative variance, the **randomness parameter** $r = \operatorname{Var}(\tau)/\langle\tau\rangle^2$, lies between $1/2$ and $1$ for this scheme. More generally, $1/r$ gives a lower bound on the number of rate-limiting steps in a turnover cycle. Single-molecule experiments have also revealed **dynamic disorder**: the catalytic rate of a single enzyme fluctuates slowly as the enzyme visits different conformational substates, a direct manifestation of its rugged landscape. The thermodynamic uncertainty relation (@sec-stoch-thermo) provides a complementary bound: for an enzyme turning over $n$ times with affinity $\mathcal A$ per turnover, the relative variance of the number of products is at least $2RT/(n\mathcal A)$ (molar units).
+
+**Noise in product formation.** For an ensemble of $n_T$ enzymes at constant substrate, product formation is, to a first approximation, a Poisson process with rate $n_Tk_{\mathrm{cat}}s/(K_M+s)$ (@sec-timescales). Downstream molecules inherit this noise, which is the starting point for the analysis of noise in metabolic and signalling networks.
+
+![Distribution of waiting times between product releases of a single enzyme ($k_1s = 2$, $k_{-1} = 1$, $k_{\mathrm{cat}} = 3$). The rising phase at short times reveals that at least two steps are required per turnover. The randomness parameter $r<1$ reflects the same fact.](../figures/ch20-single-molecule){#fig-ch20-single-molecule width=85%}
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: Flux control in a two-enzyme pathway
+
+In the two-step pathway $S\xrightarrow{1}X\xrightarrow{2}P$, suppose enzyme 1 operates close to equilibrium with $\mathcal A_1 = 0.1RT$, and its rate law is otherwise linear in the metabolites, so that its elasticity towards $X$ is $\varepsilon^1_x = -1/(e^{0.1}-1) = -9.5$. Enzyme 2 is far from equilibrium and first order in $X$: $\varepsilon^2_x = 1$. By the summation and connectivity theorems,
+$$
+C^J_1 = \frac{1}{1+9.5} = 0.095,\qquad C^J_2 = \frac{9.5}{1+9.5} = 0.905 .
+$$
+Doubling enzyme 1 would raise the flux by only about 7 % ($2^{0.095} = 1.07$), while doubling enzyme 2 would nearly double it. A drug or a mutation that halves the activity of a near-equilibrium enzyme can therefore have almost no effect on the pathway, a common observation in metabolic engineering.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- Enzymes lower barriers by stabilizing transition states; they leave equilibria unchanged.
+- Michaelis–Menten kinetics follows from quasi-steady-state reduction; $k_{\mathrm{cat}}$, $K_M$ and $k_{\mathrm{cat}}/K_M$ have clear meanings, and the specificity constant is limited by diffusion.
+- The Haldane relation links kinetic parameters to the equilibrium constant; the net flux is $v_+(1-e^{-\mathcal A/RT})$.
+- Inhibition and allostery follow from binding polynomials; mixed inhibition interpolates between competitive and uncompetitive.
+- Two-substrate enzymes are sequential (ternary complex) or ping-pong (modified enzyme); double-reciprocal plots distinguish them.
+- pH profiles report p$K_a$ values of the free enzyme ($k_{\mathrm{cat}}/K_M$) and of the complex ($k_{\mathrm{cat}}$); temperature optima reflect activation and unfolding together.
+- Flux control coefficients sum to 1 and are linked to elasticities by the connectivity theorem; near-equilibrium enzymes have little control.
+- Dissipation is $v\mathcal A$; enzymes cannot be fast and reversible at once.
+- Single enzymes obey Michaelis–Menten for the mean waiting time; waiting-time statistics reveal the number of steps and conformational dynamics.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @CornishBowden2012: the standard text on enzyme kinetics.
+- @Fersht1999: catalytic mechanism and its energetics.
+- @Hill1977: enzyme cycles as free-energy transducers.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Derive @eq-reversible-mm for the scheme $E+S\rightleftharpoons ES\rightleftharpoons E+P$ and express $V_{\mathrm{f}}$, $V_{\mathrm{r}}$, $K_S^M$, $K_P^M$ in terms of the four rate constants. Verify the Haldane relation.
+2. Show that @eq-reversible-mm can be written as @eq-enzyme-flux-force.
+3. An enzyme with $k_{\mathrm{cat}} = 100$ s$^{-1}$ and $K_M = 50\ \mu$M operates at $s = 20\ \mu$M, $p = 200\ \mu$M, with $K_{\mathrm{eq}} = 20$. What fraction of its forward activity yields net flux?
+4. Compute the waiting-time distribution for the single-enzyme scheme of the text and show that $1/2\le r\le1$.
+5. Derive @eq-mixed-inhibition from the binding polynomials, and show that the double-reciprocal lines for different $i$ intersect at $1/s = -(1/K_M)(K_I/K_I')$.
+6. Sketch the free-energy landscape of $E+S\rightleftharpoons ES\rightleftharpoons EP\rightleftharpoons E+P$ for an enzyme that binds the substrate too tightly, and explain why its $k_{\mathrm{cat}}/K_M$ need not suffer while $k_{\mathrm{cat}}$ does.
+
+7. Derive @eq-pingpong by the King–Altman (or steady-state) method for the two-form ping-pong scheme, and show that the double-reciprocal plots are parallel.
+8. For the two-step pathway of the text with $\varepsilon^1_x = -4$ and $\varepsilon^2_x = 0.5$, compute $C^J_1$ and $C^J_2$. Then show that if step 1 is a mass-action reaction at $\mathcal A_1 = 0.2RT$, its product elasticity is at most $-1/(e^{0.2}-1)\approx-4.5$.
+9. A pH–rate profile of $k_{\mathrm{cat}}/K_M$ has limiting slopes $+1$ and $-1$ meeting at pH 4.6 and 8.1. Which groups might these be? What would you conclude if the $k_{\mathrm{cat}}$ profile showed only the 8.1 inflection?
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. Fit the reversible Michaelis–Menten equation to synthetic initial-rate data with product present, and check whether the fitted parameters satisfy the Haldane relation.
+2. [S] Simulate single-enzyme turnovers for the Michaelis–Menten scheme, compute the randomness parameter $r = \operatorname{Var}(\tau)/\langle\tau\rangle^2$, and show how it depends on substrate concentration.
+
+<!-- computational:end -->

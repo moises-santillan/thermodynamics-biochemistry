@@ -1,0 +1,247 @@
+# Markov processes and the master equation {#sec-markov}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- justify Markov descriptions of molecular events;
+- solve the two-state, Poisson and pure-decay processes;
+- use generating functions to solve linear master equations;
+- relate dwell-time distributions to the structure of a Markov model;
+- write the general master equation and state detailed balance for it.
+
+:::
+
+<!-- objectives:end -->
+
+::: {.callout-important}
+## Units in Parts V and VI
+
+Up to this point, energies have been molar ($RT$, kJ mol$^{-1}$) and amounts have been concentrations. Stochastic descriptions count individual molecules, so from here on:
+
+- **amounts** are copy numbers $n$, related to concentrations by $n = \Omega c$ with $\Omega = N_{\mathrm{A}}V$ (@sec-units);
+- **rates** are propensities per unit time for single events, related to rate constants as in @sec-units;
+- **energies** that refer to single molecules (a motor step, a trajectory's work, an entropy produced along one path) are given per molecule, in units of $k_{\mathrm{B}}T$ or pN nm; entropies along trajectories are in units of $k_{\mathrm{B}}$.
+
+Chemical potentials, affinities and reaction Gibbs energies are still molar whenever they refer to a bulk chemical reaction. The conversion is always $\epsilon/k_{\mathrm{B}}T = E/RT$; @tbl-energy-units collects the numbers. Each chapter that uses per-molecule energies says so at the start.
+
+:::
+
+Deterministic kinetics describes concentrations, which are averages over enormous numbers of molecules. Inside a cell, many species are present in tens or hundreds of copies, and some (a gene, a promoter, a single channel) in one or two. Their dynamics is intrinsically random: individual reaction events occur at unpredictable times, driven by thermal collisions. The appropriate mathematical language is that of **continuous-time Markov processes**, and their governing equation is the **master equation**. This chapter introduces both through the simplest examples, following @Santillan2014 (Chapters 3–4). Chapter 15 generalizes them to arbitrary reaction networks.
+
+## Why Markov?
+
+A molecule in solution undergoes about $10^{12}$–$10^{13}$ collisions per second with solvent molecules. Between two reactive events, which are separated by microseconds to hours, it loses all memory of its past apart from its current chemical state. The probability that a reaction occurs in the next small interval $\mathrm dt$ therefore depends only on the present state of the system, not on its history. This is the **Markov property**. Formally, a stochastic process $X(t)$ with discrete states is a continuous-time Markov chain if, for $\mathrm dt\to0$,
+$$
+\Pr\{X(t+\mathrm dt) = x'\mid X(t) = x,\ \text{history}\} = W(x'\leftarrow x)\,\mathrm dt + o(\mathrm dt),\qquad x'\ne x ,
+$$
+where $W(x'\leftarrow x)$ is the **transition rate** or **propensity** from $x$ to $x'$. The propensity is a probability per unit time.
+
+## The two-state process
+
+The simplest nontrivial example is a single molecule that switches between two states $A$ and $B$: a protein with two conformations, an ion channel that opens and closes, a promoter that is active or repressed, a receptor that is free or bound. Let the propensities be $\alpha$ ($A\to B$) and $\beta$ ($B\to A$).
+
+### Master equation
+
+Let $P_A(t)$ be the probability of being in $A$ at time $t$, and $P_B = 1-P_A$. In a short interval $\Delta t$, the molecule is found in $A$ at $t+\Delta t$ either because it was in $A$ and did not leave, or because it was in $B$ and jumped:
+$$
+P_A(t+\Delta t) = P_A(t)(1-\alpha\Delta t) + P_B(t)\beta\Delta t .
+$$
+Taking $\Delta t\to0$:
+$$
+\frac{\mathrm dP_A}{\mathrm dt} = -\alpha P_A + \beta(1-P_A).
+$$ {#eq-two-state-me}
+This is the **master equation** of the two-state process: a gain–loss balance for probability. Its solution is
+$$
+P_A(t) = \frac{\beta}{\alpha+\beta} + \left(P_A(0)-\frac{\beta}{\alpha+\beta}\right)e^{-(\alpha+\beta)t}.
+$$
+Whatever the initial condition, the probabilities relax exponentially, at rate $\alpha+\beta$, to the stationary values
+$$
+\bar P_A = \frac{\beta}{\alpha+\beta},\qquad \bar P_B = \frac{\alpha}{\alpha+\beta}.
+$$ {#eq-two-state-stationary}
+@eq-two-state-me has exactly the form of the deterministic rate equation for $A\rightleftharpoons B$ (@sec-kinetics), with rate constants replaced by propensities. That is not a coincidence, as we now show.
+
+### Many independent molecules
+
+Consider $n_T$ identical, independent molecules. The number $n$ in state $A$ is binomially distributed:
+$$
+P(n,t) = \binom{n_T}{n}P_A(t)^n\left(1-P_A(t)\right)^{n_T-n}.
+$$ {#eq-binomial-two-state}
+This is the solution of the master equation for $n$, whose gain–loss terms count the transitions that enter and leave the state with $n$ molecules in $A$:
+$$
+\frac{\mathrm dP(n,t)}{\mathrm dt} = \beta(n_T-n+1)P(n-1,t) + \alpha(n+1)P(n+1,t) - \left[\alpha n + \beta(n_T-n)\right]P(n,t).
+$$
+The mean and standard deviation are
+$$
+\langle n\rangle = n_TP_A(t),\qquad \sigma_n = \sqrt{n_TP_A(1-P_A)} .
+$$
+Two conclusions follow:
+
+1. **The mean obeys the deterministic rate equation.** $\langle n\rangle(t)$ is the solution of $\mathrm d\langle n\rangle/\mathrm dt = -\alpha\langle n\rangle + \beta(n_T-\langle n\rangle)$. Deterministic rate constants are single-molecule propensities, and chemical kinetics describes the *average* of the stochastic process.
+2. **Fluctuations shrink as $1/\sqrt{n_T}$.** The coefficient of variation is $\mathrm{CV} = \sigma_n/\langle n\rangle = \sqrt{(1-P_A)/(n_TP_A)}$. It is worth translating this into volumes. At 1 µM, a 1 mL cuvette holds about $6\times10^{14}$ molecules (CV of order $10^{-7}$, far below any measurement error); a eukaryotic cell of 2 pL holds about $10^6$ (CV of order $10^{-3}$); an *E. coli* cell of 1 fL holds about 600 (CV of order $5\%$); and a synaptic bouton or a dendritic spine, at $\sim$0.01–0.1 fL, holds only a handful. The same concentration therefore behaves deterministically in a test tube and stochastically in a bacterium. In the limit of a single molecule, the state is either 0 or 1 at every instant, and only the long-time average converges to $\bar P_A$.
+
+![Relaxation of $n_T$ molecules that all start in $B$ ($\alpha = 0.5$, $\beta = 2$). Each panel shows one Gillespie trajectory and the deterministic solution. The scatter shrinks as $1/\sqrt{n_T}$; the relaxation time $1/(\alpha+\beta) = 0.4$ is the same in every panel.](../figures/ch15-many-molecules){#fig-ch15-many-molecules width=85%}
+
+### Waiting times
+
+How long does a molecule stay in $A$ once it arrives? Let $p_0(\tau)$ be the probability of remaining in $A$ for a time $\tau$. Then $p_0(\tau+\Delta\tau) = p_0(\tau)(1-\alpha\Delta\tau)$, so $\mathrm dp_0/\mathrm d\tau = -\alpha p_0$ and $p_0(\tau) = e^{-\alpha\tau}$. The density of the dwell time in $A$ is
+$$
+\psi_A(\tau) = \alpha e^{-\alpha\tau},\qquad\langle\tau_A\rangle = 1/\alpha .
+$$ {#eq-exponential-dwell}
+**Dwell times of a Markov state are exponentially distributed**, with mean equal to the inverse of the total exit propensity. The fraction of time spent in $A$ over a long trajectory is $\langle\tau_A\rangle/(\langle\tau_A\rangle + \langle\tau_B\rangle) = \beta/(\alpha+\beta) = \bar P_A$, in agreement with @eq-two-state-stationary: time averages equal ensemble averages (ergodicity).
+
+Single-molecule experiments (patch clamp of single channels, smFRET, optical tweezers) measure dwell-time distributions directly. A non-exponential distribution is evidence that the observed "state" is actually several kinetically distinct substates, which is how hidden intermediates are discovered (@sec-channels).
+
+![Left: one molecule switching between $A$ and $B$, simulated with the Gillespie algorithm ($\alpha = 0.5$, $\beta = 2$, so $\bar P_A = 0.8$). Right: histogram of the dwell times in $A$ collected from a long trajectory, compared with the exponential density of @eq-exponential-dwell.](../figures/ch15-telegraph){#fig-ch15-telegraph width=85%}
+
+### Stochastic simulation
+
+The exponential dwell times give an exact recipe for simulating individual trajectories:
+
+1. Start in state $A$ or $B$ at $t=0$.
+2. Draw a waiting time $\tau = -\ln r/a$, where $r$ is uniform on $(0,1]$ and $a$ is the exit propensity of the current state ($\alpha$ in $A$, $\beta$ in $B$).
+3. Advance $t\to t+\tau$ and switch state.
+4. Repeat from step 2.
+
+This is the simplest instance of the **Gillespie algorithm** [@Gillespie1977], generalized in @sec-cme. For $n_T$ molecules, the total propensity is $a = \alpha n_A + \beta n_B$, the waiting time is exponential with mean $1/a$, and the event is $A\to B$ with probability $\alpha n_A/a$ and $B\to A$ otherwise. @fig-ch15-many-molecules compares simulations with different $n_T$: the scatter around the deterministic curve narrows as $1/\sqrt{n_T}$, but the relaxation time, $1/(\alpha+\beta)$, is the same for all of them, because it is a property of a single molecule.
+
+## The Poisson process
+
+Consider events that occur independently with constant probability per unit time $\lambda$: emission of a photon, synthesis of a metabolite by an enzyme pool at constant substrate, initiation of transcription at an unregulated (constitutive) promoter. Let $P(n,t)$ be the probability that $n$ events have occurred by time $t$. Then
+$$
+\frac{\mathrm dP(n,t)}{\mathrm dt} = \lambda\left[P(n-1,t) - P(n,t)\right],
+$$ {#eq-poisson-me}
+To solve it, introduce the **generating function** $G(z,t) = \sum_{n\ge0}z^nP(n,t)$ (@sec-math). Multiplying @eq-poisson-me by $z^n$ and summing over $n$ (with $P(-1,t) = 0$), the shifted sum becomes $\sum_nz^nP(n-1,t) = zG$, so
+$$
+\frac{\partial G}{\partial t} = \lambda(z-1)G,\qquad G(z,0) = 1\ \Longrightarrow\ G(z,t) = e^{\lambda t(z-1)} = e^{-\lambda t}\sum_n\frac{(\lambda t)^n}{n!}z^n .
+$$
+Reading off the coefficient of $z^n$, the solution with $P(n,0) = \delta_{n0}$ is the **Poisson distribution**
+$$
+P(n,t) = \frac{(\lambda t)^n}{n!}e^{-\lambda t},\qquad\langle n\rangle = \operatorname{Var}(n) = \lambda t ,
+$$
+where the moments follow from $\langle n\rangle = \partial_zG|_{z=1}$ and $\langle n(n-1)\rangle = \partial_z^2G|_{z=1} = (\lambda t)^2$.
+The waiting time between consecutive events is exponential with mean $1/\lambda$. Three equivalent definitions of the Poisson process follow:
+
+| Viewpoint | Defining property | Meaning of $\lambda$ |
+|:--|:--|:--|
+| Local in time | one event in $\mathrm dt$ with probability $\lambda\,\mathrm dt$, independently of the past | hazard (probability per unit time) |
+| Counting | number of events in any interval of length $t$ is Poisson with mean $\lambda t$ | mean event rate |
+| Renewal | inter-event times are independent exponentials | inverse mean waiting time |
+
+: Three equivalent characterizations of the Poisson process. {#tbl-poisson}
+
+Each characterization implies the other two; which one is most convenient depends on the question. The first is the natural starting point for a master equation, the second for fitting counting data, the third for simulation.
+
+The coefficient of variation of the event count is $1/\sqrt{\lambda t}$, so the relative error of a count falls only as the square root of the observation time. To know a Poisson rate to 10 % one must wait for about 100 events; to 1 %, for 10,000. This sets a limit on any cell that infers something by counting events, a theme taken up in @sec-berg-purcell. It also means that a process with a few events per generation, such as initiation at a weak promoter or the rare switching of a genetic circuit, cannot be described by a smooth rate within a single cell cycle (@sec-gene).
+
+![Left: rate estimates $n(t)/t$ from five realizations of a Poisson process converge to $\lambda$ only as $1/\sqrt{\lambda t}$ (dashed envelope); a 10 % estimate needs about 100 events. Right: the number of events in a fixed window is Poisson-distributed.](../figures/ch15-poisson){#fig-ch15-poisson width=85%}
+
+## Exponential decay
+
+Now let each of $n$ molecules decay independently with propensity $\gamma$. The master equation
+$$
+\frac{\mathrm dP(n,t)}{\mathrm dt} = \gamma(n+1)P(n+1,t) - \gamma nP(n,t)
+$$
+transforms, for the generating function, into the first-order PDE
+$$
+\frac{\partial G}{\partial t} = \gamma(1-z)\frac{\partial G}{\partial z},
+$$
+since $\sum_nz^n(n+1)P(n+1) = \partial_zG$ and $\sum_nz^nnP(n) = z\partial_zG$. Along the characteristics, $\mathrm dz/\mathrm dt = -\gamma(1-z)$, the quantity $(z-1)e^{-\gamma t}$ is constant and $G$ is conserved. Hence
+$$
+G(z,t) = G_0\left(1 + (z-1)e^{-\gamma t}\right),
+$$
+where $G_0$ is the initial generating function. For an initial **Poisson** distribution of mean $N_0$, $G_0(z) = e^{N_0(z-1)}$ and $G(z,t) = e^{N_0e^{-\gamma t}(z-1)}$: the distribution stays Poisson with mean $\lambda(t) = N_0e^{-\gamma t}$. For a fixed initial number $n_0$, $G_0 = z^{n_0}$ and $G = \left(1-e^{-\gamma t} + ze^{-\gamma t}\right)^{n_0}$: the distribution is binomial with success probability $e^{-\gamma t}$, each molecule surviving independently. In both cases the mean obeys $\mathrm d\langle n\rangle/\mathrm dt = -\gamma\langle n\rangle$.
+
+The coefficient of variation, $1/\sqrt{N_0e^{-\gamma t}}$, *grows* without bound. The deterministic description is accurate early on, while many molecules remain, and fails at long times. The waiting time after the last event, with $n$ molecules left, is exponential with rate $\gamma n$: decay events become sparser and more irregular as the population dwindles. Unlike the deterministic exponential, which never reaches zero, every stochastic trajectory goes **extinct** at a finite, random time.
+
+![Stochastic exponential decay of 200 molecules ($\gamma = 1$, logarithmic axis). While many molecules remain, the trajectories follow the deterministic exponential. At low numbers they become irregular and go extinct at random, finite times, which the deterministic curve never does.](../figures/ch15-decay){#fig-ch15-decay width=85%}
+
+## General master equation
+
+For a system with discrete states $x$ and transition rates $W(x'\leftarrow x)$, the master equation is
+$$
+\frac{\mathrm dP(x,t)}{\mathrm dt} = \sum_{x'\ne x}\left[W(x\leftarrow x')P(x',t) - W(x'\leftarrow x)P(x,t)\right].
+$$ {#eq-general-me}
+In matrix form, $\dot{\mathbf P} = \mathsf W\mathbf P$, where the generator $\mathsf W$ has off-diagonal elements $W_{xx'} = W(x\leftarrow x')\ge0$ and diagonal elements $W_{xx} = -\sum_{x'\ne x}W(x'\leftarrow x)$, so that columns sum to zero (probability is conserved). For a finite, irreducible state space (every state reachable from every other):
+
+- There is a unique stationary distribution $\bar{\mathbf P}$, with $\mathsf W\bar{\mathbf P} = 0$ (Perron–Frobenius).
+- All other eigenvalues of $\mathsf W$ have negative real parts; $P(x,t)\to\bar P(x)$ from any initial condition. The slowest relaxation rate is the **spectral gap**.
+- The **relative entropy** $D(\mathbf P(t)\|\bar{\mathbf P}) = \sum_xP\ln(P/\bar P)$ decreases monotonically in time. This is an H-theorem valid for any Markov process, with or without detailed balance.
+
+**Proof of the H-theorem.** Write $r_x = P(x,t)/\bar P(x)$. Since $\sum_x\dot P(x) = 0$,
+$$
+\frac{\mathrm dD}{\mathrm dt} = \sum_x\dot P(x)\ln r_x = \sum_{x\ne x'}W(x\leftarrow x')P(x')\left[\ln r_x - \ln r_{x'}\right],
+$$
+where the second form is obtained by inserting @eq-general-me and relabelling the loss term. Using $\ln y\le y-1$ with $y = r_x/r_{x'}$,
+$$
+\frac{\mathrm dD}{\mathrm dt}\le\sum_{x\ne x'}W(x\leftarrow x')P(x')\left(\frac{r_x}{r_{x'}}-1\right) = \sum_xr_x\sum_{x'\ne x}W(x\leftarrow x')\bar P(x') - \sum_{x'}P(x')\sum_{x\ne x'}W(x\leftarrow x').
+$$
+By stationarity of $\bar{\mathbf P}$, $\sum_{x'}W(x\leftarrow x')\bar P(x') = \bar P(x)\sum_{x'}W(x'\leftarrow x)$, so the first sum equals $\sum_xP(x)\sum_{x'}W(x'\leftarrow x)$, which cancels the second. Hence $\mathrm dD/\mathrm dt\le0$, with equality only if $r_x$ is the same for all connected states, i.e. $\mathbf P = \bar{\mathbf P}$. $\square$
+
+When detailed balance holds and $\bar P(x)\propto e^{-G(x)/RT}$, $RT\,D(\mathbf P\|\bar{\mathbf P})$ is exactly the excess of the nonequilibrium free-energy functional over its equilibrium value (@sec-csm). The H-theorem is then the statement that free energy decreases. Without detailed balance, $D$ still decreases, but it is no longer a free energy, and its decrease is not the full entropy production (@sec-stoch-thermo).
+
+### Detailed balance
+
+The stationary distribution satisfies detailed balance if every transition is balanced by its reverse:
+$$
+W(x'\leftarrow x)\bar P(x) = W(x\leftarrow x')\bar P(x')\qquad\text{for all }x,x'.
+$$ {#eq-detailed-balance-me}
+A necessary and sufficient condition (the **Kolmogorov criterion**) is that for every closed loop of states $x_1\to x_2\to\dots\to x_k\to x_1$, the product of rates in one direction equals the product in the other. *Necessity:* if @eq-detailed-balance-me holds, each ratio $W(x_{l+1}\leftarrow x_l)/W(x_l\leftarrow x_{l+1}) = \bar P(x_{l+1})/\bar P(x_l)$, and the product around a loop telescopes to 1. *Sufficiency:* if all loop products equal 1, define $\bar P(x)$ by fixing it at a reference state and multiplying rate ratios along any path; the loop condition makes the result path-independent, and by construction it satisfies @eq-detailed-balance-me, hence is stationary. This is the stochastic version of the Wegscheider condition (@sec-kinetics), and the proof is the same.
+
+Detailed balance also has a useful spectral consequence. The matrix $\bar P(x)^{-1/2}W_{xx'}\bar P(x')^{1/2}$ is symmetric under detailed balance, so $\mathsf W$ is similar to a symmetric matrix. All its eigenvalues are therefore **real** and non-positive: relaxation to equilibrium is a sum of decaying exponentials, without oscillations. Damped oscillations in the relaxation of a closed system are a signature of a hidden driving force. If it holds, $\bar P(x)\propto e^{-G(x)/RT}$ for some free-energy function $G(x)$ on the states, and the stationary state is thermodynamic equilibrium. If it fails, the stationary state carries probability currents around cycles, and the system is in a NESS (@sec-ness). Its entropy production is computed in @sec-stoch-thermo.
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: No transcript in a cell cycle
+
+A weak promoter initiates transcription as a Poisson process at 0.1 min$^{-1}$. What fraction of cells make no transcript of this gene during a 20-minute cell cycle? The expected number of events is $\lambda t = 2$, and
+$$
+P(0) = e^{-2} = 0.135 .
+$$
+About one cell in seven never expresses the gene in a given generation, even though all cells are genetically identical and the "average" cell makes two transcripts. Conversely, $P(n\ge5) = 1-\sum_{n=0}^{4}e^{-2}2^n/n! = 0.053$. A population of genetically identical cells therefore spans a wide range of expression, purely because initiation events are rare.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- Reactive events in solution are memoryless; their dynamics is a continuous-time Markov process governed by a master equation.
+- The two-state process relaxes at rate $\alpha+\beta$ to $\bar P_A = \beta/(\alpha+\beta)$; for $n_T$ molecules, counts are binomial, the mean obeys deterministic kinetics, and $\mathrm{CV}\propto1/\sqrt{n_T}$.
+- Dwell times in Markov states are exponential; non-exponential dwell times reveal hidden states.
+- Poisson process: $\langle n\rangle = \operatorname{Var}(n) = \lambda t$; exponential decay keeps Poisson statistics but its relative fluctuations grow.
+- General master equations have unique stationary states (if irreducible). Detailed balance ⇔ Kolmogorov loop criterion ⇔ equilibrium.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @VanKampen1992: the classic text on master equations; clear on their physical justification.
+- @Gardiner2009: a handbook of methods for stochastic processes.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Verify that @eq-binomial-two-state solves the master equation for $n_T$ independent two-state molecules.
+2. Show that the stationary distribution of the many-molecule two-state process satisfies detailed balance, and compute it directly from @eq-detailed-balance-me.
+3. Solve @eq-poisson-me with a generating function and recover the Poisson distribution.
+4. For exponential decay starting with exactly $n_0$ molecules, show that the extinction time $T_{\mathrm{ext}}$ has $\langle T_{\mathrm{ext}}\rangle = \gamma^{-1}\sum_{k=1}^{n_0}1/k\approx\gamma^{-1}(\ln n_0 + 0.577)$.
+5. A channel has two closed states $C_1\rightleftharpoons C_2$ and one open state reachable only from $C_2$. Show that the closed-time distribution is a sum of two exponentials, and express the amplitudes and rates in terms of the propensities.
+6. Prove that $\mathrm dD(\mathbf P\|\bar{\mathbf P})/\mathrm dt\le0$ for the master equation @eq-general-me. (Hint: use $\ln y\le y-1$.)
+7. Show that a three-state cycle with all clockwise rates $a$ and all counterclockwise rates $b\ne a$ has uniform stationary distribution but violates detailed balance, and compute the stationary cycle current.
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. [S] Simulate the two-state process with the Gillespie algorithm, build the dwell-time histograms, and recover $\alpha$ and $\beta$ by maximum likelihood. How long must the record be to estimate each rate to 5 %?
+2. Simulate a three-state chain $C_1\rightleftharpoons C_2\rightleftharpoons O$ and show that the closed-time distribution is a sum of two exponentials. Fit it with one and with two exponentials and compare.
+
+<!-- computational:end -->

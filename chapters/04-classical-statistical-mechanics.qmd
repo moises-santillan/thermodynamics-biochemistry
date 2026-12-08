@@ -1,0 +1,313 @@
+# Classical statistical mechanics {#sec-csm}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- connect microstates to entropy through the Boltzmann and Gibbs formulas;
+- derive the microcanonical, canonical and grand canonical ensembles from maximum entropy;
+- compute thermodynamic quantities from a partition function;
+- derive the ideal-solute chemical potential and its standard part from molecular properties;
+- relate energy and particle-number fluctuations to response functions.
+
+:::
+
+<!-- objectives:end -->
+
+Thermodynamics tells us how macroscopic quantities are related but not what their values are. Statistical mechanics supplies the values by connecting the fundamental equation to the mechanics of the constituents. The key ingredients are a probabilistic description of microstates, a postulate of equal a priori probabilities, and the identification of thermodynamic entropy with a measure of the number of microstates compatible with the macroscopic constraints. This chapter develops the classical theory. The quantum theory, which repairs its deficiencies, is the subject of @sec-qsm.
+
+## Microstates, macrostates and mesostates
+
+**Thermodynamic system.** A mechanical system whose number of degrees of freedom $f$ is of the order of Avogadro's number. Statistical regularities emerge from this enormous number.
+
+**Macrostate.** The equilibrium state, fixed by a few thermodynamic variables: $(U,V,N_i)$ in the entropy representation.
+
+**Microstate.** The complete mechanical state of all constituents: in classical mechanics, the values of $f$ generalized coordinates $q_1,\dots,q_f$ and $f$ conjugate momenta $p_1,\dots,p_f$.
+
+**Phase space ($\Gamma$ space).** The $2f$-dimensional space of all $(q,p)$. A microstate is a point $\mathbf x\in\Gamma$; its time evolution, governed by Hamilton's equations, traces a trajectory in $\Gamma$. The *thermodynamic* state space, in contrast, has only a handful of dimensions, and a macrostate is one point in it.
+
+### A macrostate as a region of phase space
+
+At equilibrium, macroscopic variables are constant, but the microstate keeps changing. An enormous number of microstates is compatible with a given macrostate. They form a region $\Omega_\Gamma\subset\Gamma$ whose size and shape are fixed by the macroscopic constraints. The microstate requires $\sim10^{24}$ numbers; the macrostate only says that the representative point lies somewhere in $\Omega_\Gamma$.
+
+### Ensembles
+
+An **ensemble** is a mental construction: a very large number $\mathcal N$ of copies of the system, all with the same Hamiltonian and the same macrostate, but in different microstates. Its microstate is a cloud of $\mathcal N$ points in $\Gamma$, all inside $\Omega_\Gamma$.
+
+### Mesostates
+
+To connect the two levels, divide $\Omega_\Gamma$ into $r$ cells of equal phase volume $\omega$, with $1\ll r$. A **mesostate** of the ensemble is the set of occupation numbers $\{\nu_j\}$, the number of ensemble members whose representative point lies in cell $j$, with $\sum_j\nu_j = \mathcal N$. A mesostate is more detailed than the macrostate (it specifies how the points are distributed in $\Omega_\Gamma$) and far less detailed than the ensemble microstate (it ignores where in each cell each point lies).
+
+![Micro-, meso- and macrostates in phase space. The macrostate fixes a region $\Omega_\Gamma$ (shaded). Each dot is the microstate of one member of the ensemble. A mesostate records only how many dots fall in each cell of the grid.](../figures/ch04-phase-space){#fig-ch04-phase-space width=85%}
+
+## Equal a priori probabilities and the statistical entropy
+
+::: {.callout-important}
+## Postulate of equal a priori probabilities
+In an isolated system at equilibrium, all microstates compatible with the macroscopic constraints are equally probable.
+:::
+
+The postulate is not derived from mechanics. Ergodic arguments make it plausible, but its real justification is that its predictions agree with experiment.
+
+With this postulate, the probability of a mesostate is proportional to the number of ensemble microstates that realize it, its **multiplicity**:
+$$
+W(\{\nu_j\}) = \frac{\mathcal N!}{\prod_j\nu_j!}\prod_j\omega^{\nu_j}.
+$$ {#eq-multiplicity}
+
+**Statistical entropy.** As the system evolves, the ensemble passes through different mesostates. For $\mathcal N\to\infty$, the multiplicity is overwhelmingly peaked at a most probable mesostate $\{\tilde\nu_j\}$, which therefore describes equilibrium. The second law says that equilibrium maximizes entropy. This suggests that entropy is a monotonic function of the multiplicity. Entropy is additive over independent systems while multiplicities multiply, so the function must be a logarithm:
+$$
+S_{\mathcal{N}} = k_{\mathrm{B}}\ln W(\{\tilde\nu_j\}).
+$$ {#eq-boltzmann-ensemble}
+The constant $k_{\mathrm{B}}$ converts the dimensionless logarithm into thermal units (J K$^{-1}$).
+
+### The Gibbs entropy
+
+The entropy per system is $S = S_{\mathcal{N}}/\mathcal N$. Using Stirling's approximation $\ln\nu! \approx\nu\ln\nu-\nu$ and writing $P_j = \tilde\nu_j/\mathcal N$ for the probability that a system is in cell $j$,
+$$
+S = -k_{\mathrm{B}}\sum_jP_j\ln P_j + k_{\mathrm{B}}\ln\omega .
+$$
+Introduce the probability density $\rho_j = P_j/\omega$ and let the cells become infinitesimal, $\omega\to\mathrm{d}\Gamma$:
+$$
+S = -k_{\mathrm{B}}\int_{\Omega_\Gamma}\rho(\mathbf x)\ln\rho(\mathbf x)\,\mathrm{d}\Gamma,\qquad \int_{\Omega_\Gamma}\rho(\mathbf x)\,\mathrm{d}\Gamma = 1 .
+$$ {#eq-gibbs-entropy-continuous}
+This is the **Gibbs entropy**. Note that $\rho$ has units of inverse phase-space volume, so the argument of the logarithm is not dimensionless; we fix this below with Planck's constant.
+
+The Gibbs entropy is formally identical to Shannon's information entropy. Jaynes [@Jaynes1957] turned this into an interpretation: the equilibrium distribution is the *least biased* distribution compatible with what we know (the constraints). Either way, the procedure is the same.
+
+## Maximum entropy and the ensembles
+
+The second law says that equilibrium maximizes entropy subject to the constraints. Identifying mesostates (distributions $\rho$) with thermodynamic states, equilibrium is the distribution $\rho$ that maximizes @eq-gibbs-entropy-continuous subject to normalization and to whatever constraints define the ensemble.
+
+### Microcanonical ensemble
+
+Isolated systems with fixed $U$, $V$, $N$: the only constraint is normalization. With a Lagrange multiplier $\alpha$,
+$$
+\delta\int[\rho\ln\rho - \alpha\rho]\,\mathrm{d}\Gamma = \int[\ln\rho + 1 - \alpha]\,\delta\rho\,\mathrm{d}\Gamma = 0
+$$
+for arbitrary $\delta\rho$, so $\rho$ is constant on $\Omega_\Gamma$:
+$$
+\rho = \frac{1}{\Gamma(U,V,N)},\qquad \Gamma(U,V,N) = \int_{\Omega_\Gamma}\mathrm{d}\Gamma ,
+$$
+where $\Gamma$ is the phase volume of the energy shell $U-\delta U<H(\mathbf x)<U$. Substituting into the Gibbs entropy gives **Boltzmann's formula**:
+$$
+S(U,V,N) = k_{\mathrm{B}}\ln\Gamma(U,V,N).
+$$ {#eq-boltzmann}
+This is a fundamental equation in the entropy representation: all thermodynamics follows from it by differentiation.
+
+### Canonical ensemble
+
+Systems at fixed $V$, $N$ in thermal contact with a reservoir at temperature $T$. Now the energy fluctuates, and the extra constraint is the mean energy:
+$$
+\int\epsilon(\mathbf x)\rho(\mathbf x)\,\mathrm{d}\Gamma = \bar\epsilon .
+$$
+(Think of the rest of the ensemble as the reservoir; the ensemble as a whole is isolated.) Maximizing with multipliers for normalization and mean energy gives $\ln\rho = \text{const} - \beta\epsilon(\mathbf x)$:
+$$
+\rho(\mathbf x) = \frac{e^{-\beta\epsilon(\mathbf x)}}{Z},\qquad Z(\beta,V,N) = \int e^{-\beta\epsilon(\mathbf x)}\,\mathrm{d}\Gamma .
+$$ {#eq-canonical}
+$Z$ is the **partition function**. Substituting into the Gibbs entropy,
+$$
+S = k_{\mathrm{B}}\beta\bar\epsilon + k_{\mathrm{B}}\ln Z .
+$$
+The thermodynamic definition $1/T = (\partial S/\partial\bar\epsilon)_{V,N}$ identifies the multiplier: $\beta = 1/k_{\mathrm{B}}T$. Rearranging, $\bar\epsilon - TS = -k_{\mathrm{B}}T\ln Z$, so
+$$
+F(T,V,N) = -k_{\mathrm{B}}T\ln Z(T,V,N),
+$$ {#eq-F-lnZ}
+the fundamental equation in the Helmholtz representation. Averages follow from derivatives of $\ln Z$:
+$$
+\bar\epsilon = -\frac{\partial\ln Z}{\partial\beta},\qquad P = k_{\mathrm{B}}T\frac{\partial\ln Z}{\partial V},\qquad \mu^{(\mathrm{molec})} = -k_{\mathrm{B}}T\frac{\partial\ln Z}{\partial n}.
+$$
+
+::: {.callout-note}
+## Free energy as a constrained maximum of entropy
+Write $F[\rho] = \int\rho\,\epsilon\,\mathrm{d}\Gamma + k_{\mathrm{B}}T\int\rho\ln\rho\,\mathrm{d}\Gamma$. Minimizing $F[\rho]$ over normalized distributions at fixed $T$ gives exactly @eq-canonical, and the minimum value is $-k_{\mathrm{B}}T\ln Z$. This "free-energy functional" will reappear in stochastic thermodynamics (@sec-stoch-thermo), where $F[\rho]$ is defined for non-equilibrium distributions too.
+:::
+
+## The classical ideal gas
+
+### Canonical treatment
+
+For $n$ non-interacting point particles of mass $m$ in a volume $V$, $H = \sum_{i=1}^{3n}p_i^2/2m$. The partition function factorizes:
+$$
+Z = \int_V\mathrm{d}^{3n}q\int\mathrm{d}^{3n}p\,e^{-\beta\sum p_i^2/2m} = V^n\left(\frac{2\pi m}{\beta}\right)^{3n/2} .
+$$
+The momentum integrals extend over the whole real line: in contact with a reservoir, arbitrarily large energies are possible, though exponentially improbable. Then
+$$
+F = -nk_{\mathrm{B}}T\left[\ln V + \tfrac32\ln(2\pi mk_{\mathrm{B}}T)\right],
+$$
+from which
+$$
+P = -\left(\frac{\partial F}{\partial V}\right)_{T,n} = \frac{nk_{\mathrm{B}}T}{V},\qquad \bar\epsilon = F + TS = \tfrac32nk_{\mathrm{B}}T .
+$$
+In molar terms ($n = N\,N_{\mathrm{A}}$, $nk_{\mathrm{B}} = NR$): $PV = NRT$ and $U = \frac32NRT$. The thermal and caloric equations of state of the ideal gas have been derived from mechanics plus the postulate of equal a priori probabilities.
+
+### Microcanonical treatment
+
+At fixed energy $U$, the region $\Omega_\Gamma$ is the product of $V^n$ in configuration space and a thin spherical shell of radius $\sqrt{2mU}$ in the $3n$-dimensional momentum space. In high dimension, the volume of a ball is concentrated near its surface, so the shell volume may be replaced by the ball volume, $\pi^{3n/2}(2mU)^{3n/2}/(3n/2)!$:
+$$
+\Gamma = V^n\frac{(2\pi mU)^{3n/2}}{(3n/2)!},\qquad
+S = nk_{\mathrm{B}}\left\{\ln\left[V\left(\frac{4\pi mU}{3n}\right)^{3/2}\right] + \frac32\right\} .
+$$
+From $1/T = \partial S/\partial U$ and $P/T = \partial S/\partial V$ we recover $U = \frac32nk_{\mathrm{B}}T$ and $PV = nk_{\mathrm{B}}T$: the two ensembles agree in the thermodynamic limit.
+
+## Two defects and their quantum repair
+
+The expressions above have two problems.
+
+1. **Units.** The arguments of the logarithms have dimensions (of phase-space volume). Phase-space volume must be measured in some unit, and classical mechanics provides none.
+2. **Extensivity (the Gibbs paradox).** If we double the system, $V\to2V$, $n\to2n$, the entropy does not double, because of the $n\ln V$ term. Equivalently, the entropy of mixing of two samples of the *same* gas would not be zero.
+
+Quantum mechanics fixes both. The uncertainty principle implies that each quantum state occupies a phase-space volume $h^{3n}$ (made precise in @sec-qsm). And identical particles are **indistinguishable**: permuting them does not produce a new microstate, so classical counting overestimates the number of states by $n!$. The corrected counting is
+$$
+S = k_{\mathrm{B}}\ln\frac{\Gamma}{h^{3n}n!},\qquad Z = \frac{1}{n!\,h^{3n}}\int e^{-\beta H}\,\mathrm{d}\Gamma .
+$$
+For the ideal gas, using Stirling's formula,
+$$
+S = nk_{\mathrm{B}}\left\{\ln\left[\frac{V}{n}\left(\frac{4\pi mU}{3nh^2}\right)^{3/2}\right] + \frac52\right\},
+\qquad
+F = -nk_{\mathrm{B}}T\left[\ln\frac{V}{n\Lambda^3} + 1\right],
+$$ {#eq-sackur-tetrode}
+where
+$$
+\Lambda = \frac{h}{\sqrt{2\pi mk_{\mathrm{B}}T}}
+$$
+is the **thermal de Broglie wavelength**. The first expression is the Sackur–Tetrode equation, now extensive and dimensionally correct.
+
+## The chemical potential of an ideal solute {#sec-mu-statistical}
+
+Differentiating @eq-sackur-tetrode with respect to $n$ gives the chemical potential per molecule:
+$$
+\mu^{(\mathrm{molec})} = \left(\frac{\partial F}{\partial n}\right)_{T,V} = k_{\mathrm{B}}T\ln\frac{n\Lambda^3}{V}.
+$$
+It depends on $V$ and $n$ only through the density, as an intensive quantity must, and the argument of the logarithm is dimensionless.
+
+The same reasoning applies to a molecule with internal structure (vibrations, rotations, conformations) dissolved in a solvent. Let $q_{\mathrm{int}}$ be the partition function of its internal degrees of freedom, including its interaction with the solvent (@sec-interacting). If solute molecules are dilute enough not to interact, $Z = q^n/n!$ with $q = (V/\Lambda^3)q_{\mathrm{int}}$, and
+$$
+\mu^{(\mathrm{molec})} = -k_{\mathrm{B}}T\ln\frac{q}{n} = k_{\mathrm{B}}T\ln\frac{n\Lambda^3}{Vq_{\mathrm{int}}} .
+$$
+
+::: {.callout-tip}
+## Bridge to molar quantities
+Multiply by $N_{\mathrm{A}}$ and write $n/V = N_{\mathrm{A}}c$ (with $c$ in mol per unit volume, see @sec-units):
+$$
+\mu = \mu^\circ + RT\ln\frac{c}{c^\circ},\qquad
+\mu^\circ = -RT\ln\frac{q_{\mathrm{int}}}{N_{\mathrm{A}}c^\circ\Lambda^3}.
+$$ {#eq-mu-standard-statistical}
+This is the ideal-dilute chemical potential of @sec-mixtures, now with a microscopic expression for the standard chemical potential. The term $RT\ln(c/c^\circ)$ is purely entropic (translational freedom). Everything specific to the molecule (its internal energy levels, conformational freedom and solvation) is in $\mu^\circ$. In my earlier monograph [@Santillan2014] the same result was written per molecule with molecule counts, $\mu = \mu^\circ + k_{\mathrm{B}}T\ln n$, by choosing the reference concentration $c^\circ = 1/(N_{\mathrm{A}}V)$. Both forms are correct; only the reference state differs.
+:::
+
+## Energy fluctuations and the equivalence of ensembles
+
+In the canonical ensemble the energy fluctuates. Differentiating $\ln Z$ twice,
+$$
+\langle(\Delta\epsilon)^2\rangle = \frac{\partial^2\ln Z}{\partial\beta^2} = -\frac{\partial\bar\epsilon}{\partial\beta} = k_{\mathrm{B}}T^2C_V .
+$$ {#eq-energy-fluct}
+The variance is proportional to a response function. Positivity of the variance is the stability condition $C_V\ge0$ of @sec-stability. Since both $\bar\epsilon$ and $C_V$ are extensive ($\propto n$),
+$$
+\frac{\sqrt{\langle(\Delta\epsilon)^2\rangle}}{\bar\epsilon}\sim\frac{1}{\sqrt n}.
+$$ {#eq-relative-fluct}
+For $n\sim10^{23}$ the relative fluctuations are $\sim10^{-12}$, utterly negligible: the canonical distribution of energy is so sharply peaked that it is practically microcanonical. This is the **equivalence of ensembles** in the thermodynamic limit. For a single protein, or the 10–100 copies of a transcription factor in a bacterium, $1/\sqrt n$ is not small. This is why Part V is needed.
+
+![Relative fluctuations scale as $1/\sqrt n$ (@eq-relative-fluct). They are negligible for macroscopic samples but of order 10–100 % for the molecule numbers typical of regulatory proteins in a cell.](../figures/ch04-fluctuations){#fig-ch04-fluctuations width=85%}
+
+![Canonical distribution of the total energy of $N$ classical ideal-gas molecules, scaled by its mean. The relative width falls as $\sqrt{2/3N}$; for a macroscopic system the canonical energy is as sharp as the microcanonical one, which is why the ensembles agree.](../figures/ch04-energy-concentration){#fig-ch04-energy-concentration width=85%}
+
+## The equipartition theorem
+
+Suppose the Hamiltonian is quadratic in some coordinate or momentum $x_j$: $H = a\,x_j^2 + H'$, with $H'$ independent of $x_j$. Then in the canonical ensemble
+$$
+\left\langle x_j\frac{\partial H}{\partial x_j}\right\rangle = \frac{\int x_j\,\partial_{x_j}H\,e^{-\beta H}\,\mathrm{d}\Gamma}{Z} = k_{\mathrm{B}}T,
+$$
+by integration by parts: $x_j\partial_{x_j}H\,e^{-\beta H} = -\beta^{-1}x_j\partial_{x_j}e^{-\beta H}$, and the boundary terms vanish because $e^{-\beta H}$ decays faster than $x_j$ grows. Since $x_j\partial_{x_j}H = 2ax_j^2$,
+$$
+\langle a\,x_j^2\rangle = \tfrac12k_{\mathrm{B}}T .
+$$
+
+::: {.callout-important}
+## Equipartition
+In classical equilibrium, every quadratic term in the Hamiltonian contributes $\frac12k_{\mathrm{B}}T$ (molar: $\frac12RT$) to the mean energy.
+:::
+
+More generally, for a Hamiltonian $H = K(p)+V(q)$ with $K$ and $V$ homogeneous quadratic forms in $f$ momenta and $f$ coordinates, Euler's theorem gives $\sum_jp_j\partial K/\partial p_j = 2K$ and hence $\langle K\rangle = \frac f2k_{\mathrm{B}}T$, $\langle V\rangle = \frac f2k_{\mathrm{B}}T$.
+
+Equipartition is the classical basis of many biophysical estimates. An optical trap of stiffness $\kappa$ holding a bead satisfies $\frac12\kappa\langle x^2\rangle = \frac12k_{\mathrm{B}}T$, which is how traps are calibrated. A bond of stiffness $10^3$ N m$^{-1}$ fluctuates by $\sqrt{k_{\mathrm{B}}T/\kappa}\approx 2$ pm.
+
+## The classical crystal and its failure
+
+A crystal of $N$ atoms oscillating about their equilibrium positions has
+$$
+H = \sum_{i=1}^{3n}\frac{p_i^2}{2m} + V(q_1,\dots,q_{3n}),\qquad
+V\approx\frac12\sum_{i,j}\left(\frac{\partial^2V}{\partial q_i\partial q_j}\right)_0q_iq_j
+$$
+in the harmonic approximation (the linear term vanishes at mechanical equilibrium). The Hamiltonian is quadratic in $6n$ variables, so $U = 3nk_{\mathrm{B}}T = 3NRT$ and the molar heat capacity is
+$$
+c_V = 3R\approx25\ \text{J mol}^{-1}\text{K}^{-1},
+$$
+the **law of Dulong and Petit**. It holds well for many solids at room temperature, but fails badly at low temperature, where experiments show $c_V\propto T^3$. A temperature-independent heat capacity also contradicts the third law, which requires $c_V\to0$ as $T\to0$. This failure, like the Gibbs paradox, signals that classical mechanics is not the right microscopic theory: degrees of freedom "freeze out" when $k_{\mathrm{B}}T$ is small compared with their level spacing. The resolution, by Einstein and Debye, is in @sec-qsm.
+
+## The Maxwell–Boltzmann distribution
+
+Integrating the canonical distribution over all coordinates and all momenta but one particle's gives the distribution of that particle's velocity:
+$$
+p(\mathbf v)\,\mathrm{d}^3v = \left(\frac{m}{2\pi k_{\mathrm{B}}T}\right)^{3/2}e^{-m v^2/2k_{\mathrm{B}}T}\,\mathrm{d}^3v .
+$$
+It holds for molecules in a liquid as much as in a gas, because in classical statistics the momentum and configurational integrals factorize regardless of interactions. A 50 kDa protein at 300 K has a root-mean-square speed $\sqrt{3k_{\mathrm{B}}T/m}\approx 12$ m s$^{-1}$, but its velocity is randomized by collisions within picoseconds. On longer time scales its motion is diffusive (@sec-brownian).
+
+![Maxwell–Boltzmann speed distributions at body temperature for molecules of different mass. Heavier molecules move more slowly, but all share the same mean kinetic energy, $\frac32k_{\mathrm{B}}T$.](../figures/ch04-maxwell){#fig-ch04-maxwell width=85%}
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: The free-energy cost of concentrating a metabolite
+
+Cells often hold metabolites at concentrations far above those outside. What is the minimum free energy needed to move one mole of an ideal solute from 1 µM to 1 mM at 37 °C? From the ideal-solute chemical potential derived in this chapter, $\mu = \mu^\circ + RT\ln(c/c^\circ)$, the standard part cancels and
+$$
+\Delta\mu = RT\ln\frac{1\ \text{mM}}{1\ \mu\text{M}} = (8.314)(310.15)\ln1000 = 17.8\ \text{kJ mol}^{-1}.
+$$
+This is purely entropic: it is the reduction in translational freedom, $k_{\mathrm{B}}\ln1000$ per molecule, multiplied by $T$. It amounts to roughly a third of the free energy of ATP hydrolysis in vivo, which is why one ATP can drive accumulation of a solute by about $10^{8}$-fold only if the transport mechanism uses it efficiently.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- Statistical mechanics identifies the entropy with $-k_{\mathrm{B}}\int\rho\ln\rho$ and finds the equilibrium distribution by maximizing it subject to the constraints that define each ensemble.
+- Microcanonical: $S = k_{\mathrm{B}}\ln\Gamma$. Canonical: $\rho\propto e^{-\beta\epsilon}$, $F = -k_{\mathrm{B}}T\ln Z$, $\beta = 1/k_{\mathrm{B}}T$.
+- Correct counting requires the factors $h^{3n}$ and $n!$ (quantum mechanics and indistinguishability); with them the entropy is extensive.
+- For an ideal solute, $\mu = \mu^\circ + RT\ln(c/c^\circ)$, with $\mu^\circ$ determined by the molecule's internal partition function.
+- Relative fluctuations scale as $1/\sqrt n$; the ensembles are equivalent only for large systems.
+- Equipartition assigns $\frac12k_{\mathrm{B}}T$ per quadratic term; its failure at low temperature calls for quantum statistics.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @Jaynes1957: the maximum-entropy foundation of the ensembles, short and influential.
+- @Sethna2006: a modern, compact graduate text with excellent exercises.
+- @Kardar2007: rigorous and economical; good for the classical ideal gas and fluctuations.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Starting from @eq-multiplicity and Stirling's formula, derive $S = -k_{\mathrm{B}}\sum_jP_j\ln P_j + k_{\mathrm{B}}\ln\omega$.
+2. Show that the canonical distribution minimizes the free-energy functional $F[\rho]$ and that $F[\rho] - F_{\mathrm{eq}} = k_{\mathrm{B}}T\,D(\rho\|\rho_{\mathrm{eq}})\ge0$, where $D$ is the Kullback–Leibler divergence.
+3. Verify that the volume of a $d$-dimensional shell of radius $R$ and thickness $\delta R$ divided by the volume of the ball tends to 1 as $d\to\infty$ for any fixed $\delta R/R$.
+4. Compute the chemical potential of an ideal gas of diatomic rigid rotors and identify the rotational contribution to $\mu^\circ$.
+5. **Two-level system.** A molecule has two conformations of energies $0$ and $\varepsilon$. Compute $Z$, the mean energy, the heat capacity (Schottky anomaly) and the energy variance, and verify @eq-energy-fluct.
+6. **Optical trap.** A bead in a trap shows $\langle x^2\rangle = 25$ nm$^2$ at 298 K. What is the trap stiffness?
+7. **Entropy of mixing revisited.** Using @eq-sackur-tetrode, compute the entropy change upon removing a partition between two samples of (a) different and (b) identical ideal gases at the same $T$ and density.
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. [S] Draw $N$ velocities from the Maxwell–Boltzmann distribution, compute the kinetic energy of each sample of $N$ molecules, and verify that its relative standard deviation is $\sqrt{2/3N}$ for $N = 10$ to $10^5$.
+2. Find the maximum-entropy distribution over 10 energy levels subject to a fixed mean energy by numerical constrained optimization, and verify that it is the Boltzmann distribution with the $\beta$ fixed by the constraint.
+
+<!-- computational:end -->

@@ -1,0 +1,41 @@
+{
+  "upload_type": "publication",
+  "publication_type": "book",
+  "title": "Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students",
+  "version": "0.1",
+  "creators": [
+    {
+      "name": "Santillán, Moisés",
+      "orcid": "0000-0001-8605-7451",
+      "affiliation": "Centro de Investigación y de Estudios Avanzados del IPN (Cinvestav), Unidad Monterrey"
+    }
+  ],
+  "description": "<p>A graduate textbook (preprint) that develops thermodynamics, statistical physics, irreversible thermodynamics, stochastic processes and stochastic thermodynamics as foundations for biochemistry. Each biochemical system (binding, enzymes, gene expression, ion channels, membranes, molecular motors) is analysed from four complementary viewpoints: equilibrium thermodynamics, deterministic kinetics, the chemical master equation and the free-energy landscape. The book is written in Quarto Markdown; the online version is at https://moises-santillan.github.io/thermodynamics-biochemistry/. Figures are reproducible from the included Python scripts.</p>",
+  "access_right": "open",
+  "license": "cc-by-nc-sa-4.0",
+  "language": "eng",
+  "keywords": [
+    "thermodynamics",
+    "statistical mechanics",
+    "nonequilibrium thermodynamics",
+    "stochastic processes",
+    "stochastic thermodynamics",
+    "chemical master equation",
+    "biochemistry",
+    "biophysics",
+    "textbook"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://moises-santillan.github.io/thermodynamics-biochemistry/",
+      "relation": "isAlternateIdentifier",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1007/978-3-319-06689-9",
+      "relation": "references",
+      "resource_type": "publication-book"
+    }
+  ],
+  "notes": "Preprint. Comments and corrections are welcome through the issue tracker of the GitHub repository."
+}

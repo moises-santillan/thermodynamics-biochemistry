@@ -1,0 +1,90 @@
+# List of symbols {#sec-symbols}
+
+The book covers several fields, each with its own notational traditions. Where a symbol has more than one meaning, the meaning is always fixed by the chapter and stated where it is introduced. This list gives the principal meanings and the chapters in which they are used. Units are SI, and molar quantities are the default (@sec-units).
+
+## Thermodynamic quantities
+
+| Symbol | Meaning | Units | Where |
+|:--|:--|:--|:--|
+| $U$, $H$, $F$, $G$ | internal energy, enthalpy, Helmholtz and Gibbs energies | J | Part I onwards |
+| $\Omega_{\mathrm{G}}$ | grand potential, $-PV$ | J | @sec-formal, @sec-qsm |
+| $S$ | entropy | J K$^{-1}$ | throughout |
+| $T$, $P$, $V$ | temperature, pressure, volume | K, Pa, m$^3$ | throughout |
+| $N_i$ | amount of species $i$ | mol | Parts I–IV |
+| $\mu_i$, $\mu_i^\circ$ | chemical potential, standard chemical potential | J mol$^{-1}$ | throughout |
+| $\tilde\mu_i$ | electrochemical potential, $\mu_i + z_iF\phi$ | J mol$^{-1}$ | @sec-electrochem onwards |
+| $c_i$, $c^\circ$ | molar concentration, standard concentration (1 M) | mol L$^{-1}$ | throughout |
+| $a_i$, $\gamma_i$ | activity, activity coefficient | — | @sec-mixtures, @sec-interacting, @sec-chem-eq |
+| $C_V$, $C_P$ | heat capacities | J K$^{-1}$ | @sec-formal, @sec-macromolecules |
+| $\alpha$, $\kappa_T$ | thermal expansivity, isothermal compressibility | K$^{-1}$, Pa$^{-1}$ | @sec-formal |
+| $\nu_{i\rho}$ | stoichiometric coefficient of $i$ in reaction $\rho$ | — | @sec-chem-eq onwards |
+| $\xi_\rho$ | extent of reaction | mol | @sec-chem-eq onwards |
+| $\Delta_{\mathrm{r}}G$, $\Delta_{\mathrm{r}}G'^\circ$ | reaction Gibbs energy; transformed standard value at fixed pH | J mol$^{-1}$ | @sec-chem-eq |
+| $\mathcal A_\rho$ | affinity, $-\Delta_{\mathrm{r}}G_\rho$ | J mol$^{-1}$ | @sec-kinetics onwards |
+| $K$, $K_d$, $K_X$ | equilibrium constant; dissociation constant | — or M | @sec-chem-eq, @sec-binding |
+| $\theta$ | fractional saturation of a binding site | — | @sec-binding |
+| $\mathcal P$ | binding polynomial | — | @sec-binding, @sec-enzymes |
+| $\omega$ | cooperativity (interaction) factor | — | @sec-binding |
+| $\phi$, $\Delta\phi$, $V_m$ | electric potential, potential difference, membrane potential | V | @sec-electrochem, @sec-channels |
+| $E_X$ | Nernst (reversal) potential of ion $X$ | V | @sec-electrochem, @sec-channels |
+
+## Statistical mechanics
+
+| Symbol | Meaning | Where |
+|:--|:--|:--|
+| $\Gamma$, $\Omega_\Gamma$ | phase space; region of phase space compatible with a macrostate | @sec-csm |
+| $W$ | number of microstates (in Part I, $W$ is work) | @sec-csm |
+| $P_j$, $\rho$ | probability of microstate $j$; phase-space density or density matrix | @sec-csm, @sec-qsm |
+| $Z$, $\Xi$ | canonical and grand canonical partition functions | @sec-csm, @sec-qsm |
+| $q$, $q_{\mathrm{int}}$ | single-molecule partition function; internal part | @sec-csm, @sec-qsm |
+| $\Lambda$ | thermal de Broglie wavelength | @sec-csm |
+| $\beta$ | $1/k_{\mathrm{B}}T$ (statistical mechanics and stochastic thermodynamics) | Parts II, V |
+| $w(r)$, $g(r)$ | potential of mean force, pair distribution function | @sec-interacting |
+| $\chi$ | Flory–Huggins / regular-solution interaction parameter | @sec-mixtures, @sec-interacting |
+| $s$, $\sigma$ | Zimm–Bragg propagation and nucleation parameters | @sec-macromolecules |
+
+## Kinetics, irreversible and stochastic thermodynamics
+
+| Symbol | Meaning | Where |
+|:--|:--|:--|
+| $k$, $k_\pm$, $k_{ij}$ | rate constants (deterministic) | @sec-kinetics onwards |
+| $J$, $J_\pm$ | net flux; forward and backward one-way fluxes | Part IV onwards |
+| $\sigma$, $\dot S_{\mathrm{i}}$ | entropy production rate per volume; for the whole system | Parts IV–V |
+| $\dot Q$ | heat dissipation rate, $T\dot S_{\mathrm{i}}$ at steady state | Parts IV–VI |
+| $L_{ij}$ | Onsager phenomenological coefficients | @sec-lit |
+| $D$, $\zeta$ | diffusion coefficient, friction coefficient | @sec-lit, @sec-brownian |
+| $\mathcal G$ | diffusive conductance of a pore, $Da/\ell$ | @sec-brownian, @sec-channels |
+| $\Omega$ | system size, $N_{\mathrm{A}} V$ (converts concentrations to molecule numbers) | @sec-cme onwards |
+| $a_k(\mathbf n)$ | propensity of reaction $k$ in state $\mathbf n$ | @sec-cme |
+| $\alpha$, $\beta$ | propensities of the two-state process | @sec-markov |
+| $\lambda$, $\gamma$ | synthesis and degradation propensities | @sec-markov, @sec-cme, @sec-gene |
+| $\Lambda$ | effective (coarse-grained) propensity | @sec-timescales, @sec-channels |
+| $P(\mathbf n, t)$ | probability distribution of molecule numbers | Part V |
+| $G(z,t)$ | probability generating function | @sec-markov, @sec-cme |
+| $\mathsf A$, $\mathsf B$, $\mathsf C$ | Jacobian, diffusion and covariance matrices of the LNA | @sec-cme |
+| $\kappa$ | spring constant (Langevin); rate-enhancement factor (ligand-gated channel) | @sec-brownian, @sec-channels |
+| $\Gamma$ | noise strength in the Langevin equation | @sec-brownian |
+| $W$, $\Delta F$ | work along a trajectory, free-energy difference | @sec-stoch-thermo |
+| $X_t$ | time-integrated current (steps, turnovers, cycle completions) | @sec-stoch-thermo, @sec-motors |
+
+## Biochemical models
+
+| Symbol | Meaning | Where |
+|:--|:--|:--|
+| $K_M$, $k_{\mathrm{cat}}$, $V_{\mathrm{max}}$ | Michaelis constant, turnover number, maximal rate | @sec-timescales, @sec-enzymes |
+| $e_T$ | total enzyme concentration | @sec-timescales, @sec-enzymes |
+| $k_{\mathrm{ini}}$, $\lambda_M$ | transcription initiation rate; effective transcription rate | @sec-gene |
+| $k_P$, $\gamma_M$, $\gamma_P$ | translation rate per mRNA; mRNA and protein degradation rates | @sec-gene |
+| $a$, $b$ | burst frequency (per protein lifetime) and mean burst size | @sec-gene |
+| $k_{co}$, $k_{oc}$, $P_O$ | channel opening and closing rates; open probability | @sec-channels |
+| $z_g$ | gating charge | @sec-channels |
+| $d$, $f$ | motor step size, load force | @sec-motors |
+
+## Recurring overloads
+
+- **$P$**: pressure (Part I), probability (Parts II and V), product (enzyme schemes), protein (@sec-gene). The context always makes the meaning clear, and probabilities always carry arguments or subscripts.
+- **$\gamma$**: activity coefficient (Part III) and degradation propensity (Parts V–VI).
+- **$\sigma$**: entropy production rate, Zimm–Bragg nucleation parameter, and the standard deviation $\sigma_n$ of a random variable (always subscripted).
+- **$W$**: work in Part I and @sec-stoch-thermo; number of microstates in @sec-csm; waste product in @sec-ness and @sec-timescales.
+- **$\Omega$**: system size $N_{\mathrm{A}}V$ in Parts V–VI; $\Omega_{\mathrm{G}}$ and $\Omega_\Gamma$ (always subscripted) for the grand potential and a phase-space region.
+- **$\beta$**: $1/k_{\mathrm{B}}T$, except in @sec-markov, where $\alpha$ and $\beta$ are the two propensities of the two-state process.

@@ -1,0 +1,296 @@
+# Nonequilibrium steady states {#sec-ness}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- distinguish equilibrium from nonequilibrium steady states in open systems;
+- compute steady states of Markov networks with the matrix-tree theorem and decompose fluxes into cycles;
+- apply the loop law and thermodynamic constraints to metabolic networks;
+- compute the max–min driving force of a pathway;
+- explain why sustained oscillations, switches and proofreading require dissipation.
+
+:::
+
+<!-- objectives:end -->
+
+A living cell is roughly stationary: its composition, volume and membrane potential stay nearly constant over its lifetime. It is nevertheless as far from equilibrium as a chemical system can be. Its ATP/ADP ratio is displaced by eight or nine orders of magnitude, its ion gradients store tens of kJ mol$^{-1}$, and it dissipates free energy continuously. Stationarity without equilibrium is the defining feature of a **nonequilibrium steady state (NESS)**. This chapter develops the thermodynamics of NESS for chemical networks, building on @Santillan2014 (Chapters 4–5), @Hill1977, @Schnakenberg1976 and @BeardQian2008. We show how to recognize a NESS, how to compute its dissipation, and what it buys: properties that are impossible at equilibrium.
+
+## Closed versus open systems: a linear pathway
+
+Consider the shortest pathway that can carry a flux: a substrate $S$ converted into a metabolite $M$, which is converted into a waste product $W$,
+$$
+S\ \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}\ M\ \underset{k_{-2}}{\overset{k_2}{\rightleftharpoons}}\ W .
+$$
+All steps are first order and each obeys local detailed balance (@sec-kinetics):
+$$
+\frac{k_1}{k_{-1}} = e^{-(\mu_M^\circ-\mu_S^\circ)/RT},\qquad \frac{k_2}{k_{-2}} = e^{-(\mu_W^\circ-\mu_M^\circ)/RT}.
+$$ {#eq-ness-db}
+The same rate constants can describe two physically different situations, depending only on what the environment does with $S$ and $W$.
+
+### Closed system: equilibrium
+
+If nothing enters or leaves, $c_S + c_M + c_W$ is conserved. The steady state of the linear rate equations is unique, and in it each step is separately balanced: $k_1\bar c_S = k_{-1}\bar c_M$ and $k_2\bar c_M = k_{-2}\bar c_W$. (A two-step chain has no cycles, so a zero net flux through the whole chain forces a zero flux through each step.) Taking logarithms and using @eq-ness-db, the three chemical potentials coincide, $\mu_S = \mu_M = \mu_W$. The populations are Boltzmann-distributed over the three basins, $\bar c_i\propto e^{-\mu_i^\circ/RT}$, the Gibbs energy is at its minimum, and nothing is dissipated.
+
+### Open system: chemostatted boundaries
+
+Now let the environment hold $c_S$ and $c_W$ fixed: $S$ is replenished as fast as it is used, and $W$ is removed as fast as it is formed. Only $c_M$ is free:
+$$
+\frac{\mathrm dc_M}{\mathrm dt} = \underbrace{k_1c_S + k_{-2}c_W}_{\text{influx } \lambda} - \underbrace{(k_{-1}+k_2)}_{\gamma}\,c_M ,
+$$
+the deterministic counterpart of the birth–death process of @sec-cme. The steady state $\bar c_M = \lambda/\gamma$ is unique and globally stable, but it is no longer an equilibrium.
+
+A convenient way to find the flux is to treat the pathway as two conductors in series. Write each step's net flux in the flux–force form of @sec-kinetics, $J_i = J_i^-\,(e^{\mathcal A_i/RT}-1)$, and note that near equilibrium $J_i\approx (J_i^-/RT)\mathcal A_i$. The affinities add, $\mathcal A_1 + \mathcal A_2 = \mu_S - \mu_W \equiv \Delta\mu$, while in the steady state the fluxes are equal, $J_1 = J_2 = J$. Exactly as for resistors in series, the overall "resistance" is the sum of the step resistances. Solving the two balance equations exactly (rather than in the linear approximation) gives
+$$
+J = \frac{k_1k_2\,c_S - k_{-1}k_{-2}\,c_W}{k_{-1}+k_2}
+  = \frac{k_{-1}k_{-2}c_W}{k_{-1}+k_2}\left(e^{\Delta\mu/RT}-1\right),
+$$ {#eq-ness-flux}
+where the second form follows from @eq-ness-db, because $k_1k_2c_S/(k_{-1}k_{-2}c_W) = e^{\Delta\mu/RT}$. The ratio of forward to backward one-way flux through the whole pathway is $e^{\Delta\mu/RT}$, irrespective of the kinetic details. The kinetics only decides *how large* the flux is for a given drive.
+
+In the steady state, $\mu_M$ settles strictly between $\mu_S$ and $\mu_W$, at the level that makes the two step fluxes equal. If the first step is fast and the second slow, $\mu_M$ sits close to $\mu_S$ and almost all of the drop $\Delta\mu$ occurs across the slow step, as in a series circuit where the voltage drops across the largest resistor.
+
+### Free-energy balance
+
+The internal state is constant, but free energy passes through the system. Each mole that enters as $S$ and leaves as $W$ brings in $\Delta\mu$, and the second law requires that it be dissipated:
+$$
+\dot Q = T\sigma = J\,\Delta\mu = J(\mu_S-\mu_M) + J(\mu_M-\mu_W)\ \ge0 .
+$$ {#eq-ness-dissipation}
+The dissipation is apportioned among the steps according to their affinities, so the slow (rate-limiting) step is also where most of the free energy is lost. This is why the rate-limiting steps of metabolic pathways are, as a rule, the steps far from equilibrium, and why they are the natural sites of regulation (@sec-network-thermo).
+
+Three features distinguish this steady state from the equilibrium of the closed system, and all three are faces of the same second-law statement: matter flows through the system at a constant rate; the chemical potentials of source, intermediate and sink differ; and the reservoirs continuously supply free energy that the system turns into heat. A cell's homeostasis is of this kind: a constant composition maintained by flows, not the constancy of equilibrium.
+
+![Chemical potentials along the pathway $S\rightleftharpoons M\rightleftharpoons W$. Left, closed system: the three potentials are equal and no net flux flows. Right, source and sink held by reservoirs: $\mu_M$ settles between $\mu_S$ and $\mu_W$, a steady flux runs downhill, and free energy is dissipated at the rate $J\,\Delta\mu$.](../figures/ch14-closed-open){#fig-ch14-closed-open width=85%}
+
+### Where the kinetics enters
+
+@eq-ness-flux shows that an enzyme can change the magnitude of $J$ but never its sign, which is fixed by $\Delta\mu$. In the landscape language of @sec-landscape [see also @Santillan2014], the two step barriers act like valves. If the barrier of the second step is lowered relative to the first, the prefactor of @eq-ness-flux approaches the conductance of the first step alone, and the pathway is limited by entry; if it is raised, the pathway becomes limited by exit, and the flux vanishes as the second barrier becomes insurmountable. Catalysis acts on these barriers, never on the driving force.
+
+## Network thermodynamics
+
+For a general reaction network with stoichiometric matrix $\mathsf S$, some species ("chemostatted") have concentrations held fixed by the environment and the rest are internal. Let $\mathbf v$ be the vector of net reaction rates. At steady state the internal species satisfy $\mathsf S_{\mathrm{int}}\mathbf v = 0$.
+
+### Entropy production in the steady state
+
+The rate of free-energy dissipation is the sum over reactions of flux times affinity,
+$$
+T\dot S_{\mathrm{i}} = V\sum_\rho v_\rho\mathcal A_\rho = V\,RT\sum_\rho(v_\rho^+ - v_\rho^-)\ln\frac{v_\rho^+}{v_\rho^-}\ge0 .
+$$ {#eq-network-dissipation}
+Each term is non-negative separately, a stronger statement than the second law, which requires only the sum to be.
+
+### Cycle decomposition
+
+Steady-state flux vectors satisfying $\mathsf S_{\mathrm{int}}\mathbf v = 0$ can be decomposed into **cycles**, closed loops of reactions that leave all internal species unchanged:
+$$
+\mathbf v = \sum_CJ_C\,\mathbf u_C .
+$$
+Substituting into @eq-network-dissipation,
+$$
+T\dot S_{\mathrm{i}} = V\sum_CJ_C\mathcal A_C,\qquad \mathcal A_C = \sum_\rho u_{C\rho}\mathcal A_\rho .
+$$ {#eq-cycle-dissipation}
+This result is due to Hill [@Hill1977] and Schnakenberg [@Schnakenberg1976].
+
+**Cycle affinities depend only on the chemostats.** Write $\mathcal A_\rho = -\sum_iS_{i\rho}\mu_i$ and split the species into internal and chemostatted ones, $\mathsf S = \binom{\mathsf S_{\mathrm{int}}}{\mathsf S_{\mathrm{ext}}}$. Then
+$$
+\mathcal A_C = -\sum_i\mu_i\left(\mathsf S\mathbf u_C\right)_i = -\sum_{i\in\mathrm{ext}}\mu_i\left(\mathsf S_{\mathrm{ext}}\mathbf u_C\right)_i ,
+$$
+because $\mathsf S_{\mathrm{int}}\mathbf u_C = 0$ by definition of a cycle. The chemical potentials of internal species, which depend on the unknown steady-state concentrations, drop out. The cycle affinity is the free energy of the net conversion of chemostatted species that one turn of the cycle accomplishes: for a cycle that hydrolyses one ATP, $\mathcal A_C = \mu_{\mathrm{ATP}} - \mu_{\mathrm{ADP}} - \mu_{\mathrm{P_i}}$.
+
+**Expression in terms of rate constants.** For mass-action kinetics, each $\mathcal A_\rho = RT\ln(v_\rho^+/v_\rho^-)$ (@sec-kinetics). Write each one-way rate as a pseudo-first-order rate constant $\kappa_\rho^\pm$, which absorbs the fixed chemostat concentrations, times the concentration of the internal species consumed. Around a cycle every internal concentration appears once in a numerator and once in a denominator and cancels, leaving
+$$
+\mathcal A_C = RT\ln\frac{\prod_{\rho\in C}\kappa_\rho^+}{\prod_{\rho\in C}\kappa_\rho^-}.
+$$ {#eq-cycle-affinity}
+Two kinds of cycles exist:
+
+- **Internal cycles** involve no chemostatted species. Their affinity is fixed by rate constants alone and must vanish by the Wegscheider condition @eq-wegscheider: no free lunch.
+- **Driven cycles** convert chemostatted species, for example ATP $\to$ ADP + P$_{\mathrm{i}}$. Their affinity equals the free energy of the overall conversion, for instance $\Delta G_{\mathrm{ATP}}$. Mass action combined with fixed, non-equilibrium chemostat concentrations makes the products of effective rate constants around the cycle **violate** the Wegscheider condition by exactly the factor $e^{\mathcal A_C/RT}$.
+
+This gives an operational criterion: **a reaction network modelled with pseudo-first-order rate constants describes an equilibrium system if and only if every cycle satisfies the Wegscheider condition.** Kinetic models in systems biology that close a cycle with "irreversible" steps have, implicitly, an infinite cycle affinity. The model is fine kinetically, but its thermodynamic accounting is lost.
+
+![Cycle flux as a function of cycle affinity for a model in which the drive is split symmetrically between forward and backward rates. The flux has the sign of the affinity and is linear in it only near equilibrium; the kinetic factor (here two values of the spanning-tree sum $\Sigma$) sets its magnitude.](../figures/ch14-flux-affinity){#fig-ch14-flux-affinity width=85%}
+
+### Steady states via the matrix-tree theorem
+
+For a single enzyme or molecular machine cycling through discrete states (the setting of Hill's *Free Energy Transduction*), stationary state probabilities can be written exactly using the matrix-tree theorem (@sec-math). This gives analytical expressions for cycle fluxes in terms of all rate constants. For a single cycle of $n$ states, the net cycle flux is
+$$
+J_C = \frac{\prod_{\rho}\kappa_\rho^+ - \prod_\rho\kappa_\rho^-}{\Sigma},
+$$
+where $\Sigma$ is the sum over all spanning trees (a positive polynomial in the rate constants). The numerator is $\prod_\rho\kappa_\rho^-\left(e^{\mathcal A_C/RT}-1\right)$, so the cycle turns forward if and only if its affinity is positive.
+
+**Worked case: a three-state cycle.** Let a machine cycle through states $1\to2\to3\to1$ with forward rates $k_{12},k_{23},k_{31}$ and backward rates $k_{21},k_{32},k_{13}$. The state graph is a triangle, and each state has three spanning trees directed toward it (delete one of the three edges and orient the rest toward the root). The matrix-tree theorem gives
+$$
+P_1\propto k_{21}k_{31} + k_{23}k_{31} + k_{32}k_{21},\quad
+P_2\propto k_{12}k_{32} + k_{31}k_{12} + k_{13}k_{32},\quad
+P_3\propto k_{13}k_{23} + k_{12}k_{23} + k_{21}k_{13},
+$$
+with normalization $\Sigma$ equal to the sum of all nine products. That these are stationary can be checked directly: substituting into $\dot P_1 = k_{21}P_2 + k_{31}P_3 - (k_{12}+k_{13})P_1$, all terms cancel in pairs. The net flux along any edge equals the cycle flux:
+$$
+J_C = k_{12}P_1 - k_{21}P_2 = \frac{k_{12}k_{23}k_{31} - k_{21}k_{32}k_{13}}{\Sigma}.
+$$
+It vanishes if and only if the Wegscheider condition holds, and its sign is that of $\mathcal A_C = RT\ln(k_{12}k_{23}k_{31}/k_{21}k_{32}k_{13})$. The dissipation rate per machine is $J_C\mathcal A_C\ge0$. For larger networks with several cycles, each spanning tree plus one extra edge defines a fundamental cycle, and the steady-state probability currents decompose into fundamental-cycle currents [@Schnakenberg1976]. That is the precise content of @eq-cycle-dissipation.
+
+![A three-state cycle. Forward transitions (blue) have rates $k_{12},k_{23},k_{31}$; backward transitions (grey, straight) have rates $k_{21},k_{32},k_{13}$. The cycle affinity is the logarithm of the ratio of the rate products around the cycle. It vanishes (Wegscheider condition) if and only if the stationary state is an equilibrium.](../figures/ch14-cycle){#fig-ch14-cycle width=85%}
+
+## Thermodynamic constraints on metabolic networks {#sec-network-thermo}
+
+Genome-scale metabolic models contain thousands of reactions. Their kinetic parameters are mostly unknown, but their stoichiometry and, to a good approximation, their standard Gibbs energies are known. This section shows how far stoichiometry and thermodynamics alone constrain the fluxes and concentrations of a network.
+
+### Flux balance analysis
+
+At steady state the internal metabolites satisfy $\mathsf S_{\mathrm{int}}\mathbf v = 0$. Together with bounds on individual fluxes (enzyme capacities, measured uptake rates, irreversibility assignments), this defines a convex polytope of admissible flux vectors. **Flux balance analysis (FBA)** selects a point in it by optimizing a biologically motivated linear objective, typically the rate of biomass production:
+$$
+\max_{\mathbf v}\ \mathbf w^{\mathsf{T}}\mathbf v\qquad\text{subject to}\qquad\mathsf S_{\mathrm{int}}\mathbf v = 0,\qquad\mathbf l\le\mathbf v\le\mathbf u .
+$$ {#eq-fba}
+This is a linear program, solvable for networks of any size. FBA predicts growth rates and gene-knockout phenotypes remarkably well for microorganisms. It contains no thermodynamics, however, and its solutions can violate the second law in two ways.
+
+### The loop law
+
+Consider an internal cycle $\mathbf u_C$, a set of reactions whose net effect leaves every metabolite unchanged. Adding any multiple of $\mathbf u_C$ to a flux vector preserves $\mathsf S_{\mathrm{int}}\mathbf v = 0$, so FBA solutions can contain arbitrary flux around such cycles. We showed earlier in this chapter that the affinity of an internal cycle is identically zero: $\mathcal A_C = \sum_\rho u_{C\rho}\mathcal A_\rho = 0$ for any concentrations. The second law, applied reaction by reaction, requires $v_\rho\mathcal A_\rho>0$ for every reaction that carries net flux (@eq-network-dissipation). If all reactions of a cycle carried flux in the direction of $\mathbf u_C$, their affinities would all be positive and their sum could not vanish, a contradiction. Hence:
+
+::: {.callout-important}
+## Loop law
+A steady-state flux vector is thermodynamically feasible only if it contains no internal cycle all of whose active reactions run in the direction of the cycle. Equivalently [@Beard2002], there must exist chemical potentials $\boldsymbol\mu$ such that $\mathcal A_\rho = -\sum_iS_{i\rho}\mu_i$ has the same sign as $v_\rho$ for every reaction with $v_\rho\ne0$.
+:::
+
+"Loopless" FBA enforces this condition; without it, predicted fluxes through parallel isozymes or transport cycles can be unbounded and meaningless.
+
+### Thermodynamics-based flux analysis
+
+Standard transformed Gibbs energies (@sec-biochem-standard) add quantitative information. For each reaction,
+$$
+\Delta_{\mathrm{r}}G'_\rho = \Delta_{\mathrm{r}}G'^\circ_\rho + RT\sum_iS_{i\rho}\ln\frac{c_i}{c^\circ},
+$$
+which is linear in the log-concentrations $\ln c_i$. Physiological concentrations lie roughly between 1 μM and 10–20 mM. Imposing
+$$
+v_\rho\,\Delta_{\mathrm{r}}G'_\rho<0\quad(\text{if }v_\rho\ne0),\qquad \ln c_{\mathrm{min}}\le\ln c_i\le\ln c_{\mathrm{max}},
+$$
+couples fluxes to concentrations [@Henry2007]. The sign condition requires binary variables (each reaction is either forward or backward), turning the problem into a mixed-integer linear program. Its solutions exclude thermodynamically impossible flux directions and give, for every metabolite, the range of concentrations compatible with the observed fluxes. Reactions whose $\Delta_{\mathrm{r}}G'$ is negative for *all* feasible concentrations are thermodynamically irreversible in vivo. These are the candidates for regulated steps.
+
+### Driving force and enzyme cost: the max–min driving force
+
+A reaction close to equilibrium needs much more enzyme to carry a given net flux, because its net rate is only a fraction $1-e^{-\mathcal A/RT}$ of its forward rate (@eq-enzyme-flux-force). A pathway is therefore "kinetically efficient" if *every* step has a comfortable driving force. This motivates the **max–min driving force** (MDF) [@Noor2014]: choose metabolite concentrations within physiological bounds to maximize the smallest affinity in the pathway,
+$$
+B^* = \max_{\ln\mathbf c}\ \min_\rho\ \mathcal A_\rho(\ln\mathbf c),\qquad \mathcal A_\rho = -\Delta_{\mathrm{r}}G'_\rho ,
+$$
+which, introducing an auxiliary variable $B$ with $\mathcal A_\rho\ge B$ for all $\rho$, is a linear program in $(\ln\mathbf c, B)$.
+
+**Worked case: a linear pathway.** Consider $X_0\to X_1\to\dots\to X_n$ with $c_0$ and $c_n$ fixed and unbounded intermediates. The affinities sum to a constant,
+$$
+\sum_{\rho=1}^n\mathcal A_\rho = -\sum_\rho\Delta_{\mathrm{r}}G'^\circ_\rho - RT\ln\frac{c_n}{c_0}\equiv\mathcal A_{\mathrm{tot}},
+$$
+because each intermediate concentration appears once with each sign and cancels. The minimum of $n$ numbers with a fixed sum is at most their average, $\min_\rho\mathcal A_\rho\le\mathcal A_{\mathrm{tot}}/n$, with equality only if all are equal. Equality is achievable: the $n-1$ intermediate concentrations are free, and they can be chosen to set $n-1$ affinities to $\mathcal A_{\mathrm{tot}}/n$, the last then following from the sum. Hence
+$$
+B^* = \frac{\mathcal A_{\mathrm{tot}}}{n}.
+$$
+The optimum spreads the total driving force evenly. A pathway with a strongly endergonic step ($\Delta_{\mathrm{r}}G'^\circ\gg0$) can still run, but only if the concentration bounds allow the substrate of that step to accumulate and its product to be depleted. When the bounds prevent it, that step becomes a thermodynamic bottleneck that no amount of enzyme can fully overcome. The aldolase and glyceraldehyde-3-phosphate dehydrogenase steps of glycolysis are known examples.
+
+![A toy four-step pathway with $\Delta_{\mathrm{r}}G'^\circ = (+15, -10, +5, -30)$ kJ mol$^{-1}$ and both ends fixed at 1 mM. With all intermediates at 1 mM the first step runs uphill and cannot carry flux. Optimizing the intermediate concentrations within $[1\ \mu\text{M}, 10\ \text{mM}]$ makes every step downhill. The best achievable minimum driving force is limited by the lower concentration bound on X$_1$: step 1 is the thermodynamic bottleneck.](../figures/ch14-mdf){#fig-ch14-mdf width=85%}
+
+## What dissipation buys
+
+At equilibrium, a system can do nothing interesting: no net fluxes, no memory, no persistent oscillations, and populations fixed by Boltzmann factors of free energies. Free-energy dissipation lifts these restrictions. Three biologically central examples:
+
+### Phosphorylation–dephosphorylation cycles
+
+A protein $E$ is phosphorylated by a kinase using ATP and dephosphorylated by a phosphatase:
+$$
+E + \mathrm{ATP}\xrightarrow{\text{kinase}}E\text{-}P + \mathrm{ADP},\qquad E\text{-}P + \mathrm H_2\mathrm O\xrightarrow{\text{phosphatase}}E + \mathrm P_{\mathrm{i}} .
+$$
+Running once around the cycle hydrolyses one ATP; the cycle affinity is $\Delta G_{\mathrm{ATP}}\approx50$ kJ mol$^{-1}\approx20RT$ [@Qian2007]. If the cell's ATP were at equilibrium with ADP and P$_{\mathrm{i}}$ ($\mathcal A_C = 0$), the fraction of phosphorylated $E$ would be fixed by $\mu^\circ_{E\text{-}P} - \mu^\circ_E$ and the nucleotide concentrations, *independently of the enzymes*: kinases and phosphatases would be mere catalysts and could not regulate anything. Because $\mathcal A_C\gg RT$, the phosphorylated fraction is set instead by the ratio of kinase to phosphatase activities, and can be switched on and off by signals acting on either enzyme. When both enzymes operate near saturation, the response is ultrasensitive (the Goldbeter–Koshland "zero-order" switch). The sharpness of this switch is bounded by the available free energy: it disappears as $\mathcal A_C\to0$.
+
+![A phosphorylation–dephosphorylation cycle. One turn hydrolyses one ATP. Because the cycle affinity is large, the phosphorylated fraction is set by the kinase and phosphatase activities rather than by equilibrium thermodynamics, which makes it regulatable.](../figures/ch14-phospho-cycle){#fig-ch14-phospho-cycle width=85%}
+
+### Kinetic proofreading
+
+The ribosome must choose the correct aminoacyl-tRNA among many similar ones. If the cognate and a near-cognate tRNA differ in binding free energy by $\Delta\Delta G$, an equilibrium discrimination step cannot do better than an error fraction $f_0 = e^{-\Delta\Delta G/RT}$, typically $10^{-2}$. Observed error rates are $10^{-4}$. Hopfield [@Hopfield1974] showed that inserting an irreversible, energy-consuming step (GTP hydrolysis) between initial binding and final incorporation gives the system a second chance to reject the wrong substrate. The error rate can then approach $f_0^2$. The improvement is paid for in dissipation: the proofreading cycle must be driven with a cycle affinity large compared with $RT$, and some correct substrates are discarded too. Accuracy beyond the equilibrium limit is impossible without free-energy consumption, which is a general theme of nonequilibrium biophysics.
+
+### Dynamical complexity
+
+The Lyapunov property of $G$ (@sec-kinetics) excludes multistability, oscillations and spatial patterns in closed systems. In open systems with sufficiently large cycle affinities and nonlinear (cooperative or autocatalytic) kinetics, these all become possible: bistable switches in cell-fate decisions, glycolytic and circadian oscillations, Turing patterns in development. Prigogine called them **dissipative structures**, ordered states maintained by continuous entropy production. Free energy is the necessary condition for such behaviour; the network topology and nonlinearity supply the sufficient ones.
+
+#### A worked oscillator: Sel'kov's model of glycolysis
+
+Glycolysis in yeast extracts oscillates with a period of minutes, driven by the allosteric activation of phosphofructokinase (PFK) by its own product, ADP. Sel'kov's minimal model captures this autocatalysis. In dimensionless form, with $x$ the concentration of ADP and $y$ that of fructose 6-phosphate (F6P),
+$$
+\dot x = -x + ay + x^2y,\qquad \dot y = b - ay - x^2y .
+$$ {#eq-selkov}
+F6P is supplied at the constant rate $b$ (from glucose) and converted to ADP-producing flux by PFK, with a basal rate $ay$ and an autocatalytic rate $x^2y$. ADP is removed linearly (recycled to ATP downstream).
+
+**Fixed point and stability.** Setting both derivatives to zero gives $x^* = b$, $y^* = b/(a+b^2)$. The Jacobian at the fixed point is
+$$
+\mathsf J = \begin{pmatrix}-1 + 2x^*y^* & a + x^{*2}\\ -2x^*y^* & -(a + x^{*2})\end{pmatrix},\qquad
+\det\mathsf J = a + b^2>0,\qquad
+\operatorname{tr}\mathsf J = -\frac{b^4 + (2a-1)b^2 + a + a^2}{a+b^2}.
+$$
+Since the determinant is positive, the fixed point is a node or focus. It is unstable when the trace is positive, and the stability changes through a **Hopf bifurcation** at
+$$
+b^2 = \frac{1 - 2a\pm\sqrt{1-8a}}{2}.
+$$
+Between the two Hopf values (for $a<1/8$), the fixed point is an unstable focus. Trajectories are confined to a bounded trapping region of the positive quadrant, so by the Poincaré–Bendixson theorem they converge to a **limit cycle**: sustained, self-generated oscillations whose amplitude and period are independent of initial conditions [@Strogatz1994]. For $a = 0.08$ and $b = 0.6$ the trace is positive and the system oscillates.
+
+**The thermodynamic content.** Every reaction in @eq-selkov is written as irreversible, i.e. with infinite affinity; the model is driven, implicitly, by the free energy of glucose. If we made each step reversible with finite rate constants obeying detailed balance and closed the system, $G$ would be a Lyapunov function (@sec-kinetics) and oscillations would be impossible. Oscillations require a sufficiently large free-energy throughput. In stochastic versions of such models, with finite molecule numbers, the oscillations become noisy: their phase diffuses and the correlation between successive periods decays. The number of coherent oscillations is bounded by the free energy dissipated per period [@Cao2015], so precise biochemical clocks, like precise sensors and accurate copying, cost free energy. This connects the deterministic picture of dissipative structures to the stochastic thermodynamics of @sec-stoch-thermo.
+
+![Sel'kov's glycolytic oscillator (@eq-selkov) with $a = 0.08$, $b = 0.6$. Left: phase plane with nullclines (grey), the unstable fixed point (red) and a trajectory converging to the limit cycle. Right: sustained oscillations of ADP and F6P.](../figures/ch14-selkov){#fig-ch14-selkov width=85%}
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: Where is the free energy dissipated?
+
+Take the pathway $S\rightleftharpoons M\rightleftharpoons W$ with $k_1 = 10$, $k_{-1} = 1$, $k_2 = 1$ and $k_{-2} = 0.1$ (s$^{-1}$), and clamp $c_S = c_W = 1$ (in units of $c^\circ$).
+
+- Intermediate: $\bar c_M = (k_1c_S + k_{-2}c_W)/(k_{-1}+k_2) = 10.1/2 = 5.05$.
+- Flux: $J = k_1c_S - k_{-1}\bar c_M = 4.95$ s$^{-1}$.
+- Step affinities: $\mathcal A_1/RT = \ln(k_1c_S/k_{-1}\bar c_M) = 0.68$ and $\mathcal A_2/RT = \ln(k_2\bar c_M/k_{-2}c_W) = 3.92$. Their sum, 4.61, equals $\ln(k_1k_2c_S/k_{-1}k_{-2}c_W) = \ln100$, as it must.
+
+So 85 % of the free energy is dissipated in the second step, the slower one, and $\mu_M$ sits close to $\mu_S$. Speeding up step 2 tenfold would increase $J$, while speeding up step 1 would barely change it: the slow, far-from-equilibrium step controls the flux (compare the metabolic control analysis of @sec-enzymes).
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- A NESS has constant concentrations but nonzero fluxes, unequal chemical potentials, and continuous free-energy dissipation balanced by input from reservoirs.
+- For a pathway between clamped source and sink, the forward/backward flux ratio is $e^{\Delta\mu/RT}$ whatever the kinetics, and the dissipation $J\Delta\mu$ concentrates in the slowest step.
+- In networks, entropy production decomposes over cycles: $T\dot S_{\mathrm{i}} = V\sum_CJ_C\mathcal A_C$. Internal cycles have zero affinity; driven cycles have affinities set by the chemostats.
+- A kinetic model is at equilibrium iff all cycles satisfy Wegscheider's condition.
+- Dissipation enables regulation by covalent modification, error correction beyond the equilibrium limit, and complex dynamics such as the limit-cycle oscillations of Sel'kov's glycolysis model.
+- Flux balance analysis constrains fluxes by stoichiometry; the loop law forbids flux around internal cycles; thermodynamics-based flux analysis and the max–min driving force use $\Delta_{\mathrm{r}}G'^\circ$ and concentration bounds to identify irreversible steps and thermodynamic bottlenecks.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @Hill1977: cycle kinetics and free-energy transduction; the foundation of this chapter.
+- @Schnakenberg1976: network theory of master equations and cycle decomposition.
+- @Qian2007: open chemical systems and the energetics of cellular signalling.
+- @Palsson2015: constraint-based analysis of metabolic networks.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Verify @eq-ness-flux and show that $\mu_W<\mu_M<\mu_S$ when $J>0$. Show that, when $k_2\gg k_{-1}$, almost all of $\Delta\mu$ is dissipated in the first step.
+2. For the pathway $S\rightleftharpoons M\rightleftharpoons W$, compute the fraction $\mathcal A_1/\Delta\mu$ of the total dissipation that occurs in the first step as a function of $k_2/k_{-1}$ at fixed $\Delta\mu$. Which step should a cell regulate to control the flux?
+3. Find the cycles of the network $E+S\rightleftharpoons ES\rightleftharpoons E+P$ with $S$ and $P$ chemostatted, and show that its cycle affinity is $\mu_S - \mu_P$.
+4. **Futile cycle.** Write the four-state (E, E·ATP, E-P, E-P·H$_2$O) cycle with pseudo-first-order rate constants, apply @eq-cycle-affinity and show that $\mathcal A_C = -\Delta_{\mathrm{r}}G_{\mathrm{ATP}}$.
+5. Using the matrix-tree theorem, compute the stationary probabilities and cycle flux of a three-state cycle with arbitrary rate constants.
+6. **Proofreading.** In Hopfield's scheme with one proofreading step, show that the error fraction is $f_0^2$ in the limit where the energy-driven step is irreversible and discard rates are much faster than forward incorporation for both substrates. What happens to $f$ if the cycle affinity tends to zero?
+7. Show that @eq-fba with a two-reaction internal cycle ($A\rightleftharpoons B$ catalysed by two different enzymes) admits unbounded cycle flux, and that the loop law eliminates it.
+8. **Max–min driving force.** A three-step pathway has $\Delta_{\mathrm{r}}G'^\circ = (+8, -25, -5)$ kJ mol$^{-1}$, with substrate and product fixed at 1 mM. Compute $B^*$ with unbounded intermediates, and again with all intermediates restricted to $[1\ \mu\text{M}, 10\ \text{mM}]$ (solve the LP numerically or by hand). Which step is the bottleneck?
+9. **Sel'kov model.** Derive the Jacobian and the Hopf condition. For $a = 0.08$, find the range of $b$ for which the system oscillates and integrate @eq-selkov numerically to find the period at $b = 0.6$.
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. [S] Compute the steady state of a random 6-state Markov network both by solving $\mathsf W\mathbf P = 0$ and by the matrix-tree theorem, and decompose the entropy production into cycle contributions.
+2. Solve the max–min driving force problem for a linear pathway of five reactions by linear programming, with concentration bounds 1 µM–10 mM, and identify the bottleneck reactions.
+3. Integrate Sel'kov's model and map the region of the parameter plane where sustained oscillations occur. Compare with the Hopf condition.
+
+<!-- computational:end -->
