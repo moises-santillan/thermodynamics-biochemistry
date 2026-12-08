@@ -22,7 +22,7 @@ keywords:
   - biophysics
   - textbook
 # After the first Zenodo release, add the concept DOI here:
-# doi: "10.5281/zenodo.XXXXXXX"
+  doi: "10.5281/zenodo.24986687"
 preferred-citation:
   type: book
   title: "Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students"
@@ -33,4 +33,6 @@ preferred-citation:
   year: 2026
   edition: "Preprint, version 0.1"
   url: "https://moises-santillan.github.io/thermodynamics-biochemistry/"
-  # doi: "10.5281/zenodo.XXXXXXX"
+  doi: "10.5281/zenodo.24986687"
+ # doi: "10.5281/zenodo.XXXXXXX"
+"

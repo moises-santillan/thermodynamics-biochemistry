@@ -96,10 +96,11 @@ Several ideas in Parts IV–VI were first developed in that monograph: treating 
 
 Santillán, M. (2026). *Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry: Foundations for Graduate Students* (preprint, version 0.1). <https://moises-santillan.github.io/thermodynamics-biochemistry/>
 
-<!-- After the first Zenodo release, add: DOI: [10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+DOI: [10.5281/zenodo.24986687](https://doi.org/10.5281/zenodo.24986687)
 
 The repository's `CITATION.cff` file gives the same reference in machine-readable form; GitHub shows it under "Cite this repository".
 
 ## Licence
 
 © 2026 Moisés Santillán ([ORCID 0000-0001-8605-7451](https://orcid.org/0000-0001-8605-7451)). The text and figures are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The scripts that generate the figures and the reference solutions are licensed under the MIT licence. See `LICENSE.md` in the repository.
+sa/4.0/). The scripts that generate the figures and the reference solutions are licensed under the MIT licence. See `LICENSE.md` in the repository.

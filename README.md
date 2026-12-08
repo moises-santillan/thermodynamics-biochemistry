@@ -4,9 +4,8 @@
 
 Moisés Santillán · [ORCID 0000-0001-8605-7451](https://orcid.org/0000-0001-8605-7451) · Cinvestav, Unidad Monterrey
 
-<!-- After the first Zenodo release, replace XXXXXXX with the concept record number:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24986687.svg)](https://doi.org/10.5281/zenodo.24986687)
+
 
 **Read online:** <https://moises-santillan.github.io/thermodynamics-biochemistry/>
 
@@ -70,3 +69,5 @@ GitHub's "Cite this repository" button, which reads `CITATION.cff`, gives the sa
 ## Licence
 
 Text and figures: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Code: MIT. See [LICENSE.md](LICENSE.md).
+//creativecommons.org/licenses/by-nc-sa/4.0/). Code: MIT. See [LICENSE.md](LICENSE.md).
+rg/licenses/by-nc-sa/4.0/). Code: MIT. See [LICENSE.md](LICENSE.md).
