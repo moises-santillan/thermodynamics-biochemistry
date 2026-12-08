@@ -1,0 +1,71 @@
+# Hints and answers to selected exercises {#sec-hints}
+
+This appendix gives hints for derivations and numerical answers for calculations, for about two exercises per chapter. Exercise numbers refer to the exercise list at the end of each chapter. Numerical answers are rounded and use $T = 298$ K unless the exercise states otherwise. A complete solutions manual is intended for instructors.
+
+## Equilibrium thermodynamics
+
+**@sec-laws, Exercise 2.** In the free expansion $Q = W = 0$, so $\Delta U = 0$ and $T$ is unchanged. Entropy is a state function, so compute it along a reversible isotherm: $\Delta S_{\mathrm{gas}} = R\ln2 = 5.76$ J K$^{-1}$. The surroundings are untouched, so $\Delta S_{\mathrm{univ}} = 5.76$ J K$^{-1}$. In the reversible isothermal expansion the gas gains the same 5.76 J K$^{-1}$, the reservoir loses it, and $\Delta S_{\mathrm{univ}} = 0$.
+
+**@sec-formal, Exercise 2.** Use the energy equation $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$. For van der Waals, $T(\partial P/\partial T)_V = NRT/(V-Nb)$, so $(\partial U/\partial V)_T = aN^2/V^2$. Integrate from $V = \infty$, where the gas is ideal.
+
+**@sec-mixtures, Exercise 2.** Write Gibbs–Duhem as $x_1\,\mathrm d\ln a_1 + x_2\,\mathrm d\ln a_2 = 0$. Henry's law gives $\mathrm d\ln a_2 = \mathrm d\ln x_2$, hence $\mathrm d\ln a_1 = -(x_2/x_1)\,\mathrm d\ln x_2 = \mathrm d\ln x_1$ (since $\mathrm dx_1 = -\mathrm dx_2$). Integrating from the pure solvent, where $a_1 = x_1 = 1$, gives $a_1 = x_1$.
+
+## Statistical physics
+
+**@sec-csm, Exercise 2.** Write $F[\rho] = \langle E\rangle_\rho + k_{\mathrm{B}}T\langle\ln\rho\rangle_\rho$ and substitute $E = -k_{\mathrm{B}}T\ln(Z\rho_{\mathrm{eq}})$. The terms combine to $F_{\mathrm{eq}} + k_{\mathrm{B}}T\sum\rho\ln(\rho/\rho_{\mathrm{eq}})$. Gibbs' inequality, $\ln x\le x-1$, shows that the divergence is non-negative.
+
+**@sec-qsm, Exercise 1.** A pure state has a density matrix with one eigenvalue 1 and the rest 0, and $0\ln0 = 0$. The maximally mixed state is $\rho = \mathbb 1/d$, so $S = -k_{\mathrm{B}}\,\mathrm{tr}\,\rho\ln\rho = k_{\mathrm{B}}\ln d$.
+
+**@sec-interacting, Exercise 3.** The critical point is where $\partial^2\Delta g/\partial\phi^2 = \partial^3\Delta g/\partial\phi^3 = 0$, with $\Delta g/RT = (\phi/L)\ln\phi + (1-\phi)\ln(1-\phi) + \chi\phi(1-\phi)$. The second condition gives $1/(L\phi^2) = 1/(1-\phi)^2$, hence $\phi_c = 1/(1+\sqrt L)$. Substitute into the first.
+
+**@sec-macromolecules, Exercise 1.** $\Delta G^\circ_{\mathrm{unf}}(310\ \mathrm K) = \Delta H_m(1 - T/T_m) = 21.2$ kJ mol$^{-1}$. Then $\Delta G/RT = 8.2$ and the fraction unfolded is $1/(1+e^{8.2})\approx3\times10^{-4}$.
+
+**@sec-macromolecules, Exercise 2.** $\langle H\rangle = \Delta H\,P_B$ with $P_B = 1/(1+e^{\Delta G/RT})$, and $\mathrm dP_B/\mathrm dT = P_AP_B\Delta H/RT^2$ by van 't Hoff. The integral of $\Delta H\,\mathrm dP_B/\mathrm dT$ is $\Delta H\,[P_B]_0^\infty = \Delta H$.
+
+## Chemical and biochemical thermodynamics
+
+**@sec-chem-eq, Exercise 2.** With $K_d = c_A^2/c_D$ and $c_T = c_A + 2c_D$, the monomer concentration is $c_A = \tfrac{K_d}{4}\left(\sqrt{1 + 8c_T/K_d} - 1\right)$. Half of the protein is dimeric when $2c_D = c_A$, i.e. $c_A = K_d/2$ and $c_T = K_d = 1\ \mu$M.
+
+**@sec-chem-eq, Exercise 3.** $\Delta_{\mathrm{r}}G' = 24 + RT\ln(10^{-5}\cdot10^{-5}/10^{-5}) \approx 24 - 28.5 = -4.5$ kJ mol$^{-1}$ (about $-5.7$ at 310 K). One substrate gives two products, so the reaction quotient scales with the overall concentration: diluting all three metabolites tenfold shifts $\Delta_{\mathrm{r}}G'$ by $-RT\ln10$.
+
+**@sec-binding, Exercise 1.** $\theta = c/(K+c)$ gives $c_{90} = 9K$ and $c_{10} = K/9$. For the Hill function, $c^n/(K^n+c^n)$, the same steps give $c_{90}/c_{10} = 81^{1/n}$.
+
+**@sec-membranes, Exercise 3.** Four extra CH$_2$ groups lower $\mu_1^\circ - \mu_M^\circ$ by a further 12 kJ mol$^{-1}$. The CMC scales as $e^{-(\mu_1^\circ-\mu_M^\circ)/RT}$, so it falls by $e^{12/2.48}\approx130$-fold.
+
+**@sec-electrochem, Exercise 1.** At 18 °C, $RT/F = 25.1$ mV. $E_{\mathrm{K}} = 25.1\ln(20/400) = -75$ mV; $E_{\mathrm{Na}} = 25.1\ln(440/50) = +55$ mV; $E_{\mathrm{Cl}} = -25.1\ln(560/52) = -60$ mV.
+
+## Kinetics and irreversible thermodynamics
+
+**@sec-kinetics, Exercise 1.** $1/c_A = 1/c_A(0) + 2kt$, so $t_{1/2} = 1/(2kc_A(0))$, which depends on the initial concentration, as for any second-order process.
+
+**@sec-kinetics, Exercise 3.** $k_{\mathrm{B}}T/h = 6.2\times10^{12}$ s$^{-1}$. For $k = 10^3$ s$^{-1}$, $\Delta G^\ddagger = RT\ln(6.2\times10^{9}) = 56$ kJ mol$^{-1}$. A 1-hour half-life ($k = 1.9\times10^{-4}$ s$^{-1}$) needs $\Delta G^\ddagger = 94$ kJ mol$^{-1}$.
+
+**@sec-lit, Exercise 3.** $D = k_{\mathrm{B}}T/6\pi\eta a$ with $\eta = 0.89$ mPa s: glucose $6\times10^{-10}$, GFP $1.0\times10^{-10}$, ribosome $2\times10^{-11}$ m$^2$ s$^{-1}$. In cytoplasm divide by 3.
+
+**@sec-ness, Exercise 1.** Solve $\mathrm dc_M/\mathrm dt = 0$ for $\bar c_M$ and substitute into $J = k_1c_S - k_{-1}\bar c_M$. When $k_2\gg k_{-1}$ (with $k_{-2}/k_2$ fixed by detailed balance), $\bar c_M\to k_{-2}c_W/k_2$, i.e. $M$ equilibrates with $W$, so $\mu_M\to\mu_W$ and $\mathcal A_2\to0$.
+
+## Stochastic processes and thermodynamics
+
+**@sec-markov, Exercise 2.** Detailed balance between $n$ and $n+1$ molecules in $A$ requires $\beta(n_T-n)P(n) = \alpha(n+1)P(n+1)$. Iterating from $n = 0$ gives $P(n)\propto\binom{n_T}{n}(\beta/\alpha)^n$, the binomial distribution with $\bar P_A = \beta/(\alpha+\beta)$.
+
+**@sec-cme, Exercise 2.** Characteristics give $G = \left(1 + (z-1)e^{-\gamma t}\right)^{n_0}\exp\left[\tfrac\lambda\gamma(z-1)(1-e^{-\gamma t})\right]$. The first factor is the generating function of a binomial distribution (surviving initial molecules), the second that of a Poisson distribution (newly made molecules); a product of generating functions is a convolution of distributions.
+
+**@sec-brownian, Exercise 1.** $\langle v^2\rangle = \Gamma/m\zeta$ and equipartition give $\Gamma = 2\zeta k_{\mathrm{B}}T$. For a 50 kDa protein ($m = 8.3\times10^{-23}$ kg, $a\approx2.5$ nm, $\zeta\approx4\times10^{-11}$ kg s$^{-1}$), $m/\zeta\approx2$ ps.
+
+**@sec-brownian, Exercise 6.** $\mathcal G = Da/\ell = 2\times10^{-19}$ m$^3$ s$^{-1}$ per junction, and $\mathcal G(1/V_1 + 1/V_2) = 2\times10^{-4}$ s$^{-1}$. Equilibration within a minute needs about 80 junctions; real gap-junction plaques contain hundreds to thousands.
+
+**@sec-timescales, Exercise 7.** Product rebinding also feeds the fast subsystem, so conditioned on $n_P$ the enzyme is bound with odds $\langle n_{ES}\rangle/\langle n_E\rangle = (k_1c_S + k_{-2}c_P)/(k_{-1}+k_{\mathrm{cat}})$. The reduced birth and death propensities are $k_{\mathrm{cat}}\langle n_{ES}\rangle$ and $k_{-2}c_P\langle n_E\rangle$ (in molecule units). Setting them equal and substituting the odds, the $k_{\mathrm{cat}}k_{-2}c_P$ terms cancel and $k_1k_{\mathrm{cat}}c_S = k_{-1}k_{-2}c_P$, which is the Haldane relation.
+
+**@sec-stoch-thermo, Exercise 3.** Multiply Crooks, $P_F(W)/P_R(-W) = e^{\beta(W-\Delta F)}$, by $e^{-\beta W}$ and integrate over $W$. Normalization of $P_R$ gives $\langle e^{-\beta W}\rangle_F = e^{-\beta\Delta F}$.
+
+## Applications
+
+**@sec-enzymes, Exercise 3.** The fraction of forward activity that yields net flux is $1 - J_-/J_+ = 1 - (p/s)/K_{\mathrm{eq}} = 1 - 10/20 = 0.5$. Half of the enzyme's catalytic effort is cancelled by the reverse reaction.
+
+**@sec-gene, Exercise 3.** With $p_{\mathrm{on}} = K_R/(c_R+K_R)$ and $\mu = \lambda_M/\gamma_M$, the mixture has mean $p_{\mathrm{on}}\mu$ and variance $p_{\mathrm{on}}\mu + p_{\mathrm{on}}p_{\mathrm{off}}\mu^2$, so $\mathrm{Fano} = 1 + p_{\mathrm{off}}\mu$, the slow-switching limit of @eq-telegraph.
+
+**@sec-channels, Exercise 1.** $\bar P_O = 0.4/3.4 = 0.12$; mean open time $1/k_{oc} = 0.33$ ms; mean closed time $1/k_{co} = 2.5$ ms; fraction of time open $= \bar P_O$ (ergodicity).
+
+**@sec-channels, Exercise 3.** Raising $\bar P_O$ from 0.1 to 0.9 requires $z_gF\Delta V/RT = 2\ln9$, so $\Delta V = 2\ln9\,(RT/F)/z_g = 9.8$ mV at 310 K.
+
+**@sec-motors, Exercise 3.** $\Delta\mu = 30.5 - RT\ln(10^{-5}\cdot10^{-3}/10^{-3}) = 59$ kJ mol$^{-1}$, i.e. 98 pN nm per molecule. The work per step at stall is $6.5\times8 = 52$ pN nm, so the efficiency at stall is about 0.53.

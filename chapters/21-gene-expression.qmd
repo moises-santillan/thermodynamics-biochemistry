@@ -1,0 +1,178 @@
+# Gene expression and its regulation {#sec-gene}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- model transcription and translation as stochastic processes;
+- distinguish fast and slow promoter regulation by their noise signatures;
+- derive the negative binomial distribution of proteins produced in bursts;
+- separate intrinsic and extrinsic noise;
+- estimate the free-energy cost of gene expression.
+
+:::
+
+<!-- objectives:end -->
+
+Gene expression is the paradigmatic stochastic process of cell biology. A gene is present in one or a few copies, transcription factors in tens to thousands, and many mRNAs in fewer than ten copies per cell. Genetically identical cells in identical environments therefore differ in their protein content, sometimes dramatically [@Elowitz2002; @Golding2005]. This chapter builds models of gene expression of increasing realism [@Santillan2014, Ch. 8], analyses them stochastically, deterministically and thermodynamically, and shows how the time scale of regulation shapes the noise.
+
+A useful number to keep in mind: in an *E. coli* cell ($V\approx1$ fL, $\Omega = N_{\mathrm{A}}V\approx6\times10^8$ M$^{-1}$), one molecule corresponds to about 1.7 nM (@sec-units).
+
+## Constitutive transcription
+
+At an unregulated promoter, initiation is a sequence of steps: RNA polymerase (pol) finds the promoter $G$ and forms a closed complex; the complex isomerizes, melting about a dozen base pairs into an open complex; the polymerase escapes the promoter and elongates; the transcript is released. Single-molecule and kinetic studies show that the first step is reversible and fast, while open-complex formation is slow and nearly irreversible [@McClure1985]. A minimal model therefore keeps one reversible binding step and lumps everything after it into one irreversible event of rate $k_{\mathrm{ini}}$:
+$$
+G + \mathrm{pol}\ \underset{k_{\mathrm{pol}}^-}{\overset{k_{\mathrm{pol}}^+}{\rightleftharpoons}}\ G{\cdot}\mathrm{pol}\ \xrightarrow{k_{\mathrm{ini}}}\ G + \mathrm{pol} + M,\qquad M\xrightarrow{\gamma_M}\varnothing .
+$$
+Formally this is Michaelis–Menten kinetics with the gene as the enzyme, free polymerase as the substrate and mRNA as the product, so the reduction of @sec-timescales applies directly when binding is fast. Its consequences are worth stating in biological terms. The polymerase occupancy of the promoter, $c_{\mathrm{pol}}/(c_{\mathrm{pol}}+K_{\mathrm{pol}})$ with $K_{\mathrm{pol}} = k_{\mathrm{pol}}^-/k_{\mathrm{pol}}^+$, multiplies the maximal initiation rate to give the effective transcription rate per gene copy,
+$$
+\lambda_M = k_{\mathrm{ini}}\,\frac{c_{\mathrm{pol}}}{c_{\mathrm{pol}}+K_{\mathrm{pol}}} .
+$$
+Because each initiation is an independent rare event, transcripts are produced by a Poisson process, and with first-order degradation the copy number is a birth–death process (@sec-cme): Poisson-distributed, with mean $\lambda_M/\gamma_M$, Fano factor 1, and a relaxation time $1/\gamma_M$ that in bacteria is a few minutes. Measured mRNA distributions of constitutive bacterial genes are indeed close to Poisson; departures from Fano factor 1 are the signature of the regulatory mechanisms discussed next.
+
+![Reaction scheme of the gene-expression models in this chapter: promoter switching, transcription, translation and degradation.](../figures/ch21-scheme){#fig-ch21-scheme width=85%}
+
+## Regulation by a fast repressor
+
+A repressor $R$ binds an operator overlapping the promoter and prevents initiation. If repressor binding and unbinding are fast compared with transcription, the promoter's states (free, polymerase-bound, repressor-bound, both) equilibrate quickly. With independent binding sites (@sec-binding), the probability of the transcriptionally active state (polymerase bound, repressor absent) is
+$$
+P_{\mathrm{active}} = \frac{c_{\mathrm{pol}}/K_{\mathrm{pol}}}{(1+c_{\mathrm{pol}}/K_{\mathrm{pol}})(1+c_R/K_R)} = \frac{c_{\mathrm{pol}}}{c_{\mathrm{pol}}+K_{\mathrm{pol}}}\cdot\frac{K_R}{c_R+K_R}.
+$$ {#eq-fast-repression}
+The effective transcription rate becomes $\lambda_M = k_{\mathrm{ini}}P_{\mathrm{active}}$, and mRNA statistics remain Poisson. The repressor simply rescales the synthesis rate. This "thermodynamic model" of gene regulation [@Ackers1982; @Bintu2005] extends to any number of regulators: $P_{\mathrm{active}}$ is the ratio of the active terms of the promoter's binding polynomial to the whole polynomial, with cooperative interactions entering as $e^{-\Delta G_{\mathrm{coop}}/RT}$ factors. It is called "thermodynamic" because the fast promoter subsystem is at equilibrium: it dissipates no free energy.
+
+![Stationary mRNA distributions for a promoter active 50 % of the time with $\lambda_M/\gamma_M = 10$. Fast regulation gives a Poisson distribution. Very slow regulation gives the bimodal mixture of the slow-switching limit: cells are either off or on.](../figures/ch21-distributions){#fig-ch21-distributions width=85%}
+
+## Regulation by a slow repressor: bursting
+
+Real-time measurements in single bacteria show that repressor binding and unbinding can be the *slowest* processes in gene expression [@Golding2005]. The promoter then switches between an active state, where it transcribes at rate $\lambda_M$, and a repressed state, where it is silent, on time scales of minutes to tens of minutes. This is the **telegraph model**:
+$$
+D_{\mathrm{off}}\ \underset{k_{\mathrm{off}}}{\overset{k_{\mathrm{on}}}{\rightleftharpoons}}\ D_{\mathrm{on}},\qquad D_{\mathrm{on}}\xrightarrow{\lambda_M}D_{\mathrm{on}}+M,\qquad M\xrightarrow{\gamma_M}\varnothing,
+$$
+with $k_{\mathrm{off}} = k_R^+c_R$ (repressor binding) and $k_{\mathrm{on}} = k_R^-$ (unbinding). For a single gene copy, the master equation for $P(d,n_M,t)$, with $d\in\{0,1\}$, can be solved exactly [@PeccoudYcart1995]. Its mean and Fano factor are
+$$
+\bar n_M = \frac{\lambda_M}{\gamma_M}\frac{k_{\mathrm{on}}}{k_{\mathrm{on}}+k_{\mathrm{off}}},\qquad
+\mathrm{Fano} = 1 + \frac{\lambda_M}{k_{\mathrm{on}}+k_{\mathrm{off}}+\gamma_M}\cdot\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}+k_{\mathrm{off}}}.
+$$ {#eq-telegraph}
+The **mean is the same as with fast regulation**, since $k_{\mathrm{on}}/(k_{\mathrm{on}}+k_{\mathrm{off}}) = K_R/(c_R+K_R)$. The **noise is not**: the Fano factor exceeds 1, and it is largest when promoter switching is slow compared with mRNA degradation.
+
+Two limits illuminate the physics:
+
+- **Very slow switching** ($k_{\mathrm{on}},k_{\mathrm{off}}\ll\gamma_M$). mRNA follows the promoter state quasi-statically: it is essentially absent while the promoter is off and Poisson-distributed with mean $\lambda_M/\gamma_M$ while it is on. The stationary distribution is then a weighted mixture of a spike at zero and a Poisson distribution:
+$$
+P(n_M)\approx\frac{c_R}{c_R+K_R}\,\delta_{n_M,0} + \frac{K_R}{c_R+K_R}\,\frac{(\lambda_M/\gamma_M)^{n_M}}{n_M!}e^{-\lambda_M/\gamma_M},
+$$
+which is bimodal when $\lambda_M/\gamma_M$ is large. Cells are either "off" or "on", and the population is heterogeneous.
+- **Short, rare active periods** ($k_{\mathrm{off}}\gg k_{\mathrm{on}}$, $k_{\mathrm{off}}\gg\gamma_M$). Transcription occurs in **bursts**: each active period produces a geometrically distributed number of mRNAs with mean $b = \lambda_M/k_{\mathrm{off}}$, and bursts arrive as a Poisson process at rate $k_{\mathrm{on}}$. The Fano factor approaches $1+b$.
+
+Deterministically, the mean promoter activity $\langle d\rangle$ and mean mRNA obey linear equations whose stationary values coincide with those of the fast-regulation model. Fast and slow regulation are indistinguishable at the level of averages but differ radically in single cells. Deterministic models of gene networks capture what happens on average, but not cell-to-cell variability, and may miss bimodality altogether.
+
+![mRNA trajectories for a promoter active half of the time (shading: promoter on). With fast switching (top), expression resembles constitutive Poisson expression at half the rate. With slow switching (bottom), the cell alternates between long silent and long active periods. The mean is the same in both cases, but the noise is far larger.](../figures/ch21-telegraph){#fig-ch21-telegraph width=85%}
+
+## Translation and protein noise
+
+Proteins are translated from mRNA by ribosomes. Adding translation and protein degradation:
+$$
+M\xrightarrow{k_P}M + Pr,\qquad Pr\xrightarrow{\gamma_P}\varnothing ,
+$$
+with $k_P$ the translation rate per mRNA. Typically mRNAs live minutes while proteins are stable and diluted by growth over an hour or more: $\gamma_P\ll\gamma_M$.
+
+**Mean behaviour.** Since all propensities are linear, the means obey
+$$
+\frac{\mathrm d\langle n_M\rangle}{\mathrm dt} = \lambda_M - \gamma_M\langle n_M\rangle,\qquad
+\frac{\mathrm d\langle n_P\rangle}{\mathrm dt} = k_P\langle n_M\rangle - \gamma_P\langle n_P\rangle,
+$$
+with $\bar n_P = \lambda_Mk_P/(\gamma_M\gamma_P)$.
+
+**Translational bursts.** A newly made mRNA is translated a random number of times before it is degraded. Each time, it is either translated (propensity $k_P$) or degraded (propensity $\gamma_M$), so the number of proteins made per mRNA is geometric:
+$$
+\Pr(r) = \left(\frac{k_P}{k_P+\gamma_M}\right)^r\frac{\gamma_M}{k_P+\gamma_M},\qquad\langle r\rangle = b = \frac{k_P}{\gamma_M}.
+$$
+When $\gamma_P\ll\gamma_M$, each mRNA produces an effectively instantaneous **burst** of proteins on the protein time scale. The protein master equation becomes
+$$
+\frac{\partial P(n,t)}{\partial t} = \lambda_M\sum_{r\ge1}\Pr(r)\left[P(n-r,t) - P(n,t)\right] + \gamma_P\left[(n+1)P(n+1,t) - nP(n,t)\right],
+$$
+whose stationary solution is a **negative binomial distribution** [@ShahrezaeiSwain2008]:
+$$
+P(n) = \frac{\Gamma(a+n)}{n!\,\Gamma(a)}\left(\frac{b}{1+b}\right)^n\left(\frac{1}{1+b}\right)^a,\qquad a = \frac{\lambda_M}{\gamma_P},
+$$ {#eq-negative-binomial}
+with mean $ab = \bar n_P$ and Fano factor $1+b$. Burst frequency $a$ and burst size $b$ can be read off from measured protein distributions. Typical bacterial values are $a\sim0.1$–10 bursts per cell cycle and $b\sim1$–1000 proteins per burst.
+
+This result is a useful warning about time-scale arguments. mRNA is indeed fast compared with protein *degradation*, and one might be tempted to replace $n_M$ by its mean in the protein equation. That would give a Poisson protein distribution, with Fano factor 1 instead of $1+b$. The error comes from treating translation, whose rate $k_P$ is comparable to or larger than $\gamma_M$, as if it were slow: what is fast is the *burst*, not each translation event. The correct reduction (@sec-timescales) eliminates mRNA by integrating over its lifetime, which turns individual translation events into a compound jump. Both reductions give the same mean equations, so no deterministic measurement can tell them apart; only the distribution can.
+
+**Intrinsic and extrinsic noise.** The noise computed above is *intrinsic*: it arises from the randomness of the reactions of the gene itself. Cells also differ in polymerase, ribosome and regulator concentrations, cell volume and cell-cycle phase, which modulate all genes together (*extrinsic* noise). Dual-reporter experiments, two identical genes with different fluorescent proteins in the same cell, separate the two [@Elowitz2002]: intrinsic noise makes the reporters differ, extrinsic noise makes them co-vary.
+
+![Stationary protein distributions in the bursty limit (@eq-negative-binomial) with the same mean $ab = 100$. Rare, large bursts (small $a$, large $b$) produce broad, skewed distributions with Fano factor $1+b$; frequent small bursts approach a Poisson distribution.](../figures/ch21-negative-binomial){#fig-ch21-negative-binomial width=85%}
+
+## Feedback
+
+Many genes regulate themselves. In **negative autoregulation**, the protein represses its own promoter, which speeds up the response and reduces noise relative to an unregulated gene of the same mean. Combining a slow-repressor promoter with protein bursts yields a master equation that can be reduced by time-scale separation and solved numerically [@ZeronSantillan2010]. In **positive autoregulation**, the protein activates its own gene. With cooperative activation (Hill coefficient > 1), the deterministic model can be bistable, and the stochastic model shows noise-driven switching between low and high states. This is the basis of many cell-fate decisions. Such behaviour requires a nonequilibrium driving force (@sec-ness), supplied by the continuous synthesis and degradation of mRNA and protein.
+
+## Thermodynamics of gene expression
+
+The promoter's binding and unbinding of polymerase and regulators involve a fixed number of molecules switching between states. In the stationary state they are at chemical equilibrium and dissipate nothing. All the dissipation is associated with **synthesis and degradation**: substrates (nucleotide triphosphates, charged tRNAs, GTP, ATP) at high chemical potential are converted into macromolecules and eventually into degradation products at low chemical potential. In the stationary state, the synthesis and degradation rates are equal, and the rate of free-energy dissipation per gene is
+$$
+\dot Q_M = \bar\lambda_M\left(\mu_{S_M} - \mu_{Y_M}\right),\qquad \dot Q_P = \bar\lambda_M\frac{k_P}{\gamma_M}\left(\mu_{S_P} - \mu_{Y_P}\right),
+$$
+where $\bar\lambda_M = k_{\mathrm{ini}}P_{\mathrm{active}}$ is the mean transcription rate, $S$ denotes the precursors (per mRNA or per protein molecule) and $Y$ the degradation products. Since the dissipation rate is linear in the transcription rate, its long-time average depends only on $P_{\mathrm{active}}$ and not on how fast the promoter switches. Bursty and non-bursty genes of the same mean expression cost the same free energy per unit time; bursting changes how that cost is distributed in time, not its total.
+
+The numbers are large. Each peptide bond costs about four phosphoanhydride bonds (two for amino-acid activation and two GTP in elongation), so the polymerization of a 300-residue protein dissipates about $1200\times50$ kJ mol$^{-1}\approx6\times10^4$ kJ per mole of protein. Protein synthesis accounts for the majority of the ATP budget of a growing bacterium. The thermodynamic uncertainty relation (@sec-stoch-thermo) adds a further constraint. Making protein levels precise requires many synthesis events per cell cycle, and each event dissipates free energy. Precision in gene expression is paid for in ATP.
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: Reading burst parameters from a protein distribution
+
+Single-cell fluorescence of a constitutively expressed protein gives a mean of 500 molecules and a variance of $1.3\times10^4$. The Fano factor is $1.3\times10^4/500 = 26$. Interpreting the distribution as negative binomial (@eq-negative-binomial),
+$$
+b = \mathrm{Fano} - 1 = 25\ \text{proteins per burst},\qquad a = \frac{\langle n\rangle}{b} = 20\ \text{bursts per protein lifetime}.
+$$
+If the protein is stable and diluted by growth with a 30-minute doubling time ($\gamma_P = \ln2/30$ min$^{-1}$, lifetime 43 min), mRNAs are made at $a\gamma_P\approx0.46$ min$^{-1}$, about one every two minutes. If the mRNA lifetime is 2 min, each mRNA is translated $b\gamma_M = 25\times0.5 = 12.5$ times per minute.
+
+These numbers assume that all the noise is intrinsic. Extrinsic noise (@sec-gene) inflates the Fano factor, so in practice the dual-reporter method is needed to separate the two.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- Constitutive transcription with fast polymerase binding yields Poisson mRNA statistics with mean $\lambda_M/\gamma_M$.
+- Fast regulation rescales the transcription rate by the equilibrium probability of the active promoter state (the thermodynamic model); noise stays Poissonian.
+- Slow regulation produces telegraph switching and transcriptional bursting; means are unchanged, Fano factors exceed 1, and distributions may be bimodal.
+- Translation of short-lived mRNAs produces geometric protein bursts and negative-binomial protein distributions with Fano factor $1+b$.
+- Deterministic models capture means but not variability; feedback shapes both.
+- Promoter switching dissipates no free energy; synthesis and degradation dissipate a great deal, and precision costs ATP.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @RajvanOudenaarden2008: a review of stochastic gene expression and its consequences.
+- @Paulsson2004: a compact framework for noise propagation in gene networks.
+- @Alon2019: design principles of gene circuits, including feedback.
+- @Phillips2013: the thermodynamic model of transcriptional regulation.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Derive @eq-fast-repression from the binding polynomial of a promoter with independent polymerase and repressor sites. Generalize to an activator that interacts cooperatively with polymerase.
+2. From the telegraph master equation, derive the equations for $\langle d\rangle$, $\langle n_M\rangle$, $\langle dn_M\rangle$ and $\langle n_M^2\rangle$, and obtain @eq-telegraph.
+3. Show that the mixture distribution of the slow-switching limit has the same mean as the fast-regulation Poisson distribution and compute its Fano factor.
+4. Verify that @eq-negative-binomial solves the stationary bursty master equation using generating functions.
+5. A protein has mean 500 copies per cell and Fano factor 21. Estimate burst size and burst frequency. If its mRNA half-life is 2 min, what is the translation rate?
+6. Estimate the free energy dissipated per hour by an *E. coli* cell expressing 2000 copies per cell-cycle of a 300-residue protein, with a doubling time of 1 h.
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. [S] Simulate the telegraph model with translation and compare the protein distribution with the negative binomial for slow, intermediate and fast promoter switching.
+2. Simulate negative autoregulation with Hill-type repression and compare the noise with an unregulated gene of the same mean.
+
+<!-- computational:end -->

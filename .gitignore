@@ -1,0 +1,15 @@
+/.quarto/
+/_book/
+*.aux
+*.log
+*.tex
+
+**/*.quarto_ipynb
+*.toc
+index_files/
+index.pdf
+__pycache__/
+
+# Private working files, not for the public repository
+/permissions/
+/BIBLIOGRAPHY-CHECKLIST.md

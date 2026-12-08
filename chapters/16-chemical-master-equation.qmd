@@ -1,0 +1,236 @@
+# The chemical master equation {#sec-cme}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- formulate the chemical master equation with propensities in molecule numbers;
+- implement and justify the stochastic simulation algorithm;
+- derive the deterministic limit and its domain of validity;
+- solve the birth–death process and interpret its time scales;
+- derive and apply the linear noise approximation.
+
+:::
+
+<!-- objectives:end -->
+
+This chapter generalizes the examples of @sec-markov to arbitrary networks of chemical reactions. We derive the **chemical master equation** (CME), the **stochastic simulation algorithm** (Gillespie's algorithm), and the relation between the CME and deterministic kinetics: means follow rate equations exactly only for linear networks, and in general deterministic kinetics emerges in the limit of large system size. We analyse the birth–death process in detail and introduce the **linear noise approximation**, the standard tool for estimating fluctuations in biochemical networks.
+
+## Formulation
+
+A well-mixed volume $V$ contains $N$ chemical species with molecule numbers $\mathbf n = (n_1,\dots,n_N)$. $M$ reactions occur. Reaction $k$, whenever it fires, changes the state by the **stoichiometric vector** $\boldsymbol\nu_k$:
+$$
+\mathbf n\ \xrightarrow{a_k(\mathbf n)}\ \mathbf n + \boldsymbol\nu_k .
+$$
+The **propensity** $a_k(\mathbf n)$ is the probability per unit time that reaction $k$ occurs, given state $\mathbf n$. For elementary reactions, it is the deterministic rate constant times the number of distinct reactant combinations, scaled by the system size $\Omega = N_{\mathrm{A}}V$ (@sec-units, @eq-propensity-bridge):
+$$
+a(\varnothing\to\cdots) = k\Omega,\quad a(X\to\cdots) = kn_X,\quad a(X+Y\to\cdots) = \frac{k}{\Omega}n_Xn_Y,\quad a(2X\to\cdots) = \frac{k}{\Omega}n_X(n_X-1).
+$$
+
+### Derivation
+
+Let $P(\mathbf n,t)$ be the probability of state $\mathbf n$ at time $t$. In a short interval $\Delta t$, at most one reaction occurs (to first order in $\Delta t$). The system can be in $\mathbf n$ at $t+\Delta t$ either because it was in $\mathbf n-\boldsymbol\nu_k$ and reaction $k$ fired, or because it was already in $\mathbf n$ and no reaction fired:
+$$
+P(\mathbf n,t+\Delta t) = \sum_{k=1}^MP(\mathbf n-\boldsymbol\nu_k,t)\,a_k(\mathbf n-\boldsymbol\nu_k)\Delta t + P(\mathbf n,t)\left[1-\sum_ka_k(\mathbf n)\Delta t\right] + o(\Delta t).
+$$
+Taking $\Delta t\to0$ gives the **chemical master equation**:
+$$
+\frac{\partial P(\mathbf n,t)}{\partial t} = \sum_{k=1}^M\left[a_k(\mathbf n-\boldsymbol\nu_k)P(\mathbf n-\boldsymbol\nu_k,t) - a_k(\mathbf n)P(\mathbf n,t)\right].
+$$ {#eq-cme}
+It is a system of linear ODEs, one per state. The number of states is usually huge or infinite, so the CME can rarely be solved exactly. Three strategies are available: exact solution for special (mostly linear) networks, stochastic simulation, and approximations such as the linear noise approximation.
+
+## The stochastic simulation algorithm
+
+Given state $\mathbf n$ at time $t$, define the total propensity $a_0(\mathbf n) = \sum_ka_k(\mathbf n)$. As in @sec-markov, the probability that no reaction occurs during $[t,t+\tau)$ is $e^{-a_0\tau}$, so the waiting time to the next reaction is exponentially distributed:
+$$
+p(\tau\mid\mathbf n) = a_0(\mathbf n)\,e^{-a_0(\mathbf n)\tau}.
+$$
+Given that a reaction occurs, it is reaction $k$ with probability $a_k/a_0$. Gillespie's **direct method** [@Gillespie1977]:
+
+1. Initialize $t = 0$, $\mathbf n = \mathbf n_0$.
+2. Compute all propensities $a_k(\mathbf n)$ and $a_0 = \sum_ka_k$.
+3. Draw $r_1, r_2$ uniform on $(0,1]$. Set $\tau = -\ln r_1/a_0$.
+4. Choose $j$ as the smallest integer with $\sum_{k\le j}a_k>r_2a_0$.
+5. Update $t\to t+\tau$, $\mathbf n\to\mathbf n+\boldsymbol\nu_j$.
+6. Return to step 2 until the final time is reached.
+
+Each trajectory is an exact sample of the Markov process defined by @eq-cme. Histograms over many trajectories, or over time in one long stationary trajectory, approximate $P(\mathbf n,t)$. The cost is proportional to the number of reaction events, which can be prohibitive when some reactions are much faster than others. Time-scale separation (@sec-timescales) and approximate methods ($\tau$-leaping) address this.
+
+## Moments and the deterministic limit
+
+Multiplying @eq-cme by $\mathbf n$ and summing over states gives the exact evolution of the mean:
+$$
+\frac{\mathrm d\langle\mathbf n\rangle}{\mathrm dt} = \sum_k\boldsymbol\nu_k\langle a_k(\mathbf n)\rangle .
+$$ {#eq-mean-cme}
+If all propensities are linear in $\mathbf n$ (zeroth- and first-order reactions), $\langle a_k(\mathbf n)\rangle = a_k(\langle\mathbf n\rangle)$ and the mean obeys exactly the deterministic rate equations. For bimolecular reactions, $\langle n_Xn_Y\rangle = \langle n_X\rangle\langle n_Y\rangle + \operatorname{Cov}(n_X,n_Y)$, and the mean depends on the second moments, which depend on the third, and so on: the **moment-closure problem**. In nonlinear networks, the average of the stochastic process does *not* in general follow the deterministic equations.
+
+**Deterministic limit.** Kurtz [@Kurtz1972] proved that as $\Omega\to\infty$ at fixed concentrations $\mathbf c = \mathbf n/\Omega$, the stochastic trajectories of $\mathbf n(t)/\Omega$ converge to the solution of the deterministic rate equations $\dot{\mathbf c} = \mathsf S\mathbf v(\mathbf c)$, over any finite time interval. The macroscopic rate laws of @sec-kinetics are the law of large numbers of the CME. Fluctuations around them are $O(\Omega^{-1/2})$ in concentration, i.e. $O(\sqrt n)$ in molecule number.
+
+![The deterministic limit (Kurtz's theorem) for irreversible dimerization $2X\to\varnothing$. As the system size $\Omega$ grows, stochastic trajectories of $n/\Omega$ (blue) converge to the solution of the rate equation $\dot c = -2kc^2$ (black).](../figures/ch16-kurtz){#fig-ch16-kurtz width=85%}
+
+## The birth–death process
+
+The simplest open system is a species $A$ produced at a constant propensity $\lambda$ and degraded with propensity $\gamma$ per molecule:
+$$
+\varnothing\xrightarrow{\lambda}A,\qquad A\xrightarrow{\gamma n}\varnothing .
+$$
+This models a metabolite synthesized by enzymes at constant substrate concentration and consumed linearly, or an mRNA transcribed at a constant rate and degraded (@sec-gene). The CME is
+$$
+\frac{\mathrm dP(n,t)}{\mathrm dt} = \lambda P(n-1,t) + \gamma(n+1)P(n+1,t) - (\lambda+\gamma n)P(n,t).
+$$ {#eq-birth-death}
+Since propensities are linear, the mean obeys
+$$
+\frac{\mathrm d\langle n\rangle}{\mathrm dt} = \lambda - \gamma\langle n\rangle,\qquad\langle n\rangle(t) = \frac\lambda\gamma + \left(\langle n\rangle_0 - \frac\lambda\gamma\right)e^{-\gamma t}.
+$$
+If the initial distribution is Poisson, the solution remains Poisson at all times with mean $\langle n\rangle(t)$. In particular, the stationary distribution is
+$$
+\bar P(n) = \frac{(\lambda/\gamma)^n}{n!}e^{-\lambda/\gamma},
+$$ {#eq-bd-stationary}
+with mean and variance $\lambda/\gamma$, Fano factor 1, and $\mathrm{CV} = (\lambda/\gamma)^{-1/2}$.
+
+Two parameters play different roles. The *ratio* $\lambda/\gamma$ determines the stationary distribution completely, while $\gamma$ alone determines the time scale: the relaxation rate of the mean, and the correlation time of stationary fluctuations,
+$$
+\langle\delta n(t)\,\delta n(t+s)\rangle = \frac\lambda\gamma e^{-\gamma|s|}.
+$$
+@fig-ch16-birth-death illustrates the separation of roles. Three species are held at the same mean of 40 copies, with lifetimes of 20, 2 and 0.2 min. Their histograms are indistinguishable, but the measured autocorrelation functions decay at rates that differ a hundredfold, exactly as $e^{-\gamma|s|}$ predicts. Turnover is therefore a design parameter separate from abundance. A downstream process that integrates its input over a time $T$ sees a noise variance reduced by roughly $2/(\gamma T)$ when $\gamma T\gg1$, so fast turnover buys precision at the price of the free energy spent on synthesis and degradation (@sec-gene).
+
+![Three birth–death processes with the same mean (40 copies) and lifetimes $1/\gamma$ of 20, 2 and 0.2 min. Left: trajectories. Right: measured autocorrelation functions (dots) and the prediction $e^{-\gamma s}$ (lines). The stationary distributions are identical; the time scales differ a hundredfold.](../figures/ch16-birth-death){#fig-ch16-birth-death width=85%}
+
+### Generating-function solution
+
+For linear CMEs, the generating function $G(z,t) = \sum_nz^nP(n,t)$ turns the master equation into a first-order PDE. For @eq-birth-death,
+$$
+\frac{\partial G}{\partial t} = (z-1)\left[\lambda G - \gamma\frac{\partial G}{\partial z}\right],
+$$
+whose stationary solution is $G = e^{(\lambda/\gamma)(z-1)}$, the generating function of the Poisson distribution. The method of characteristics gives the full time-dependent solution for any initial condition.
+
+![Stationary distribution of the birth–death process ($\lambda/\gamma = 100$). The time-weighted histogram of a long Gillespie trajectory matches the Poisson distribution @eq-bd-stationary.](../figures/ch16-stationary){#fig-ch16-stationary width=85%}
+
+## Equilibrium and the CME
+
+For a closed network obeying detailed balance, what is the stationary distribution of the CME? Consider $A\rightleftharpoons B$ with propensities $k_{AB}n_A$ and $k_{BA}n_B$ and $n_A+n_B = n_T$: it is binomial (@sec-markov). More generally, for any closed network of elementary reactions satisfying detailed balance, the stationary solution of the CME is a product of Poisson distributions restricted to the conservation class:
+$$
+\bar P(\mathbf n)\propto\prod_i\frac{\bar n_i^{\,n_i}}{n_i!}e^{-\bar n_i},\qquad \bar n_i = \Omega\bar c_i ,
+$$ {#eq-product-poisson}
+where $\bar c_i$ are the deterministic equilibrium concentrations.
+
+**Proof.** Pair each reaction $k$ with its reverse $k'$, so $\boldsymbol\nu_{k'} = -\boldsymbol\nu_k$, and let reaction $k$ consume $\alpha_i$ and produce $\beta_i$ molecules of species $i$ ($\nu_{ik} = \beta_i - \alpha_i$). Detailed balance for the CME requires, for every state,
+$$
+a_k(\mathbf n)\bar P(\mathbf n) = a_{k'}(\mathbf n+\boldsymbol\nu_k)\bar P(\mathbf n+\boldsymbol\nu_k).
+$$
+With mass-action propensities (@eq-propensity-bridge), $a_k(\mathbf n) = k_+\Omega\prod_i\frac{n_i!}{(n_i-\alpha_i)!\,\Omega^{\alpha_i}}$ and $a_{k'}(\mathbf n+\boldsymbol\nu_k) = k_-\Omega\prod_i\frac{(n_i+\nu_{ik})!}{(n_i+\nu_{ik}-\beta_i)!\,\Omega^{\beta_i}}$. Since $n_i - \alpha_i = n_i + \nu_{ik} - \beta_i$, the denominators' factorials coincide, and
+$$
+\frac{a_k(\mathbf n)}{a_{k'}(\mathbf n+\boldsymbol\nu_k)} = \frac{k_+}{k_-}\,\Omega^{\Delta\nu}\prod_i\frac{n_i!}{(n_i+\nu_{ik})!}.
+$$
+For the trial distribution @eq-product-poisson, $\bar P(\mathbf n+\boldsymbol\nu_k)/\bar P(\mathbf n) = \prod_i\bar n_i^{\,\nu_{ik}}\,n_i!/(n_i+\nu_{ik})!$. The factorials cancel, and the detailed-balance condition reduces to
+$$
+\frac{k_+}{k_-} = \prod_i\bar c_i^{\,\nu_{ik}},
+$$
+which is exactly the deterministic law of mass action at equilibrium. Hence @eq-product-poisson, restricted to the states compatible with the conservation laws and normalized there, satisfies detailed balance and is the stationary distribution. $\square$
+
+Since $\bar c_i\propto e^{-\mu_i^\circ/RT}$ up to conservation constraints, @eq-product-poisson is precisely the grand-canonical distribution of ideal solutes. The CME at stationarity *is* equilibrium statistical mechanics. Moreover, with Stirling's formula,
+$$
+-\ln\bar P(\mathbf n)\approx\sum_i\left[n_i\ln\frac{n_i}{\bar n_i} - n_i + \bar n_i\right] + \text{const}.
+$$
+Since $RT\ln(n_i/\bar n_i) = \mu_i(n_i) - \mu_i(\bar n_i)$ is the molar chemical-potential excess of species $i$ in the fluctuated state, the right-hand side is the Gibbs free energy needed to create the fluctuation divided by $k_{\mathrm{B}}T$ (here the fluctuation involves a few molecules, so the per-molecule scale $k_{\mathrm{B}}T = RT/N_{\mathrm{A}}$ is the natural one). Fluctuations are suppressed exponentially in their free-energy cost: the large-deviation function of the CME is the Gibbs free energy. This links the stochastic and thermodynamic viewpoints in the way anticipated in @sec-macromolecules.
+
+In open networks (NESS), the stationary distribution is generally *not* product-Poisson. For linear open networks, such as the birth–death process, it happens to remain Poisson, but the mean is set by the flux balance $\lambda = \gamma\bar n$ rather than by equality of chemical potentials.
+
+## The linear noise approximation
+
+For large but finite $\Omega$, van Kampen's **system-size expansion** [@VanKampen1992] writes
+$$
+\mathbf n = \Omega\boldsymbol\phi(t) + \Omega^{1/2}\boldsymbol\xi ,
+$$
+where $\boldsymbol\phi(t)$ is a deterministic trajectory, still to be determined, and $\boldsymbol\xi$ is a random fluctuation of order one. The derivation proceeds in four steps.
+
+**Step 1: step operators.** Write the CME @eq-cme with the step operator $\mathbb E^{-\boldsymbol\nu}$, which acts on any function of $\mathbf n$ as $\mathbb E^{-\boldsymbol\nu}g(\mathbf n) = g(\mathbf n-\boldsymbol\nu)$:
+$$
+\frac{\partial P}{\partial t} = \sum_k\left(\mathbb E^{-\boldsymbol\nu_k}-1\right)\left[a_k(\mathbf n)P(\mathbf n,t)\right].
+$$
+
+**Step 2: change of variables.** Let $\Pi(\boldsymbol\xi,t) = P(\Omega\boldsymbol\phi(t)+\Omega^{1/2}\boldsymbol\xi,t)$. Then $\partial_tP = \partial_t\Pi - \Omega^{1/2}\dot{\boldsymbol\phi}\cdot\nabla_\xi\Pi$, because changing $t$ at fixed $\mathbf n$ shifts $\boldsymbol\xi$ by $-\Omega^{1/2}\dot{\boldsymbol\phi}\,\mathrm dt$. A shift of $\mathbf n$ by $-\boldsymbol\nu$ shifts $\boldsymbol\xi$ by $-\Omega^{-1/2}\boldsymbol\nu$, so the step operator becomes a Taylor series:
+$$
+\mathbb E^{-\boldsymbol\nu} = 1 - \Omega^{-1/2}\,\boldsymbol\nu\cdot\nabla_\xi + \tfrac12\Omega^{-1}(\boldsymbol\nu\cdot\nabla_\xi)^2 - \cdots
+$$
+For mass-action kinetics the propensities are, to leading order, extensive functions of concentration: $a_k(\mathbf n) = \Omega f_k(\mathbf n/\Omega)$, which expands as $\Omega f_k(\boldsymbol\phi) + \Omega^{1/2}\boldsymbol\xi\cdot\nabla f_k(\boldsymbol\phi) + O(1)$.
+
+**Step 3: collecting powers of $\Omega$.** Terms of order $\Omega^{1/2}$ give
+$$
+-\dot{\boldsymbol\phi}\cdot\nabla_\xi\Pi = -\sum_kf_k(\boldsymbol\phi)\,\boldsymbol\nu_k\cdot\nabla_\xi\Pi\quad\Longrightarrow\quad\dot{\boldsymbol\phi} = \sum_k\boldsymbol\nu_kf_k(\boldsymbol\phi),
+$$
+the **deterministic rate equations**. They are what makes the expansion consistent: $\boldsymbol\phi(t)$ must follow the macroscopic law. Terms of order $\Omega^0$ give a **linear Fokker–Planck equation** for the fluctuations:
+$$
+\frac{\partial\Pi}{\partial t} = -\sum_{ij}A_{ij}\frac{\partial}{\partial\xi_i}\left(\xi_j\Pi\right) + \frac12\sum_{ij}B_{ij}\frac{\partial^2\Pi}{\partial\xi_i\partial\xi_j},
+$$
+with the matrices $\mathsf A$ and $\mathsf B$ defined below. Higher orders, $O(\Omega^{-1/2})$ and beyond, are neglected.
+
+**Step 4: moments.** Multiplying by $\xi_i$ and by $\xi_i\xi_j$ and integrating by parts gives $\mathrm d\langle\boldsymbol\xi\rangle/\mathrm dt = \mathsf A\langle\boldsymbol\xi\rangle$ and, for the covariance $\mathsf C = \langle\boldsymbol\xi\boldsymbol\xi^{\mathsf{T}}\rangle - \langle\boldsymbol\xi\rangle\langle\boldsymbol\xi\rangle^{\mathsf{T}}$, the matrix equation below. A linear Fokker–Planck equation preserves Gaussian distributions, so $\Pi$ is Gaussian, fully determined by its mean and covariance. In molecule numbers, $\operatorname{Cov}(\mathbf n) = \Omega\,\mathsf C$. The covariance $\mathsf C$ obeys
+$$
+\frac{\mathrm d\mathsf C}{\mathrm dt} = \mathsf A\mathsf C + \mathsf C\mathsf A^{\mathsf{T}} + \mathsf B ,
+$$ {#eq-lna}
+where
+$$
+A_{ij} = \frac{\partial}{\partial\phi_j}\sum_k\nu_{ik}f_k(\boldsymbol\phi),\qquad B_{ij} = \sum_k\nu_{ik}\nu_{jk}f_k(\boldsymbol\phi),
+$$
+and $f_k(\boldsymbol\phi) = a_k(\Omega\boldsymbol\phi)/\Omega$ is the macroscopic rate of reaction $k$. The **Jacobian** $\mathsf A$ describes how deviations relax (dissipation), and the **diffusion matrix** $\mathsf B$ describes how fast reaction events create them (fluctuation). At steady state, @eq-lna becomes the Lyapunov equation $\mathsf A\mathsf C + \mathsf C\mathsf A^{\mathsf{T}} + \mathsf B = 0$, a form of the **fluctuation–dissipation relation** for chemical networks.
+
+**Check: birth–death.** The macroscopic rates are $f_1 = \lambda/\Omega$ (production, $\nu_1 = +1$) and $f_2 = \gamma\phi$ (degradation, $\nu_2 = -1$). Then $A = -\gamma$ and $B = \lambda/\Omega + \gamma\phi = 2\lambda/\Omega$ at the steady state $\phi = \lambda/(\gamma\Omega)$. The stationary Lyapunov equation $2AC + B = 0$ gives $C = \lambda/(\gamma\Omega)$, so $\operatorname{Var}(n) = \Omega C = \lambda/\gamma$, as in the exact Poisson result.
+
+The LNA is exact for linear networks and accurate for nonlinear ones when molecule numbers are large enough that fluctuations stay in the neighbourhood of a single stable fixed point. It fails near bifurcations and for multistable systems, where rare fluctuations cause transitions between attractors. Their rates are exponentially small in $\Omega$ and require large-deviation methods.
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: Concentrations and copy numbers in a bacterium
+
+An *E. coli* cell has a volume of about 1 fL, so $\Omega = N_{\mathrm{A}}V = 6.0\times10^{8}$ L mol$^{-1}$. A concentration of 1 nM therefore corresponds to $10^{-9}\times6.0\times10^{8} = 0.6$ molecules per cell. A transcription factor at "1 nM" is present as zero, one or two copies, and a statement about its concentration only makes sense as an average over cells or over time.
+
+Suppose a protein is made at $\lambda = 2$ min$^{-1}$ and diluted by growth at $\gamma = 0.02$ min$^{-1}$ (a doubling time of about 35 min). The birth–death result gives a Poisson distribution with mean $\lambda/\gamma = 100$ copies (about 170 nM) and a coefficient of variation of $1/\sqrt{100} = 10\,\%$. This is a lower bound on the noise: bursty translation (@sec-gene) usually makes it considerably larger.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- The CME, $\partial_tP(\mathbf n) = \sum_k[a_k(\mathbf n-\boldsymbol\nu_k)P(\mathbf n-\boldsymbol\nu_k) - a_k(\mathbf n)P(\mathbf n)]$, is the exact description of well-mixed stochastic chemical kinetics.
+- Gillespie's algorithm samples exact trajectories; waiting times are exponential with rate $a_0$; reaction $k$ is chosen with probability $a_k/a_0$.
+- Means follow deterministic kinetics exactly for linear networks and asymptotically (Kurtz) as $\Omega\to\infty$.
+- The birth–death process has Poisson stationary statistics. The ratio $\lambda/\gamma$ sets the distribution; $\gamma$ sets the fluctuation time scale.
+- At equilibrium the CME's stationary distribution is product-Poisson, i.e. grand-canonical statistical mechanics; its large-deviation function is the Gibbs free energy.
+- The linear noise approximation gives Gaussian fluctuations via $\mathsf A\mathsf C + \mathsf C\mathsf A^{\mathsf{T}} + \mathsf B = 0$.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @VanKampen1992: the system-size expansion behind the linear noise approximation.
+- @Gillespie1977: the original stochastic simulation algorithm, with a careful derivation.
+- @Kurtz1972: the rigorous link between stochastic and deterministic kinetics.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Write the CME for $A+B\rightleftharpoons C$ in a volume with fixed totals, and show that the mean of $n_C$ does not obey the deterministic equation exactly.
+2. Solve the generating-function PDE of the birth–death process for an initial condition $P(n,0) = \delta_{n,n_0}$, and show that the solution is a convolution of a binomial and a Poisson distribution.
+3. Compute the stationary autocorrelation function of the birth–death process from the LNA and compare with the exact result.
+4. Show that the product-Poisson distribution @eq-product-poisson satisfies detailed balance for $A+B\rightleftharpoons C$.
+5. Apply the LNA to $A\rightleftharpoons B$ with $n_A+n_B = n_T$ and recover the binomial variance.
+6. For the network $\varnothing\xrightarrow{\lambda}A$, $2A\xrightarrow{k}\varnothing$, use the LNA to compute the Fano factor at steady state. Is it larger or smaller than 1?
+7. Describe how you would modify Gillespie's algorithm if one propensity depended explicitly on time (e.g. a periodically modulated synthesis rate).
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. [S] Implement the Gillespie algorithm for a general reaction network given its stoichiometry matrix and propensity functions. Use it to compute the stationary distribution of dimerization $2A\rightleftharpoons D$ and compare with a direct numerical solution of the truncated CME.
+2. For the birth–death process, compare the LNA variance and the exact variance with simulations for a nonlinear degradation $A+A\to\varnothing$ at mean copy numbers 5, 50 and 500.
+
+<!-- computational:end -->

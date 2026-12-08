@@ -1,0 +1,221 @@
+# Ion channels and membrane transport {#sec-channels}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- analyse single-channel records and macroscopic currents;
+- derive Boltzmann activation curves for voltage-gated channels;
+- reduce ligand-gated channel models and impose thermodynamic consistency;
+- compute the dissipation of passive transport;
+- analyse secondary active transporters and pumps as free-energy converters.
+
+:::
+
+<!-- objectives:end -->
+
+Membranes separate the cell from its environment and organelles from the cytoplasm. They are almost impermeable to ions and polar molecules (@sec-interacting), so every flux across them is mediated by proteins. **Channels** open a passive pathway down the electrochemical gradient. **Transporters** couple the movement of one solute to another. **Pumps** couple transport to a chemical reaction such as ATP hydrolysis. This chapter treats all three with the methods of the book [@Santillan2014, Ch. 9; @Hille2001]. Channels gate stochastically, so single-channel currents are telegraph signals. Many channels produce smooth macroscopic currents. Ligands and voltage regulate gating. Transporters and pumps are energy converters whose thermodynamic limits follow from @sec-electrochem and @sec-ness.
+
+## A single channel
+
+A channel is a protein with a pore that is either **open** ($O$) or **closed** ($C$). It switches stochastically with propensities $k_{co}$ ($C\to O$) and $k_{oc}$ ($O\to C$). This is the two-state process of @sec-markov:
+
+- The open probability relaxes to $\bar P_O = k_{co}/(k_{co}+k_{oc})$ at rate $k_{co}+k_{oc}$.
+- Open and closed dwell times are exponentially distributed with means $1/k_{oc}$ and $1/k_{co}$.
+
+When the channel is open, ions flow through it. For an ion with electrochemical driving force $\Delta\tilde\mu = zF(V_m - E_X)$ (@sec-electrochem), the single-channel current in the ohmic approximation is
+$$
+i = g\,(V_m - E_X),
+$$
+with single-channel conductance $g$ typically 1–300 pS. At 100 mV driving force, a 10 pS channel passes 1 pA, about $6\times10^6$ ions per second. A patch-clamp recording of a single channel is therefore a **random telegraph signal**, switching between $0$ and $i$. The dwell-time histograms of such recordings are the primary data of channel kinetics. Multi-exponential dwell-time distributions reveal additional closed or open substates, and the number of exponential components gives the minimal number of states in a Markov model (Exercise 5 of @sec-markov).
+
+![Left: simulated patch-clamp record of one channel with brief openings ($k_{co} = 0.4$ ms$^{-1}$, $k_{oc} = 3$ ms$^{-1}$, unitary current $-2$ pA, recording noise added; inward current downward). Right: open-time histogram on a logarithmic axis; a single straight line signals a single open state.](../figures/ch22-single-channel){#fig-ch22-single-channel width=85%}
+
+### From diffusion to channel conductance
+
+Where does $g$ come from? The simplest picture (@sec-brownian) treats the pore as a narrow cylinder of diffusive conductance $\mathcal G = Da/\ell$ joining two well-mixed compartments, outside ($o$) and inside ($i$). Without a field, the mean molar flux into the cell is $\mathcal G(c_o - c_i)$, Fick's law for the pore. If the ion carries charge $z$ and the membrane potential drops by $\Delta\phi = \phi_o - \phi_i$ across the pore, a single symmetric barrier in the middle of the pore multiplies the inward and outward one-way fluxes by $e^{\pm zF\Delta\phi/2RT}$:
+$$
+J_{\mathrm{in}} = \mathcal G\left(c_oe^{zF\Delta\phi/2RT} - c_ie^{-zF\Delta\phi/2RT}\right),
+$$
+which vanishes at the Nernst potential and is linear in $\Delta\phi$ near it. This single-barrier model (Eyring rate theory for permeation) is the discrete analogue of the GHK flux equation. Multi-barrier and multi-site models explain saturation of conductance with concentration and the single-file behaviour of K$^+$ channels.
+
+## Many channels: macroscopic currents
+
+A membrane patch or cell contains $N$ identical, independent channels. The number of open channels is binomial (@sec-markov):
+$$
+P(n_O) = \binom{N}{n_O}\bar P_O^{\,n_O}(1-\bar P_O)^{N-n_O},\qquad\langle n_O\rangle = N\bar P_O,\qquad \mathrm{CV} = \sqrt{\frac{1-\bar P_O}{N\bar P_O}} .
+$$
+The mean obeys the deterministic equation
+$$
+\frac{\mathrm d\langle n_O\rangle}{\mathrm dt} = k_{co}(N - \langle n_O\rangle) - k_{oc}\langle n_O\rangle ,
+$$
+and the macroscopic current is
+$$
+I(t) = \langle n_O\rangle(t)\,g\,(V_m - E_X) = G_{\mathrm{max}}P_O(t)(V_m - E_X),
+$$ {#eq-macroscopic-current}
+where $G_{\mathrm{max}} = Ng$. For $N\sim10^3$–$10^5$ channels per cell, fluctuations are small, and the current is effectively deterministic. Hodgkin and Huxley's description of the action potential is this macroscopic limit. The fluctuations are not useless: **noise analysis** of macroscopic currents measures $N$ and $g$ separately. Since $\operatorname{Var}(I) = i\langle I\rangle - \langle I\rangle^2/N$, a parabola fit of variance against mean current gives both.
+
+![Response of $N$ channels to a sudden change that allows them to open (all closed at $t = 0$). The fraction open fluctuates around the deterministic relaxation (black), which becomes the smooth macroscopic current when $N$ is large.](../figures/ch22-macroscopic){#fig-ch22-macroscopic width=85%}
+
+### Voltage-dependent gating
+
+Voltage-gated channels contain charged sensors that move in the membrane field when the channel opens. If opening moves an effective gating charge $z_g e$ across the potential $V_m$, the free-energy difference between open and closed states is $\Delta G_{CO}(V_m) = \Delta G^\circ_{CO} - z_gFV_m$, and at equilibrium
+$$
+\bar P_O(V_m) = \frac{1}{1 + e^{-z_gF(V_m - V_{1/2})/RT}},\qquad V_{1/2} = \frac{\Delta G^\circ_{CO}}{z_gF}.
+$$
+This Boltzmann curve, with $z_g\approx12$–13 for Shaker K$^+$ channels, makes the open probability extremely steep in voltage. Transition rates also depend on voltage through the barrier, $k_{co}\propto e^{\delta z_gFV_m/RT}$ and $k_{oc}\propto e^{-(1-\delta)z_gFV_m/RT}$, where $\delta$ locates the barrier along the field. Coupling this voltage-dependent gating to @eq-macroscopic-current and to the membrane's capacitance yields the Hodgkin–Huxley equations [@HodgkinHuxley1952] and the action potential.
+
+![Boltzmann activation curves of voltage-gated channels with $V_{1/2} = -30$ mV at 310 K. The larger the gating charge $z_g$, the steeper the voltage dependence.](../figures/ch22-gating){#fig-ch22-gating width=85%}
+
+### The Hodgkin–Huxley model
+
+Hodgkin and Huxley described the squid axon membrane as a capacitor $C_m$ in parallel with three conductances. Charge conservation for a patch of membrane gives
+$$
+C_m\frac{\mathrm dV_m}{\mathrm dt} = -\bar g_{\mathrm{Na}}m^3h\,(V_m - E_{\mathrm{Na}}) - \bar g_{\mathrm{K}}n^4\,(V_m - E_{\mathrm{K}}) - g_L(V_m - E_L) + I_{\mathrm{ext}},
+$$ {#eq-hh-voltage}
+where $\bar g$ are maximal conductances per unit area and $E$ the Nernst (or reversal) potentials of @sec-electrochem.
+
+The **gating variables** $m$, $h$ and $n$ are exactly the open probabilities of two-state processes (@sec-markov) with voltage-dependent propensities:
+$$
+\frac{\mathrm dx}{\mathrm dt} = \alpha_x(V_m)(1-x) - \beta_x(V_m)\,x,\qquad x\in\{m,h,n\},
+$$ {#eq-hh-gates}
+so that at fixed voltage each relaxes to $x_\infty = \alpha_x/(\alpha_x+\beta_x)$ with time constant $\tau_x = 1/(\alpha_x+\beta_x)$. The powers have a probabilistic reading. A K$^+$ channel conducts only when all four of its independent voltage sensors are in the permissive state, which has probability $n^4$. A Na$^+$ channel needs three activation gates ($m^3$) and the absence of the inactivation particle ($h$). The structure of the channel proteins, a tetramer for K$_{\mathrm{V}}$ channels and four homologous domains for Na$_{\mathrm{V}}$, later confirmed this picture qualitatively, although the real gating schemes are more cooperative. With $N$ channels, @eq-hh-voltage is the deterministic, large-$N$ limit of the stochastic gating of @sec-cme; in small axons and dendrites, channel noise makes spike timing measurably random.
+
+**How the action potential arises.** Three time scales do the work:
+
+1. **Fast activation of Na$^+$ channels.** A small depolarization increases $m$ within a fraction of a millisecond. Na$^+$ entry depolarizes the membrane further, which opens more Na$^+$ channels: positive feedback drives $V_m$ towards $E_{\mathrm{Na}}$.
+2. **Slower inactivation.** Over about a millisecond, $h$ falls and shuts the Na$^+$ conductance even though the membrane stays depolarized.
+3. **Delayed K$^+$ activation.** $n$ rises on a similar time scale, and the K$^+$ current repolarizes the membrane, briefly overshooting towards $E_{\mathrm{K}}$. Until $h$ recovers, a second spike cannot be triggered (the refractory period).
+
+Mathematically, the resting state loses stability when the depolarizing stimulus is large enough, and the trajectory makes a large excursion before returning: the membrane is an **excitable** system. Under sustained current, the excursions repeat as a limit cycle, like the oscillator of @sec-ness.
+
+**Energetics.** Each spike lets Na$^+$ in and K$^+$ out down their electrochemical gradients. The free energy dissipated is replaced by the Na$^+$/K$^+$-ATPase at 3 Na$^+$ per ATP (next section). The minimum Na$^+$ charge needed to depolarize the membrane by $\Delta V$ is $C_m\Delta V$, about 0.1 µC cm$^{-2}$ for a 100 mV spike. In the original squid model at 6.3 °C, the Na$^+$ and K$^+$ currents overlap strongly, and the Na$^+$ entry computed from @eq-hh-voltage is about an order of magnitude larger than this minimum. Mammalian axons have faster inactivation and delayed K$^+$ activation, and come much closer to the minimum [@Alle2009]. This is a vivid case of the general principle of @sec-ness: the same function, here a spike, can be bought with more or less dissipation, and evolution has optimized the cost where it matters.
+
+![Action potential of the Hodgkin–Huxley model (squid axon parameters at 6.3 °C, 1 ms stimulus of 10 µA cm$^{-2}$). Top: membrane potential, which approaches but does not reach $E_{\mathrm{Na}}$ and undershoots towards $E_{\mathrm{K}}$. Bottom: the Na$^+$ conductance rises and inactivates within about a millisecond; the K$^+$ conductance rises later and repolarizes the membrane. The overlap of the two currents sets the metabolic cost of the spike.](../figures/ch22-hodgkin-huxley){#fig-ch22-hodgkin-huxley width=85%}
+
+## Ligand-gated channels and regulation
+
+Synaptic transmission, chemosensation and second-messenger signalling all require changing a membrane current within milliseconds. Of the factors in @eq-macroscopic-current, the channel number changes only through synthesis or trafficking (minutes or longer), the single-channel conductance is fixed by the structure of the pore, and the reversal potential is fixed by gradients that take a long time to rebuild. What can change quickly is the open probability, and the most common way of changing it is the binding of a ligand: a neurotransmitter, a cyclic nucleotide, Ca$^{2+}$ or a lipid.
+
+The minimal model crosses the two-state gate with a two-state binding site, giving the four states of @fig-ch22-four-state: closed or open ($C$, $O$), each unbound or bound ($u$, $b$). The ligand $L$ acts as an agonist if the bound channel opens more readily. In the simplest version opening is accelerated by a factor $\kappa>1$ in the bound state, closing is unaffected, and binding (propensity $k_+c_L$) and unbinding ($k_-$) proceed in both conformations; the callout below shows that thermodynamic consistency forbids taking the unbinding rate to be the same in both.
+
+The four-state master equation can be reduced, if binding is fast compared with gating, by the quasi-stationary approximation of @sec-timescales. Defining $P_O = P_{Ou}+P_{Ob}$:
+$$
+\frac{\mathrm dP_O}{\mathrm dt} = \Lambda_{co}(1-P_O) - \Lambda_{oc}P_O,\qquad
+\Lambda_{oc} = k_{oc},\qquad
+\Lambda_{co} = k_{co}\left[\kappa\frac{c_L}{c_L+K_L} + \frac{K_L}{c_L+K_L}\right],
+$$
+with $K_L = k_-/k_+$. The effective opening rate rises hyperbolically from $k_{co}$ to $\kappa k_{co}$ with ligand concentration. The stationary open probability and macroscopic current are bounded:
+$$
+\frac{k_{co}}{k_{co}+k_{oc}}\le\bar P_O\le\frac{\kappa k_{co}}{\kappa k_{co}+k_{oc}},\qquad
+I_{\mathrm{min}}\le I\le I_{\mathrm{max}}.
+$$
+
+::: {.callout-warning}
+## Thermodynamic consistency of the four-state model
+As stated, the model assumes ligand affinity is the same in open and closed states, while opening is $\kappa$ times faster when bound and closing is unaffected. Detailed balance around the cycle $Cu\to Ou\to Ob\to Cb\to Cu$ (@sec-kinetics) then fails unless $\kappa = 1$. A closed, unpowered channel must satisfy
+$$
+\frac{k_{co}}{k_{oc}}\cdot\frac{K_L^{(C)}}{K_L^{(O)}} = \frac{\kappa k_{co}}{k_{oc}},
+$$
+i.e. a ligand that favours opening must bind the open state $\kappa$-fold more tightly than the closed state. This is the MWC logic of @sec-binding. The simple model is a useful kinetic approximation, but a thermodynamically consistent version must let the ligand's affinity depend on the channel state. Otherwise the model implicitly describes a channel driven by an external energy source.
+:::
+
+![Four-state model of a ligand-gated channel: closed (C) or open (O), unbound (u) or bound (b). Thermodynamic consistency (detailed balance around the cycle) requires $k_-^C = \kappa k_-^O$: a ligand that promotes opening must bind the open state more tightly.](../figures/ch22-four-state){#fig-ch22-four-state width=85%}
+
+## Thermodynamics of passive transport
+
+Passive transport is the simplest nonequilibrium steady state of @sec-ness, with the two sides of the membrane playing the roles of source and sink. Suppose the outside and inside concentrations of a neutral solute are held at $c_o$ and $c_i$ (for an ion, replace $RT\ln(c_o/c_i)$ by the electrochemical difference $\Delta\tilde\mu$ of @sec-electrochem). With $N$ channels of open probability $\bar P_O$, the steady inward flux is $J_{\mathrm{in}} = N\bar P_O\mathcal G(c_o-c_i)$, and every mole that crosses releases $\Delta\mu = RT\ln(c_o/c_i)$ as heat:
+$$
+\dot Q = J_{\mathrm{in}}\,\Delta\mu = N\bar P_O\,\mathcal G\,RT\,(c_o - c_i)\ln\frac{c_o}{c_i}\ \ge0 .
+$$ {#eq-channel-dissipation}
+The product $(c_o-c_i)\ln(c_o/c_i)$ is positive whatever the sign of the gradient, as the second law requires. The gating machinery, by contrast, contributes nothing to $\dot Q$: opening and closing interconvert a fixed number of proteins and, absent an energy source coupled to gating, obey detailed balance (@fig-ch22-four-state).
+
+The dissipated power is set by the leak, and the leak is what pumps must pay for. A resting neuron with a K$^+$ leak conductance of a few nS and a driving force of 10–20 mV dissipates of order $10^{-12}$ W in that leak alone (current times driving force, about 75 pA × 15 mV), and the Na$^+$/K$^+$-ATPase must replace every ion that leaks (see the next section). Gating changes $\bar P_O$ and therefore *how fast* the stored gradient is spent; it never changes the free energy released per ion.
+
+## Transporters and pumps: energy converters
+
+### Secondary active transport
+
+A **symporter** couples the downhill movement of one solute to the uphill movement of another. The Na$^+$/glucose cotransporter SGLT1 moves 2 Na$^+$ and 1 glucose inward per cycle. The overall process is
+$$
+2\,\mathrm{Na}^+_{\mathrm{o}} + \mathrm{Glc}_{\mathrm{o}}\ \rightleftharpoons\ 2\,\mathrm{Na}^+_{\mathrm{i}} + \mathrm{Glc}_{\mathrm{i}},\qquad
+\Delta G = 2F(V_m - E_{\mathrm{Na}}) + RT\ln\frac{[\mathrm{Glc}]_{\mathrm{i}}}{[\mathrm{Glc}]_{\mathrm{o}}}.
+$$
+At thermodynamic equilibrium of the transporter ($\Delta G = 0$), the maximal accumulation ratio is
+$$
+\frac{[\mathrm{Glc}]_{\mathrm{i}}}{[\mathrm{Glc}]_{\mathrm{o}}}\Big|_{\mathrm{max}} = e^{-2F(V_m-E_{\mathrm{Na}})/RT}.
+$$
+With $V_m = -70$ mV and $E_{\mathrm{Na}} = +67$ mV at 310 K, this is $e^{10.3}\approx3\times10^4$. Mechanistically, transporters work by **alternating access**: the protein exposes its binding sites alternately to the two sides. Tight coupling requires that the empty transporter or the transporter with only one substrate bound cannot switch sides. Each leak pathway reduces the degree of coupling $q$ (@sec-lit) and the achievable accumulation.
+
+### The Na$^+$/K$^+$-ATPase
+
+The sodium pump exports 3 Na$^+$ and imports 2 K$^+$ per ATP hydrolysed, against both gradients. The free energy required per cycle at $V_m = -70$ mV (using the concentrations of @sec-electrochem) is
+$$
+\Delta G_{\mathrm{transport}} = 3F(E_{\mathrm{Na}} - V_m) + 2F(V_m - E_{\mathrm{K}})\approx3(13.2) + 2(1.8)\approx43\ \text{kJ mol}^{-1},
+$$
+supplied by $\Delta G_{\mathrm{ATP}}\approx50$–55 kJ mol$^{-1}$ (@sec-chem-eq). The pump operates at about 80 % thermodynamic efficiency and is driven forward by a modest net affinity of roughly 10 kJ mol$^{-1}\approx4RT$. Its kinetic cycle (the Post–Albers scheme) is a driven cycle in the sense of @sec-ness, with a cycle affinity of $\Delta G_{\mathrm{ATP}} - \Delta G_{\mathrm{transport}}$, and its stationary cycle flux can be computed with the matrix-tree theorem. Because it moves net charge (one positive charge out per cycle), the pump is **electrogenic** and contributes directly a few millivolts to $V_m$.
+
+The pump, the leak channels and the GHK membrane potential together form a nonequilibrium steady state. Free energy from ATP is converted into ion gradients, which are dissipated by leaks and harnessed by secondary transporters and excitable channels. A large fraction of the resting energy budget of animals, and most of the brain's, is spent maintaining this steady state.
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: Ions through one open channel
+
+A K$^+$ channel with single-channel conductance 20 pS is open in a neuron at $V_m = -70$ mV, with $E_{\mathrm{K}} = -90$ mV. The single-channel current is
+$$
+i = g(V_m - E_{\mathrm{K}}) = (20\times10^{-12})(20\times10^{-3}) = 0.40\ \text{pA},
+$$
+an outward flow of $0.40\times10^{-12}/1.60\times10^{-19} = 2.5\times10^{6}$ ions per second. A typical opening of 2 ms therefore passes about 5000 ions.
+
+Each ion carries free energy $F(V_m - E_{\mathrm{K}}) = 1.9$ kJ mol$^{-1}$ down its electrochemical gradient. One ATP used by the Na$^+$/K$^+$-ATPase (50 kJ mol$^{-1}$) moves 2 K$^+$ in and 3 Na$^+$ out, about 25 times the free energy a single K$^+$ ion releases here. The pump is thermodynamically comfortable at rest, but must work harder after intense activity, when the gradients have partly run down.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- The Hodgkin–Huxley equations combine membrane capacitance with conductances gated by independent two-state particles ($n^4$, $m^3h$); fast Na$^+$ activation, slower inactivation and delayed K$^+$ activation produce the action potential, whose metabolic cost depends on how much the currents overlap.
+- A single channel is a two-state Markov process; its current is a telegraph signal, and dwell-time statistics reveal its kinetic scheme.
+- $N$ channels give binomial open-channel numbers and a deterministic macroscopic current $I = G_{\mathrm{max}}P_O(V_m - E_X)$; noise analysis gives $N$ and $g$.
+- Voltage gating follows a Boltzmann function of $V_m$ with gating charge $z_g$; ligand gating can be reduced by time-scale separation to effective opening rates, which must respect detailed balance.
+- Passive transport dissipates $J\Delta\mu\ge0$; gating dissipates nothing.
+- Transporters and pumps are energy converters whose maximal performance follows from thermodynamics: SGLT1 can concentrate glucose ~$10^4$-fold; the Na$^+$/K$^+$-ATPase uses ~80 % of the ATP free energy.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @Hille2001: the standard reference on ion channels.
+- @KeenerSneyd2009: models of channels, transporters and excitability.
+- @Hill1977: transporters and pumps as cycles.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. A single channel has $k_{co} = 0.4$ ms$^{-1}$ and $k_{oc} = 3$ ms$^{-1}$ (as in @fig-ch22-single-channel). Compute $\bar P_O$, mean open and closed times, and the fraction of time open in a long recording.
+2. Derive $\operatorname{Var}(I) = i\langle I\rangle - \langle I\rangle^2/N$ from the binomial distribution and explain how to use it to estimate $N$ and $i$.
+3. For a voltage-gated channel with $z_g = 12$ and $V_{1/2} = -30$ mV, compute the change in $V_m$ that raises $\bar P_O$ from 0.1 to 0.9.
+4. Write the four-state master equation for the ligand-gated channel and verify the effective opening rate by the quasi-stationary approximation. Then modify the model so that it satisfies detailed balance, and show that the bounds on $\bar P_O$ are unchanged.
+5. Using @eq-channel-dissipation, compute the heat dissipated per second by $10^4$ open K$^+$ channels of 10 pS at a driving force of 20 mV.
+6. Compute the maximum accumulation ratio of a H$^+$/lactose symporter (1:1) in *E. coli* with $\Delta\psi = -140$ mV and $\Delta\mathrm{pH} = 0.5$ (inside alkaline).
+7. Show that the Na$^+$/K$^+$-ATPase would stall (zero net cycle flux) if $\Delta G_{\mathrm{ATP}}$ fell below about 43 kJ mol$^{-1}$, and discuss what happens to $V_m$ during ischemia.
+
+8. Show that if a channel opens only when four independent subunits are each permissive with probability $n(t)$, and each subunit is a two-state process, the open probability after a voltage step from rest rises as $(1-e^{-t/\tau_n})^4$ when $n(0)\approx0$. Explain the sigmoidal delay this produces in the K$^+$ current.
+9. Estimate the number of Na$^+$ ions entering 1 µm$^2$ of membrane during a spike if the entry is twice the minimum $C_m\Delta V$ ($C_m = 1$ µF cm$^{-2}$, $\Delta V = 100$ mV), and the ATP needed to pump them out.
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. Simulate a patch containing 20 channels gated by the four-state ligand model, compute the mean current and its variance, and estimate $N$ and $i$ by noise analysis.
+2. Integrate the Hodgkin–Huxley equations and compute the free energy dissipated by Na$^+$ and K$^+$ currents during one action potential.
+
+<!-- computational:end -->

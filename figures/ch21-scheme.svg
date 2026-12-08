@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="396pt" height="141.6pt" viewBox="0 0 396 141.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T14:04:30.543397</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 141.6 
+L 396 141.6 
+L 396 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.92 91.47 
+L 89.88 91.47 
+Q 91.47 91.47 91.47 89.88 
+L 91.47 51.72 
+Q 91.47 50.13 89.88 50.13 
+L 19.92 50.13 
+Q 18.33 50.13 18.33 51.72 
+L 18.33 89.88 
+Q 18.33 91.47 19.92 91.47 
+z
+" clip-path="url(#pfd18d2166d)" style="fill: #eaf2fb; stroke: #0072b2; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 169.38 86.7 
+L 226.62 86.7 
+Q 228.21 86.7 228.21 85.11 
+L 228.21 56.49 
+Q 228.21 54.9 226.62 54.9 
+L 169.38 54.9 
+Q 167.79 54.9 167.79 56.49 
+L 167.79 85.11 
+Q 167.79 86.7 169.38 86.7 
+z
+" clip-path="url(#pfd18d2166d)" style="fill: #fdf0d5; stroke: #e69f00; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 304.53 86.7 
+L 364.95 86.7 
+Q 366.54 86.7 366.54 85.11 
+L 366.54 56.49 
+Q 366.54 54.9 364.95 54.9 
+L 304.53 54.9 
+Q 302.94 54.9 302.94 56.49 
+L 302.94 85.11 
+Q 302.94 86.7 304.53 86.7 
+z
+" clip-path="url(#pfd18d2166d)" style="fill: #ddf2ea; stroke: #009e73; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 91.883998 70.8 
+Q 129.631608 70.8 165.813971 70.8 
+" clip-path="url(#pfd18d2166d)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 161.013971 68.4 
+L 165.813971 70.8 
+L 161.013971 73.2 
+z
+" clip-path="url(#pfd18d2166d)" style="stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 228.62196 70.8 
+Q 265.577556 70.8 300.967904 70.8 
+" clip-path="url(#pfd18d2166d)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 296.167904 68.4 
+L 300.967904 70.8 
+L 296.167904 73.2 
+z
+" clip-path="url(#pfd18d2166d)" style="stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 198 87.114386 
+Q 198 103.399297 198 118.11896 
+" clip-path="url(#pfd18d2166d)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 200.4 113.31896 
+L 198 118.11896 
+L 195.6 113.31896 
+z
+" clip-path="url(#pfd18d2166d)" style="stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 334.74 87.114386 
+Q 334.74 103.399297 334.74 118.11896 
+" clip-path="url(#pfd18d2166d)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 337.14 113.31896 
+L 334.74 118.11896 
+L 332.34 113.31896 
+z
+" clip-path="url(#pfd18d2166d)" style="stroke: #000000; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(34.019297 67.737012)">promoter</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(40.142109 78.53877)">(gene)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="198" y="73.397656" transform="rotate(-0 198 73.397656)">mRNA</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="334.74" y="73.398047" transform="rotate(-0 334.74 73.398047)">protein</text>
+   </g>
+   <g id="text_4">
+    <!-- $\lambda_M$ -->
+    <g transform="translate(124.095 65.188945)">
+     <text>
+      <tspan x="0" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'">λ</tspan>
+      <tspan x="5.326172" y="1.193746" style="font-style: oblique; font-size: 6.3px; font-family: 'DejaVu Sans'">M</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- $k_P$ per mRNA -->
+    <g transform="translate(236.64 65.188945)">
+     <text>
+      <tspan x="0" y="-0.15625" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'">k</tspan>
+      <tspan x="5.211914" y="1.193746" style="font-style: oblique; font-size: 6.3px; font-family: 'DejaVu Sans'">P</tspan>
+      <tspan x="9.25708" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'"> </tspan>
+      <tspan x="12.11792" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">p</tspan>
+      <tspan x="17.830811" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">e</tspan>
+      <tspan x="23.36792" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">r</tspan>
+      <tspan x="27.068115" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'"> </tspan>
+      <tspan x="29.928955" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">m</tspan>
+      <tspan x="38.696045" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">R</tspan>
+      <tspan x="44.949463" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">N</tspan>
+      <tspan x="51.681885" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">A</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- $\gamma_M$ -->
+    <g transform="translate(205.185 105.732891)">
+     <text>
+      <tspan x="0" y="-0.078125" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'">γ</tspan>
+      <tspan x="5.326172" y="1.271871" style="font-style: oblique; font-size: 6.3px; font-family: 'DejaVu Sans'">M</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- $\gamma_P$ -->
+    <g transform="translate(342.735 105.732891)">
+     <text>
+      <tspan x="0" y="-0.078125" style="font-style: oblique; font-size: 9px; font-family: 'DejaVu Sans'">γ</tspan>
+      <tspan x="5.326172" y="1.271871" style="font-style: oblique; font-size: 6.3px; font-family: 'DejaVu Sans'">P</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- on $\rightleftharpoons$ off -->
+    <g transform="translate(34.965 29.46)">
+     <text>
+      <tspan x="0" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">o</tspan>
+      <tspan x="5.506348" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">n</tspan>
+      <tspan x="11.210449" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'"> </tspan>
+      <tspan x="15.824707" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">⇌</tspan>
+      <tspan x="25.119141" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'"> </tspan>
+      <tspan x="27.97998" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">o</tspan>
+      <tspan x="33.486328" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">f</tspan>
+      <tspan x="36.654785" y="-0.15625" style="font-size: 9px; font-family: 'DejaVu Sans'">f</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfd18d2166d">
+   <rect x="7.2" y="7.2" width="381.6" height="127.2"/>
+  </clipPath>
+ </defs>
+</svg>

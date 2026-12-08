@@ -1,0 +1,95 @@
+# Mathematical tools {#sec-math}
+
+This appendix collects results used repeatedly in the text.
+
+## Exact and inexact differentials
+
+A differential form $\omega = M(x,y)\,\mathrm{d}x + N(x,y)\,\mathrm{d}y$ is **exact** (the differential of a function $f$) on a simply connected domain if and only if
+$$
+\left(\frac{\partial M}{\partial y}\right)_x = \left(\frac{\partial N}{\partial x}\right)_y.
+$$
+Its line integral is then path independent. A form that is not exact may admit an **integrating factor** $\lambda(x,y)$ such that $\lambda\omega$ is exact; the second law asserts that $1/T$ is an integrating factor for $\delta Q_{\mathrm{rev}}$.
+
+Two identities for functions of two variables are used constantly:
+$$
+\left(\frac{\partial x}{\partial y}\right)_z = \frac{1}{(\partial y/\partial x)_z},\qquad
+\left(\frac{\partial x}{\partial y}\right)_z\left(\frac{\partial y}{\partial z}\right)_x\left(\frac{\partial z}{\partial x}\right)_y = -1 .
+$$
+
+## Homogeneous functions
+
+$f(x_1,\dots,x_n)$ is homogeneous of degree $k$ if $f(\lambda x_1,\dots,\lambda x_n) = \lambda^k f(x_1,\dots,x_n)$. Differentiating with respect to $\lambda$ at $\lambda=1$ gives **Euler's theorem**
+$$
+\sum_i x_i\frac{\partial f}{\partial x_i} = k f.
+$$
+
+## Legendre transform
+
+Let $y = f(x)$ be strictly convex, with slope $p = f'(x)$ invertible as $x = x(p)$. The Legendre transform
+$$
+g(p) = f(x(p)) - p\,x(p)
+$$
+satisfies $g'(p) = -x$ and contains exactly the same information as $f$: $f(x) = g(p(x)) + x\,p(x)$. Geometrically, $g(p)$ is the intercept of the tangent line of slope $p$. For several variables, transforming in a subset $x_1,\dots,x_r$ gives $g = f - \sum_{j\le r}p_jx_j$, with $\mathrm{d}g = -\sum_{j\le r}x_j\,\mathrm{d}p_j + \sum_{j>r}p_j\,\mathrm{d}x_j$. Convexity in transformed variables becomes concavity in the new ones.
+
+## Lagrange multipliers
+
+To extremize $f(\mathbf x)$ subject to constraints $g_a(\mathbf x) = 0$, $a = 1,\dots,m$, extremize the Lagrangian
+$$
+\Lambda(\mathbf x,\boldsymbol\lambda) = f(\mathbf x) - \sum_a\lambda_a g_a(\mathbf x)
+$$
+without constraints. For functionals of a probability distribution $p_i$ (or density $p(x)$) the same procedure applies with $\partial/\partial p_i$ replaced by a functional derivative. The multipliers acquire physical meaning: in statistical mechanics they are $\beta = 1/k_{\mathrm{B}}T$, $-\beta\mu$, $\beta P$, and so on.
+
+## Stirling's approximation
+
+For large $N$,
+$$
+\ln N! = N\ln N - N + \tfrac12\ln(2\pi N) + O(1/N).
+$$
+The first two terms suffice for thermodynamic purposes; the third matters when computing fluctuations.
+
+## Gaussian integrals
+
+$$
+\int_{-\infty}^{\infty}e^{-ax^2}\,\mathrm{d}x = \sqrt{\frac{\pi}{a}},\qquad
+\int_{-\infty}^{\infty}x^2e^{-ax^2}\,\mathrm{d}x = \frac{1}{2a}\sqrt{\frac{\pi}{a}},
+$$
+and in $d$ dimensions with a positive-definite matrix $\mathsf A$: $\int e^{-\frac12\mathbf x^{\mathsf{T}}\mathsf A\mathbf x}\,\mathrm{d}^d x = (2\pi)^{d/2}(\det\mathsf A)^{-1/2}$. The volume of a $d$-dimensional ball of radius $r$ is $\pi^{d/2}r^d/\Gamma(d/2+1)$.
+
+## Some integrals for quantum gases
+
+$$
+\int_0^\infty\frac{x^{s-1}}{e^x-1}\,\mathrm{d}x = \Gamma(s)\zeta(s),\qquad
+\int_0^\infty\frac{x^3}{e^x-1}\,\mathrm{d}x = \frac{\pi^4}{15},\qquad
+\int_{-\infty}^{\infty}\frac{x^2e^x}{(e^x+1)^2}\,\mathrm{d}x = \frac{\pi^2}{3}.
+$$
+
+## Probability distributions
+
+| Distribution | $P(n)$ or $p(x)$ | Mean | Variance |
+|:--|:--|:--|:--|
+| Binomial | $\binom{N}{n}q^n(1-q)^{N-n}$ | $Nq$ | $Nq(1-q)$ |
+| Poisson | $\lambda^ne^{-\lambda}/n!$ | $\lambda$ | $\lambda$ |
+| Geometric (on $n\ge0$) | $(1-q)q^n$ | $q/(1-q)$ | $q/(1-q)^2$ |
+| Negative binomial | $\frac{\Gamma(r+n)}{n!\,\Gamma(r)}q^n(1-q)^r$ | $rq/(1-q)$ | $rq/(1-q)^2$ |
+| Exponential | $\lambda e^{-\lambda x}$ | $1/\lambda$ | $1/\lambda^2$ |
+| Gaussian | $\frac{1}{\sqrt{2\pi s^2}}e^{-(x-m)^2/2s^2}$ | $m$ | $s^2$ |
+
+The **coefficient of variation** is $\mathrm{CV} = \sqrt{\mathrm{Var}}/\text{mean}$; the **Fano factor** is $\mathrm{Var}/\text{mean}$ (equal to 1 for a Poisson distribution).
+
+### Generating functions
+
+For a distribution on the non-negative integers, $G(z) = \sum_n P(n)z^n$. Then $\langle n\rangle = G'(1)$ and $\langle n(n-1)\rangle = G''(1)$. Generating functions turn linear master equations into first-order partial differential equations (see @sec-cme).
+
+## Linear ordinary differential equations
+
+The system $\dot{\mathbf x} = \mathsf A\mathbf x + \mathbf b$ with constant $\mathsf A$ (diagonalizable, eigenpairs $\lambda_k,\mathbf v_k$) has the solution
+$$
+\mathbf x(t) = \mathbf x^* + \sum_k C_k\mathbf v_k e^{\lambda_kt},\qquad \mathsf A\mathbf x^* = -\mathbf b.
+$$
+If all $\operatorname{Re}\lambda_k<0$, $\mathbf x^*$ is globally asymptotically stable, and the slowest relaxation time is $1/\min_k|\operatorname{Re}\lambda_k|$.
+
+For the scalar equation $\dot x = a - bx$: $x(t) = a/b + (x_0 - a/b)e^{-bt}$.
+
+## Matrix-tree theorem
+
+For a continuous-time Markov chain on a finite, connected state graph with rates $W_{ij}$ (from $j$ to $i$), the stationary probability of state $i$ is proportional to the sum, over all spanning trees of the graph directed toward $i$, of the product of the rates along the tree. This result (Kirchhoff, Hill, Schnakenberg) is used in @sec-ness to express steady-state fluxes in terms of cycle quantities.

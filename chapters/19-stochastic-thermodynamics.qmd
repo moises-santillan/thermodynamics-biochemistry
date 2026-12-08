@@ -1,0 +1,218 @@
+# Stochastic thermodynamics {#sec-stoch-thermo}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- define heat, work and entropy along single stochastic trajectories;
+- derive integral and detailed fluctuation theorems;
+- use the Jarzynski and Crooks relations to extract free energies from nonequilibrium experiments;
+- state the Landauer bound and its biological meaning;
+- apply thermodynamic uncertainty relations to the cost of precision.
+
+:::
+
+<!-- objectives:end -->
+
+::: {.callout-note appearance="simple"}
+**Units.** Work, heat and entropy along single trajectories are per molecule: energies in $k_{\mathrm{B}}T$ (or pN nm) and entropies in $k_{\mathrm{B}}$. Averages over many molecules, multiplied by $N_{\mathrm{A}}$, recover the molar quantities of Parts I–IV; for example, a mean entropy production of $\langle\Delta S_{\mathrm{tot}}\rangle/k_{\mathrm{B}}$ per cycle corresponds to $R\langle\Delta S_{\mathrm{tot}}\rangle/k_{\mathrm{B}}$ per mole of cycles.
+:::
+
+Classical thermodynamics assigns heat, work and entropy to macroscopic processes, where fluctuations are negligible. Single molecules, by contrast, fluctuate wildly. A motor protein occasionally steps backward, a pulled RNA hairpin sometimes unfolds at a low force and sometimes at a high one, and the heat exchanged with the solvent in a single run is a random variable. **Stochastic thermodynamics** [@Seifert2012] extends the first and second laws to individual stochastic trajectories. Its results are exact equalities and inequalities that hold arbitrarily far from equilibrium: fluctuation theorems, the Jarzynski and Crooks relations, and thermodynamic uncertainty relations. They are now standard tools for interpreting single-molecule experiments and for bounding the performance of molecular machines.
+
+Because the subject concerns individual molecules, energies in this chapter are per molecule and measured in units of $k_{\mathrm{B}}T$. Converting to molar quantities is immediate: multiply by $N_{\mathrm{A}}$, so $k_{\mathrm{B}}T\to RT$ (@sec-units).
+
+## Local detailed balance
+
+The bridge between stochastic dynamics and thermodynamics is the condition of **local detailed balance**. For a transition $x\to x'$ in a system coupled to a heat bath at temperature $T$ (and possibly to particle reservoirs),
+$$
+\frac{W(x'\leftarrow x)}{W(x\leftarrow x')} = e^{\Delta s_{\mathrm{m}}/k_{\mathrm{B}}},
+$$ {#eq-local-db}
+where $\Delta s_{\mathrm{m}}$ is the entropy change of the environment ("medium") caused by the transition. For a transition between states of free energies $g_x$, $g_{x'}$ that exchanges only heat with the bath, $T\Delta s_{\mathrm{m}} = -(g_{x'}-g_x)$. If the transition also consumes chemical species from reservoirs (ATP hydrolysed to ADP + P$_{\mathrm{i}}$, say), $T\Delta s_{\mathrm{m}}$ includes the chemical free energy delivered, $-\Delta\mu$. Kramers' theory (@sec-brownian) and the flux–force relation of @sec-kinetics are instances of @eq-local-db: forward and backward rates over the same barrier differ by the Boltzmann factor of the free-energy difference. Local detailed balance is what allows us to read thermodynamics off kinetics.
+
+## Stochastic energetics: heat and work along a trajectory
+
+Consider an overdamped Brownian particle in a potential $U(x,\lambda)$ that depends on an externally controlled parameter $\lambda(t)$ (e.g. the position of an optical trap):
+$$
+\zeta\dot x = -\partial_xU(x,\lambda) + \eta(t).
+$$
+Following Sekimoto [@Sekimoto1998], the change of energy along a trajectory splits into
+$$
+\mathrm dU = \underbrace{\frac{\partial U}{\partial\lambda}\dot\lambda\,\mathrm dt}_{\delta w} + \underbrace{\frac{\partial U}{\partial x}\circ\mathrm dx}_{-\delta q},
+$$ {#eq-stochastic-first-law}
+where $\circ$ denotes the Stratonovich product. The **work** $\delta w$ is the energy injected by changing the control parameter; the **heat** $\delta q = -\partial_xU\circ\mathrm dx = (\eta - \zeta\dot x)\circ\mathrm dx$ is the energy delivered to the bath by the friction and random forces. Both $w$ and $q$ are random variables, defined for each realization. This is the first law for a single trajectory.
+
+## Stochastic entropy and the integral fluctuation theorem
+
+Seifert [@Seifert2005] defined the **stochastic system entropy** of a trajectory at time $t$ as
+$$
+s(t) = -k_{\mathrm{B}}\ln p(x(t),t),
+$$
+where $p(x,t)$ is the solution of the Fokker–Planck equation for the ensemble. Its average is the Gibbs entropy. The **medium entropy** change is the heat divided by temperature, $\Delta s_{\mathrm{m}} = q/T$. The **total entropy production** along a trajectory is
+$$
+\Delta s_{\mathrm{tot}} = \Delta s + \Delta s_{\mathrm{m}} .
+$$
+For any initial distribution, any driving protocol and any duration, it satisfies the **integral fluctuation theorem**
+$$
+\left\langle e^{-\Delta s_{\mathrm{tot}}/k_{\mathrm{B}}}\right\rangle = 1 .
+$$ {#eq-ift}
+Jensen's inequality, $\langle e^{-y}\rangle\ge e^{-\langle y\rangle}$, then gives
+$$
+\langle\Delta s_{\mathrm{tot}}\rangle\ge0 ,
+$$
+the second law, recovered as a statement about averages. Individual trajectories *can* have $\Delta s_{\mathrm{tot}}<0$, but @eq-ift makes them exponentially rare. For a small system they are perfectly observable; for a macroscopic system, they are never seen.
+
+The proof compares the probability of a trajectory under the forward protocol with the probability of its time reverse under the reversed protocol. We carry it out for Markov jump processes, the setting of most of this book. The Langevin case is analogous, with path integrals in place of products of rates.
+
+**Proof for jump processes.** A trajectory $\omega$ on $[0,t_{\mathrm{f}}]$ starts in $x_0$, jumps to $x_1,\dots,x_N$ at times $t_1<\dots<t_N$, and ends in $x_N$. Rates may depend on time through a protocol $\lambda(t)$. Its probability density is
+$$
+\mathcal P[\omega] = p_0(x_0)\prod_{j=1}^NW_{t_j}(x_j\leftarrow x_{j-1})\ \times\ \exp\left(-\int_0^{t_{\mathrm{f}}}r_{x(t)}(t)\,\mathrm dt\right),
+$$
+where $r_x(t) = \sum_{x'}W_t(x'\leftarrow x)$ is the total escape rate (the exponential is the probability of not jumping between the recorded jumps, @sec-markov). The time-reversed trajectory $\tilde\omega$ visits the same states in the reverse order, under the reversed protocol $\tilde\lambda(t) = \lambda(t_{\mathrm{f}} - t)$, starting from the final distribution of the forward process, $\tilde p_0(x) = p(x,t_{\mathrm{f}})$. In the ratio $\mathcal P[\omega]/\tilde{\mathcal P}[\tilde\omega]$ the escape factors cancel: the same states are occupied for the same durations, at protocol values matched by the reversal. What remains is
+$$
+\ln\frac{\mathcal P[\omega]}{\tilde{\mathcal P}[\tilde\omega]} = \ln\frac{p_0(x_0)}{p(x_N,t_{\mathrm{f}})} + \sum_{j=1}^N\ln\frac{W_{t_j}(x_j\leftarrow x_{j-1})}{W_{t_j}(x_{j-1}\leftarrow x_j)} = \frac{\Delta s + \Delta s_{\mathrm{m}}}{k_{\mathrm{B}}} = \frac{\Delta s_{\mathrm{tot}}}{k_{\mathrm{B}}},
+$$ {#eq-path-ratio}
+where the first term is the change of stochastic system entropy and the second, by local detailed balance @eq-local-db, is the entropy delivered to the medium. Then
+$$
+\left\langle e^{-\Delta s_{\mathrm{tot}}/k_{\mathrm{B}}}\right\rangle = \int\mathcal D\omega\,\mathcal P[\omega]\,\frac{\tilde{\mathcal P}[\tilde\omega]}{\mathcal P[\omega]} = \int\mathcal D\tilde\omega\,\tilde{\mathcal P}[\tilde\omega] = 1,
+$$
+since time reversal is a one-to-one map of trajectories and $\tilde{\mathcal P}$ is normalized. $\square$
+
+Equation @eq-path-ratio is the central identity of stochastic thermodynamics: **entropy production measures the irreversibility of a trajectory**, i.e. how much more probable it is than its time reverse.
+
+![Distribution of the entropy produced by a biased random walk ($k_+ = 1.5$, $k_- = 1$) in a short time window, at steady state. Trajectories with negative entropy production (red) are common in small systems, yet the integral fluctuation theorem holds exactly.](../figures/ch19-ift){#fig-ch19-ift width=85%}
+
+## Master-equation systems
+
+For a Markov jump process with rates satisfying local detailed balance, the same constructions apply. Along a trajectory, each jump $x\to x'$ contributes $\Delta s_{\mathrm{m}} = k_{\mathrm{B}}\ln[W(x'\leftarrow x)/W(x\leftarrow x')]$, and the system entropy changes by $-k_{\mathrm{B}}\ln[p(x',t)/p(x,t)]$. Averaging gives Schnakenberg's expression for the entropy production rate:
+$$
+\dot S_{\mathrm{i}} = \frac{k_{\mathrm{B}}}{2}\sum_{x,x'}\left[W(x'\leftarrow x)P(x) - W(x\leftarrow x')P(x')\right]\ln\frac{W(x'\leftarrow x)P(x)}{W(x\leftarrow x')P(x')}\ \ge0 .
+$$ {#eq-schnakenberg}
+Each term has the form (flux)×ln(flux ratio), exactly as for chemical reactions in @eq-G-lyapunov. At stationarity it reduces to the cycle formula of @sec-ness, $\dot S_{\mathrm{i}} = \sum_CJ_C\mathcal A_C/T$. It vanishes if and only if detailed balance holds.
+
+For chemical reaction networks described by the CME [@SchmiedlSeifert2007], the average entropy production computed from @eq-schnakenberg converges, as $\Omega\to\infty$, to the macroscopic expression $\sum_\rho v_\rho\mathcal A_\rho/T$ of @sec-lit. The stochastic theory contains the deterministic one as its large-system limit, and extends it to fluctuations.
+
+## Jarzynski and Crooks relations
+
+Suppose a system starts in equilibrium at $\lambda_0$ and is driven, arbitrarily fast, to $\lambda_1$. The work $w$ done on it fluctuates from run to run. Jarzynski [@Jarzynski1997] showed that
+$$
+\left\langle e^{-w/k_{\mathrm{B}}T}\right\rangle = e^{-\Delta f/k_{\mathrm{B}}T},
+$$ {#eq-jarzynski}
+where $\Delta f = f(\lambda_1) - f(\lambda_0)$ is the *equilibrium* free-energy difference between the initial and final control values. Equilibrium free energies can thus be obtained from non-equilibrium measurements. Jensen's inequality gives $\langle w\rangle\ge\Delta f$: on average, the work done exceeds the free-energy change, and the excess $\langle w\rangle - \Delta f$ is dissipated.
+
+Crooks [@Crooks1999] obtained the stronger **detailed fluctuation theorem** relating the work distributions of the forward protocol and the time-reversed one:
+$$
+\frac{P_{\mathrm{F}}(w)}{P_{\mathrm{R}}(-w)} = e^{(w-\Delta f)/k_{\mathrm{B}}T}.
+$$ {#eq-crooks}
+**Derivation.** Let each state $x$ have free energy $g_x(\lambda)$ that depends on the control parameter, with local detailed balance $W_t(x'\leftarrow x)/W_t(x\leftarrow x') = e^{-[g_{x'}(\lambda_t)-g_x(\lambda_t)]/k_{\mathrm{B}}T}$. Along a trajectory, the change of the state's free energy splits as in @eq-stochastic-first-law: during the dwell periods, $g$ changes because $\lambda$ changes (work), and at each jump it changes at fixed $\lambda$ (heat taken from the bath):
+$$
+g_{x_N}(\lambda_1) - g_{x_0}(\lambda_0) = w + q_{\mathrm{in}},\qquad w = \int_0^{t_{\mathrm{f}}}\frac{\partial g_{x(t)}}{\partial\lambda}\dot\lambda\,\mathrm dt,\qquad q_{\mathrm{in}} = \sum_j\left[g_{x_j}(\lambda_{t_j}) - g_{x_{j-1}}(\lambda_{t_j})\right].
+$$
+Repeat the path-ratio calculation, but now start the forward process in equilibrium at $\lambda_0$, $p_0(x) = e^{-[g_x(\lambda_0)-f(\lambda_0)]/k_{\mathrm{B}}T}$, and the reverse process in equilibrium at $\lambda_1$ rather than in $p(x,t_{\mathrm{f}})$. The boundary term becomes $[g_{x_N}(\lambda_1) - f(\lambda_1) - g_{x_0}(\lambda_0) + f(\lambda_0)]/k_{\mathrm{B}}T$ and the jump terms add up to $-q_{\mathrm{in}}/k_{\mathrm{B}}T$, so
+$$
+\ln\frac{\mathcal P_{\mathrm{F}}[\omega]}{\mathcal P_{\mathrm{R}}[\tilde\omega]} = \frac{w - \Delta f}{k_{\mathrm{B}}T}.
+$$
+Work is odd under time reversal ($\tilde w = -w$). Grouping all trajectories with the same work therefore gives the **Crooks relation** @eq-crooks. Multiplying it by $P_{\mathrm{R}}(-w)$ and integrating over $w$ gives $\int P_{\mathrm{F}}(w)e^{-(w-\Delta f)/k_{\mathrm{B}}T}\mathrm dw = 1$, which is the **Jarzynski equality** @eq-jarzynski. $\square$
+
+The forward and reverse distributions cross at $w = \Delta f$, which provides a practical estimator. Liphardt and co-workers [@Liphardt2002] mechanically unfolded and refolded single RNA hairpins with optical tweezers at different speeds. Applying Jarzynski's equality to the irreversible pulls, they recovered the equilibrium unfolding free energy within experimental error. Crooks' relation has since been used to measure folding free energies of proteins and nucleic acids at the single-molecule level. In molar units, $\Delta G = N_{\mathrm{A}}\Delta f$.
+
+::: {.callout-note}
+## Fluctuation theorems and Onsager reciprocity
+Expanding fluctuation theorems for steady states to second order in the forces yields the Onsager reciprocal relations and the fluctuation–dissipation theorem (@sec-lit). The linear-response results of Part IV are thus the near-equilibrium limit of exact nonequilibrium identities.
+:::
+
+![Crooks' fluctuation theorem for Gaussian work distributions. The forward distribution and the mirror image of the reverse distribution cross exactly at the equilibrium free-energy difference $\Delta f$. The mean forward work exceeds $\Delta f$ by the dissipated work $\sigma_w^2/2k_{\mathrm{B}}T$.](../figures/ch19-crooks){#fig-ch19-crooks width=85%}
+
+## Information and thermodynamics: the Landauer bound
+
+Erasing one bit of information, i.e. resetting a two-state memory from an unknown state (entropy $k_{\mathrm{B}}\ln2$) to a definite one, requires dissipating at least
+$$
+q\ge k_{\mathrm{B}}T\ln2
+$$
+of heat [@Landauer1961]. The derivation is a direct application of the second law in the form $\langle\Delta s_{\mathrm{tot}}\rangle\ge0$. Let the two memory states have equal free energy. Erasure takes the system from $P = (\frac12,\frac12)$ to $(1,0)$, so its Gibbs entropy changes by $\Delta S = -k_{\mathrm{B}}\ln2$. The total entropy change is $\Delta S + q/T\ge0$, where $q$ is the heat delivered to the bath, so $q\ge k_{\mathrm{B}}T\ln2$. The bound is reached only in the quasistatic limit; erasing in a finite time costs more. In molar units this is $RT\ln2\approx1.8$ kJ mol$^{-1}$ at 310 K. Biological information processing (sensing, signalling, error correction) has thermodynamic costs that can be bounded in this way. Kinetic proofreading (@sec-ness) is a concrete example of paying free energy for information, namely the identity of the correct substrate.
+
+## Thermodynamic uncertainty relations
+
+How precisely can a NESS produce an output? Consider a time-integrated current $X_t$ (number of steps of a motor, number of product molecules made by an enzyme, net number of turns of a cycle) observed over a time $t$ in a NESS. Barato and Seifert [@BaratoSeifert2015], and Gingrich et al. [@Gingrich2016], showed that
+$$
+\frac{\operatorname{Var}(X_t)}{\langle X_t\rangle^2}\ \ge\ \frac{2k_{\mathrm{B}}}{\langle\Delta S_{\mathrm{tot}}\rangle_t},
+$$ {#eq-tur}
+where $\langle\Delta S_{\mathrm{tot}}\rangle_t = \dot S_{\mathrm{i}}t$ is the total entropy produced in time $t$ (in the long-time limit; finite-time versions also hold).
+
+**Exact case: the biased random walk.** A walker steps forward with rate $k_+$ and backward with rate $k_-$, with $k_+/k_- = e^{\mathcal A/k_{\mathrm{B}}T}$ by local detailed balance. The numbers of forward and backward steps in time $t$ are independent Poisson variables, so for $X_t$ = net steps,
+$$
+\langle X_t\rangle = (k_+-k_-)t,\qquad\operatorname{Var}(X_t) = (k_++k_-)t,\qquad\langle\Delta S_{\mathrm{tot}}\rangle_t = (k_+-k_-)t\,\frac{\mathcal A}{T}.
+$$
+Then
+$$
+\frac{\operatorname{Var}(X_t)}{\langle X_t\rangle^2}\,\frac{\langle\Delta S_{\mathrm{tot}}\rangle_t}{2k_{\mathrm{B}}} = \frac{a}{2}\,\frac{k_++k_-}{k_+-k_-} = \frac a2\coth\frac a2\ \ge1,\qquad a = \frac{\mathcal A}{k_{\mathrm{B}}T},
+$$
+since $y\coth y\ge1$ for all $y$. The bound is saturated only as $a\to0$, near equilibrium.
+
+**Near-equilibrium derivation.** For a single current with conjugate force $X$ and linear law $\langle J\rangle = LX$ (@sec-lit), the fluctuation–dissipation theorem for currents (the Green–Kubo relation, which follows from the same time-reversal arguments as Onsager reciprocity) gives $\operatorname{Var}(X_t) = 2k_{\mathrm{B}}Lt$ for the time-integrated current at long times. With $\langle X_t\rangle = LXt$ and $\langle\Delta S_{\mathrm{tot}}\rangle_t = LX^2t$,
+$$
+\frac{\operatorname{Var}(X_t)}{\langle X_t\rangle^2} = \frac{2k_{\mathrm{B}}Lt}{L^2X^2t^2} = \frac{2k_{\mathrm{B}}}{\langle\Delta S_{\mathrm{tot}}\rangle_t}:
+$$
+equality. When several currents contribute to the entropy production but only one is observed, the Cauchy–Schwarz inequality applied to the positive-definite Onsager matrix turns the equality into the inequality @eq-tur. The general proof, valid arbitrarily far from equilibrium, shows that the large-deviation function of any current is bounded above by a quadratic function fixed by the mean current and the entropy production [@Gingrich2016]. The variance, which is the inverse curvature of that function at its minimum, is then bounded below.
+
+**Precision costs dissipation.** To halve the relative uncertainty of any output, the system must at least quadruple its dissipation. The bound holds for any Markov process with local detailed balance, regardless of network details.
+
+Consider a molecular motor that hydrolyses one ATP per step, with $\Delta\mu_{\mathrm{ATP}}\approx20k_{\mathrm{B}}T$, and suppose no other dissipation. After $n$ steps, the entropy produced is at most $n\cdot20k_{\mathrm{B}}$ (on average), so the relative variance of the number of steps is at least $2/(20n) = 0.1/n$. The bound shows that a single tightly coupled step at 20 $k_{\mathrm{B}}T$ is far more precise than ten loosely coupled steps at 2 $k_{\mathrm{B}}T$ each. Conversely, measuring the mean and variance of any current gives a lower bound on the dissipation of the system that produces it, even when its mechanism is unknown. This **thermodynamic inference** is one of the most practical results of the field. As noted in @sec-timescales, such bounds are always lower bounds: dissipation in unobserved fast processes is hidden.
+
+![The thermodynamic uncertainty relation for a biased random walk. The product of relative variance and entropy production, $(a/2)\coth(a/2)$, never falls below the bound 1 (dashed) and approaches it only near equilibrium.](../figures/ch19-tur){#fig-ch19-tur width=85%}
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: Information and ATP
+
+Landauer's bound says that erasing one bit costs at least $k_{\mathrm{B}}T\ln2 = 2.97\times10^{-21}$ J at 37 °C. One ATP hydrolysed in vivo releases about 50 kJ mol$^{-1}$, or $8.3\times10^{-20}$ J per molecule. One ATP could therefore pay for erasing at most about 28 bits.
+
+Real biochemical information processing is far less efficient. A sensory receptor that resets its methylation state, or a kinase that phosphorylates and is later dephosphorylated, typically uses at least one ATP per elementary event and stores well under a bit. The gap of more than an order of magnitude is not a failure: Landauer's bound applies only to infinitely slow operation, and the thermodynamic uncertainty relation (@eq-tur) shows that fast, precise operation requires dissipating many $k_{\mathrm{B}}T$ per event.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- Local detailed balance, $W_+/W_- = e^{\Delta s_{\mathrm{m}}/k_{\mathrm{B}}}$, connects rates to entropy exchanged with the environment.
+- Heat, work and entropy are defined along single trajectories; the first law holds trajectory by trajectory.
+- The integral fluctuation theorem $\langle e^{-\Delta s_{\mathrm{tot}}/k_{\mathrm{B}}}\rangle = 1$ implies the second law on average and quantifies the rarity of entropy-decreasing trajectories.
+- Schnakenberg's formula gives the mean entropy production of Markov processes; for the CME it converges to the macroscopic expression.
+- Jarzynski's and Crooks' relations extract equilibrium free energies from non-equilibrium work measurements.
+- Landauer's bound and the thermodynamic uncertainty relation quantify the free-energy cost of information and precision.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @Seifert2012: the standard review of the field.
+- @PelitiPigolotti2021: a textbook introduction at graduate level.
+- @Sekimoto2010: stochastic energetics from the Langevin side.
+- @Ritort2006: single-molecule experiments that test the theory.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. For a two-state system with rates satisfying local detailed balance, compute $\dot S_{\mathrm{i}}$ from @eq-schnakenberg during relaxation and show that it vanishes at equilibrium.
+2. Verify the Jarzynski equality for a Brownian particle in a harmonic trap whose stiffness is changed instantaneously from $\kappa_0$ to $\kappa_1$.
+3. Show that the Crooks relation implies the Jarzynski equality.
+4. A single RNA hairpin is unfolded 100 times. The work values are Gaussian with mean 60 $k_{\mathrm{B}}T$ and standard deviation 4 $k_{\mathrm{B}}T$. Estimate $\Delta f$ using Jarzynski, and compare with the estimate $\langle w\rangle - \sigma_w^2/2k_{\mathrm{B}}T$ valid for Gaussian work distributions.
+5. **Two-step cycle.** A machine alternates between states 1 and 2 with rates $k_{12}, k_{21}$ (first transition) and $k'_{21}, k'_{12}$ (second transition, $2\to1$ forward). Using the matrix-tree result of @sec-ness for the mean cycle current and a generating-function calculation for its variance, verify @eq-tur numerically for a few parameter sets, and compare the ratio of both sides with that of a biased random walk of the same affinity.
+6. Estimate the minimum free energy (in kJ mol$^{-1}$) dissipated by a cell that must count 1000 molecules with 1 % relative precision, using the TUR.
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. [S] Simulate a Brownian particle in a harmonic trap dragged at constant speed, compute the work distribution for forward and reverse protocols, and verify the Crooks relation and the Jarzynski equality. How many trajectories are needed for a 0.5 $k_{\mathrm{B}}T$ estimate of $\Delta F$?
+2. Simulate a driven three-state cycle and verify the thermodynamic uncertainty relation for the cycle current at several affinities.
+
+<!-- computational:end -->

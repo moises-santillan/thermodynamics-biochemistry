@@ -1,0 +1,232 @@
+# Chemical equilibrium and biochemical thermodynamics {#sec-chem-eq}
+
+<!-- objectives:start -->
+
+::: {.callout-note appearance="simple"}
+## Learning objectives
+
+After working through this chapter you should be able to:
+
+- derive the equilibrium condition from Gibbs-energy minimization;
+- relate equilibrium constants to standard chemical potentials and to partition functions;
+- show that mass-action equilibrium follows from detailed balance in kinetics;
+- use transformed (apparent) Gibbs energies at fixed pH and pMg;
+- analyse coupled reactions and explain how ATP hydrolysis drives unfavourable steps.
+
+:::
+
+<!-- objectives:end -->
+
+The central questions of chemical thermodynamics are: in which direction will a reaction go, how far, and how much work can it deliver? At constant temperature and pressure, which is how biochemistry operates, all three are answered by the Gibbs free energy. This chapter develops the thermodynamics of chemical reactions, connects it with the law of mass action, explains how unfavourable reactions are driven by coupling, and introduces the biochemical conventions (apparent equilibrium constants at fixed pH and pMg) that make tabulated data usable for cellular reactions.
+
+## The Gibbs criterion
+
+At constant $T$ and $P$, the second law requires every spontaneous process to lower $G$ (@sec-formal), and equilibrium is a minimum of $G$. For systems whose composition changes, the Gibbs relation is
+$$
+\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \sum_i\mu_i\,\mathrm{d}N_i,\qquad \mu_i = \left(\frac{\partial G}{\partial N_i}\right)_{T,P,N_{j\ne i}},
+$$
+so at constant $T$ and $P$
+$$
+\mathrm{d}G = \sum_i\mu_i\,\mathrm{d}N_i .
+$$ {#eq-dG-composition}
+The chemical potential measures the tendency of a species to react, diffuse or change phase: a "chemical pressure", in Gibbs' own picture.
+
+## Stoichiometry and extent of reaction
+
+In a closed system, changes of composition are not independent: they are tied together by stoichiometry. Write reaction $\rho$ as
+$$
+0 = \sum_i\nu_{i\rho}\mathrm{X}_i ,
+$$
+with stoichiometric coefficients $\nu_{i\rho}$ positive for products and negative for reactants. If several reactions occur,
+$$
+\mathrm{d}N_i = \sum_\rho\nu_{i\rho}\,\mathrm{d}\xi_\rho ,
+$$ {#eq-extent}
+where $\xi_\rho$ is the **extent of reaction** $\rho$ (in moles), the net number of moles of reaction events that have occurred. Substituting into @eq-dG-composition:
+$$
+\mathrm{d}G = \sum_\rho\Delta_{\mathrm{r}}G_\rho\,\mathrm{d}\xi_\rho,\qquad \Delta_{\mathrm{r}}G_\rho = \left(\frac{\partial G}{\partial\xi_\rho}\right)_{T,P} = \sum_i\nu_{i\rho}\mu_i .
+$$ {#eq-reaction-gibbs}
+$\Delta_{\mathrm{r}}G_\rho$ is the **reaction Gibbs energy**: the slope of $G$ along the extent of reaction, i.e. the change of $G$ per mole of reaction at the current composition. It is an intensive quantity, not a finite difference between two states. De Donder's **affinity** is its negative,
+$$
+\mathcal A_\rho = -\Delta_{\mathrm{r}}G_\rho = -\sum_i\nu_{i\rho}\mu_i .
+$$ {#eq-affinity}
+The second law, $\mathrm{d}G\le0$, becomes
+$$
+\sum_\rho\mathcal A_\rho\,\mathrm{d}\xi_\rho\ge0 .
+$$
+For a single reaction, it proceeds forward ($\mathrm{d}\xi>0$) only if $\mathcal A>0$ ($\Delta_{\mathrm{r}}G<0$), backward only if $\mathcal A<0$, and is at equilibrium when $\mathcal A = 0$. In Part IV, the product $\mathcal A\,\dot\xi/T$ will be recognized as the rate of entropy production by the reaction.
+
+::: {.callout-warning}
+## Sign conventions
+Some texts, including my lecture notes, call $\sum_i\nu_i\mu_i$ the affinity. In this book the affinity is always $\mathcal A = -\sum_i\nu_i\mu_i$, so that a positive affinity drives the reaction forward, and $\Delta_{\mathrm{r}}G = -\mathcal A$.
+:::
+
+![Gibbs energy of an ideal isomerization $A\rightleftharpoons B$ as a function of the extent of reaction. The slope is $\Delta_{\mathrm{r}}G$; equilibrium (dots) is the minimum, where $\Delta_{\mathrm{r}}G = 0$ and $\bar c_B/\bar c_A = K$.](../figures/ch08-G-extent){#fig-ch08-g-extent width=85%}
+
+## Reaction quotient and equilibrium constant
+
+With $\mu_i = \mu_i^\circ + RT\ln a_i$ (activity $a_i = \gamma_ic_i/c^\circ$; @sec-mixtures),
+$$
+\Delta_{\mathrm{r}}G = \Delta_{\mathrm{r}}G^\circ + RT\ln Q,\qquad \Delta_{\mathrm{r}}G^\circ = \sum_i\nu_i\mu_i^\circ,\qquad Q = \prod_ia_i^{\nu_i}.
+$$ {#eq-reaction-quotient}
+$Q$ is the **reaction quotient**. At equilibrium $\Delta_{\mathrm{r}}G = 0$, so $Q$ takes the value
+$$
+K = \prod_i\bar a_i^{\nu_i} = e^{-\Delta_{\mathrm{r}}G^\circ/RT} .
+$$ {#eq-K}
+This is the **law of mass action** in its thermodynamic form: the equilibrium activities, raised to their stoichiometric coefficients, have a fixed product that depends only on $T$ and $P$ (and on the choice of standard states), not on the initial composition. Combining the two equations,
+$$
+\Delta_{\mathrm{r}}G = RT\ln\frac{Q}{K} .
+$$ {#eq-dG-Q-over-K}
+The reaction Gibbs energy measures, in units of $RT$, the logarithmic distance from equilibrium. A reaction 10-fold from equilibrium at 310 K has $|\Delta_{\mathrm{r}}G| = RT\ln10 = 5.9$ kJ mol$^{-1}$.
+
+**Example: isomerization.** For $A\rightleftharpoons B$ in ideal dilute solution, $\Delta_{\mathrm{r}}G = \mu_B - \mu_A = \Delta_{\mathrm{r}}G^\circ + RT\ln(c_B/c_A)$ and $K = \bar c_B/\bar c_A$. If initially only $A$ is present at $c_0$, then $\bar c_B = c_0K/(1+K)$.
+
+### Temperature and pressure dependence
+
+From Gibbs–Helmholtz (@eq-gibbs-helmholtz) applied to $\Delta_{\mathrm{r}}G^\circ$:
+$$
+\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_{\mathrm{r}}H^\circ}{RT^2},\qquad
+\left(\frac{\partial\ln K}{\partial P}\right)_T = -\frac{\Delta_{\mathrm{r}}V^\circ}{RT}.
+$$ {#eq-vant-hoff-K}
+Exothermic reactions are disfavoured by heating, and reactions that decrease volume are favoured by pressure. These are instances of Le Chatelier's principle (@sec-stability).
+
+## The molecular picture
+
+The same results follow from the statistical mechanics of @sec-csm. If each species is an ideal solute with molecular partition function $q_i = (V/\Lambda_i^3)q_{\mathrm{int},i}$, the canonical partition function of the mixture is $Z = \prod_iq_i^{n_i}/n_i!$. Minimizing $F = -k_{\mathrm{B}}T\ln Z$ along the extent of reaction gives
+$$
+\prod_i\bar n_i^{\nu_i} = \prod_iq_i^{\nu_i},
+$$
+i.e. molecule numbers at equilibrium are proportional to the molecular partition functions. Converting to concentrations with $n_i = N_{\mathrm{A}}Vc_i$ (@sec-units) recovers @eq-K with $\mu_i^\circ$ given by @eq-mu-standard-statistical. This is the form used in @Santillan2014, where equilibrium is written in terms of molecule numbers and $\mu^\circ = $ energy at the bottom of the basin. Equilibrium populations are Boltzmann factors of free energies of molecular states (@sec-macromolecules).
+
+## Mass action from kinetics
+
+Consider the reversible elementary reaction
+$$
+\sum_i\alpha_i\mathrm{A}_i\ \underset{k_-}{\overset{k_+}{\rightleftharpoons}}\ \sum_j\beta_j\mathrm{B}_j .
+$$
+Its net rate per unit volume (ideal solution) is
+$$
+v = k_+\prod_ic_{A_i}^{\alpha_i} - k_-\prod_jc_{B_j}^{\beta_j}.
+$$
+At equilibrium $v=0$, so
+$$
+\frac{k_+}{k_-} = \frac{\prod_j\bar c_{B_j}^{\beta_j}}{\prod_i\bar c_{A_i}^{\alpha_i}} = K\,(c^\circ)^{\Delta\nu},\qquad\Delta\nu = \sum_j\beta_j - \sum_i\alpha_i .
+$$
+The kinetic and thermodynamic forms of mass action coincide, and
+$$
+\Delta_{\mathrm{r}}G^\circ = -RT\ln\left[\frac{k_+}{k_-}(c^\circ)^{-\Delta\nu}\right].
+$$
+Even more, using @eq-dG-Q-over-K, the ratio of forward to backward rates away from equilibrium is
+$$
+\frac{v_+}{v_-} = \frac{K}{Q} = e^{-\Delta_{\mathrm{r}}G/RT} = e^{\mathcal A/RT} .
+$$ {#eq-flux-ratio}
+This **flux-ratio relation** is one of the most useful results of the book. The thermodynamic driving force of a reaction is the logarithm of the ratio of its one-way fluxes. A reaction with $\Delta_{\mathrm{r}}G = -RT\ln1000\approx-17.8$ kJ mol$^{-1}$ (at 310 K) runs forward 1000 times for every backward event. Kinetics and thermodynamics are two faces of the same coin: thermodynamics fixes the ratio of the two directions; kinetics fixes their absolute magnitude. @sec-kinetics develops this further.
+
+![Fraction of the one-way forward flux that survives as net flux, $1-e^{-\mathcal A/RT}$ (@eq-flux-ratio). Reactions within about $RT$ of equilibrium waste most of their catalytic activity; beyond about $5RT$ ($\approx13$ kJ mol$^{-1}$) they are effectively irreversible.](../figures/ch08-flux-ratio){#fig-ch08-flux-ratio width=85%}
+
+## Coupled reactions
+
+When reactions share intermediates, they are **coupled**, and the second law applies to the total: $\sum_\rho\mathcal A_\rho\,\mathrm{d}\xi_\rho\ge0$. Individual terms can be negative. If two reactions are tightly coupled so that they advance together, $\mathrm{d}\xi_1 = \mathrm{d}\xi_2 = \mathrm{d}\xi$, then
+$$
+\Delta_{\mathrm{r}}G_{\mathrm{tot}} = \Delta_{\mathrm{r}}G_1 + \Delta_{\mathrm{r}}G_2 ,
+$$
+and an unfavourable reaction ($\Delta_{\mathrm{r}}G_1>0$) proceeds if coupled to a sufficiently favourable one ($\Delta_{\mathrm{r}}G_2<-\Delta_{\mathrm{r}}G_1$).
+
+**Example: hexokinase.** Phosphorylation of glucose by inorganic phosphate, glucose + P$_{\mathrm{i}}\to$ glucose-6-P + H$_2$O, has $\Delta_{\mathrm{r}}G'^\circ\approx+14$ kJ mol$^{-1}$. ATP hydrolysis, ATP + H$_2$O $\to$ ADP + P$_{\mathrm{i}}$, has $\Delta_{\mathrm{r}}G'^\circ\approx-31$ kJ mol$^{-1}$. The enzyme couples them into a single reaction, glucose + ATP $\to$ glucose-6-P + ADP, with $\Delta_{\mathrm{r}}G'^\circ\approx-17$ kJ mol$^{-1}$ and $K'\approx10^3$.
+
+Coupling is not a thermodynamic property but a mechanistic one. The enzyme must not let the two reactions proceed independently: hexokinase must not hydrolyse ATP without phosphorylating glucose (slippage). How tightly coupled a process is, and how much free energy is dissipated in the coupling, are questions of irreversible thermodynamics (@sec-lit) and kinetics (@sec-motors). The same arithmetic, with a transmembrane electrochemical gradient as one of the "reactions", describes active transport and ATP synthesis (@sec-electrochem).
+
+![Coupling in hexokinase. Glucose phosphorylation by inorganic phosphate is unfavourable; coupled to ATP hydrolysis by the enzyme, the overall reaction has $\Delta_{\mathrm{r}}G'^\circ\approx-17$ kJ mol$^{-1}$ (approximate standard transformed values at pH 7).](../figures/ch08-coupling){#fig-ch08-coupling width=85%}
+
+## Biochemical thermodynamics: apparent equilibria at fixed pH {#sec-biochem-standard}
+
+Biochemical reactants are not single chemical species. "ATP" in a cell at pH 7.2 with 1 mM free Mg$^{2+}$ is a mixture of ATP$^{4-}$, HATP$^{3-}$, MgATP$^{2-}$, MgHATP$^-$ and Mg$_2$ATP, in rapid equilibrium with each other. Their relative proportions depend on pH, pMg and ionic strength, which are held approximately constant by buffers and homeostasis. Biochemists therefore write reactions in terms of **reactants** (sums of species) at specified pH, pMg and $I$, and use **apparent equilibrium constants** $K'$ and **transformed standard Gibbs energies** $\Delta_{\mathrm{r}}G'^\circ$ [@Alberty2003].
+
+### The transformed Gibbs energy
+
+Fixing the pH means the system is open to protons: it exchanges H$^+$ with a buffer that keeps $\mu(\mathrm{H}^+)$ constant. The natural potential for this situation is the Legendre transform of $G$ with respect to the amount of hydrogen:
+$$
+G' = G - N_{\mathrm{H}}\,\mu(\mathrm{H}^+),
+$$ {#eq-transformed-G}
+where $N_{\mathrm{H}}$ is the total amount of hydrogen atoms in the system. This is exactly the same construction that took us from $U$ to $G$ in @sec-formal. At fixed $T$, $P$ and pH, $G'$ is minimized at equilibrium, and all of thermodynamics carries over with $\mu_i\to\mu'_i$, the **transformed chemical potentials** of the reactants.
+
+For a reactant $j$ consisting of species $j_k$ that differ by the number of bound protons $N_{\mathrm{H}}(j_k)$, the transformed standard formation Gibbs energy of the reactant is a partition-function-like sum over species:
+$$
+\Delta_{\mathrm{f}}G'^\circ_j = -RT\ln\sum_k\exp\left[-\frac{\Delta_{\mathrm{f}}G^\circ_{j_k} - N_{\mathrm{H}}(j_k)\,\mu(\mathrm{H}^+)}{RT}\right].
+$$ {#eq-reactant-G}
+Each species is weighted by its Boltzmann factor in the proton reservoir, just as in the grand canonical ensemble (@sec-qsm). The pH dependence of the apparent equilibrium constant of a reaction follows from the number of protons it takes up:
+$$
+\left(\frac{\partial\Delta_{\mathrm{r}}G'^\circ}{\partial\,\mathrm{pH}}\right)_{T,P} = RT\ln10\;\Delta_{\mathrm{r}}N_{\mathrm{H}},
+$$ {#eq-pH-dependence}
+where $\Delta_{\mathrm{r}}N_{\mathrm{H}}$ is the change in the average number of bound hydrogen atoms in the reaction. Analogous terms account for Mg$^{2+}$ binding and pMg.
+
+::: {.callout-note}
+## Conventions behind $\Delta_{\mathrm{r}}G'^\circ$
+Tabulated $\Delta_{\mathrm{r}}G'^\circ$ values refer to: reactant concentrations of 1 M (except H$_2$O, whose activity is set to 1, and H$^+$, which is fixed by the pH); a specified pH (usually 7), pMg and ionic strength (usually 0.25 M, which absorbs activity coefficients through the extended Debye–Hückel law, @sec-interacting); and 298.15 K. Always check the conditions before combining data from different sources.
+:::
+
+### How much free energy does ATP hydrolysis deliver?
+
+For ATP + H$_2$O $\to$ ADP + P$_{\mathrm{i}}$ at pH 7, pMg 3, $I = 0.25$ M and 298 K, $\Delta_{\mathrm{r}}G'^\circ\approx-32$ kJ mol$^{-1}$; the value depends appreciably on pH and pMg. This is *not* the free energy available in the cell. With typical cytosolic concentrations [ATP] = 5 mM, [ADP] = 0.5 mM, [P$_{\mathrm{i}}$] = 5 mM at 310 K,
+$$
+\Delta_{\mathrm{r}}G' = \Delta_{\mathrm{r}}G'^\circ + RT\ln\frac{[\mathrm{ADP}][\mathrm{P_i}]}{[\mathrm{ATP}]} \approx -32 + 2.58\ln(5\times10^{-4})\approx-52\ \text{kJ mol}^{-1}.
+$$
+Here $K'/Q' = e^{-\Delta_{\mathrm{r}}G'/RT}\approx e^{20}$: the cell keeps the hydrolysis reaction some eight to nine orders of magnitude away from equilibrium. Most of the free energy of ATP hydrolysis in vivo comes not from the "high-energy bond" but from this disequilibrium, which oxidative phosphorylation and glycolysis continuously maintain. The quantity $\Delta G_{\mathrm{ATP}} = -\Delta_{\mathrm{r}}G'$ is called the **phosphorylation potential**. It is the currency in which every energy-transducing process of the cell is paid. Keeping it far from zero requires a continuous throughput of free energy, the subject of @sec-ness.
+
+![Free energy released by ATP hydrolysis as a function of the ATP/ADP ratio at 310 K, taking $\Delta_{\mathrm{r}}G'^\circ = -32$ kJ mol$^{-1}$. At typical cytosolic ratios (dashed line, ≈10) and millimolar phosphate, hydrolysis releases 50–55 kJ mol$^{-1}$, far more than the standard value.](../figures/ch08-atp){#fig-ch08-atp width=85%}
+
+## Multiple equilibria and the Gibbs energy surface
+
+For a system with several independent reactions, equilibrium requires $\mathcal A_\rho = 0$ for every $\rho$, one mass-action law per reaction. The Gibbs energy is a convex function of the extents (for ideal solutions: a sum of $x\ln x$ terms plus linear terms), so the equilibrium state is unique. This is the thermodynamic counterpart of the statement, proved kinetically in Part IV, that detailed-balanced reaction networks in closed systems have a unique, globally stable equilibrium.
+
+<!-- worked:start -->
+
+::: {.callout-tip}
+## Worked example: The free energy of ATP hydrolysis in muscle
+
+In resting skeletal muscle, typical concentrations are [ATP] = 8 mM, [ADP] = 10 µM (free) and [P$_{\mathrm{i}}$] = 4 mM. With $\Delta_{\mathrm{r}}G'^\circ = -30.5$ kJ mol$^{-1}$ (the value most often quoted for pH 7 and physiological Mg$^{2+}$; the $-32$ kJ mol$^{-1}$ given above refers to slightly different conditions) and $T = 310$ K,
+$$
+\Delta_{\mathrm{r}}G' = -30.5 + RT\ln\frac{(10^{-5})(4\times10^{-3})}{8\times10^{-3}} = -30.5 + 2.579\ln(5\times10^{-6}) = -30.5 - 31.5 = -62\ \text{kJ mol}^{-1}.
+$$
+The in vivo driving force is twice the standard value, entirely because the cell keeps ADP extremely low. The creatine kinase system buffers [ADP] during exercise. When it is exhausted, $\Delta_{\mathrm{r}}G'$ rises towards $-50$ kJ mol$^{-1}$, which is close to the minimum some ATPases (for example the Ca$^{2+}$ pump) need to work against their gradients.
+
+:::
+
+<!-- worked:end -->
+
+## Summary
+
+- At constant $T$, $P$: $\mathrm{d}G = \sum_\rho\Delta_{\mathrm{r}}G_\rho\,\mathrm{d}\xi_\rho$ with $\Delta_{\mathrm{r}}G = \sum_i\nu_i\mu_i = -\mathcal A$.
+- $\Delta_{\mathrm{r}}G = \Delta_{\mathrm{r}}G^\circ + RT\ln Q = RT\ln(Q/K)$; equilibrium is $Q = K = e^{-\Delta_{\mathrm{r}}G^\circ/RT}$.
+- Kinetic and thermodynamic mass action agree; the one-way flux ratio is $v_+/v_- = e^{\mathcal A/RT}$.
+- Coupled reactions add their Gibbs energies; coupling is a property of mechanism.
+- Biochemical thermodynamics uses transformed Gibbs energies at fixed pH and pMg, obtained by a Legendre transform. The in vivo free energy of ATP hydrolysis (≈ −50 to −60 kJ mol$^{-1}$) reflects a large displacement from equilibrium maintained by metabolism.
+
+<!-- further-reading:start -->
+
+## Further reading
+
+- @Alberty2003: transformed Gibbs energies and biochemical standard states in full.
+- @BeardQian2008: biochemical thermodynamics and its use in modelling cellular systems.
+
+<!-- further-reading:end -->
+
+## Exercises
+
+1. Show that $G(\xi)$ for an ideal-solution reaction $A\rightleftharpoons B$ with fixed $N_A+N_B$ is convex, and find its minimum.
+2. For $2A\rightleftharpoons D$ (dimerization) with dissociation constant $K_d = 1\ \mu$M, compute the fraction of monomer as a function of total concentration and the concentration at which half the protein is dimeric.
+3. The reaction fructose-1,6-bisphosphate $\rightleftharpoons$ DHAP + GAP (aldolase) has $\Delta_{\mathrm{r}}G'^\circ = +24$ kJ mol$^{-1}$. Show that it proceeds forward in vivo if all three metabolites are at $\sim10\ \mu$M. Explain why the sign of $\Delta_{\mathrm{r}}G$ depends on absolute concentrations here.
+4. Derive @eq-pH-dependence from @eq-reactant-G for a reactant with a single acid group of p$K_a$ 6.5. Plot the average number of bound protons versus pH.
+5. Use @eq-flux-ratio to show that a reaction with $\Delta_{\mathrm{r}}G = -2RT$ has net flux equal to 86 % of its forward flux.
+6. Estimate the minimum ATP/ADP ratio needed (at [P$_{\mathrm{i}}$] = 5 mM, $\Delta_{\mathrm{r}}G'^\circ = -32$ kJ mol$^{-1}$) to drive a pump that requires 45 kJ per mol of ATP.
+7. Show that if $\Delta_{\mathrm{r}}H^\circ$ is independent of temperature, $\ln K = -\Delta_{\mathrm{r}}H^\circ/RT + \Delta_{\mathrm{r}}S^\circ/R$ (van 't Hoff plot).
+
+<!-- computational:start -->
+
+### Computational exercises
+
+These exercises can be done in any language. Those marked [S] have reference solutions in `computational/solutions.py` in the book's repository.
+
+1. Find the equilibrium of a network of three coupled reactions by minimizing $G$ numerically subject to element conservation, and check that the result satisfies mass action for each reaction.
+2. Compute $\Delta_{\mathrm{r}}G'^\circ$ of ATP hydrolysis as a function of pH and pMg from the species' standard Gibbs energies and dissociation constants (values from @Alberty2003).
+
+<!-- computational:end -->
