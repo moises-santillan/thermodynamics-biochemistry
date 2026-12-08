@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>21&nbsp; Gene expression and its regulation – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/22-ion-channels-transport.html" rel="next">
+<link href="../chapters/20-enzymes.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/21-gene-expression.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#constitutive-transcription" id="toc-constitutive-transcription" class="nav-link active" data-scroll-target="#constitutive-transcription"><span class="header-section-number">21.1</span> Constitutive transcription</a></li>
+  <li><a href="#regulation-by-a-fast-repressor" id="toc-regulation-by-a-fast-repressor" class="nav-link" data-scroll-target="#regulation-by-a-fast-repressor"><span class="header-section-number">21.2</span> Regulation by a fast repressor</a></li>
+  <li><a href="#regulation-by-a-slow-repressor-bursting" id="toc-regulation-by-a-slow-repressor-bursting" class="nav-link" data-scroll-target="#regulation-by-a-slow-repressor-bursting"><span class="header-section-number">21.3</span> Regulation by a slow repressor: bursting</a></li>
+  <li><a href="#translation-and-protein-noise" id="toc-translation-and-protein-noise" class="nav-link" data-scroll-target="#translation-and-protein-noise"><span class="header-section-number">21.4</span> Translation and protein noise</a></li>
+  <li><a href="#feedback" id="toc-feedback" class="nav-link" data-scroll-target="#feedback"><span class="header-section-number">21.5</span> Feedback</a></li>
+  <li><a href="#thermodynamics-of-gene-expression" id="toc-thermodynamics-of-gene-expression" class="nav-link" data-scroll-target="#thermodynamics-of-gene-expression"><span class="header-section-number">21.6</span> Thermodynamics of gene expression</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">21.7</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">21.8</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">21.9</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">21.9.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/21-gene-expression.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/21-gene-expression.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-gene" class="quarto-section-identifier"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>model transcription and translation as stochastic processes;</li>
+<li>distinguish fast and slow promoter regulation by their noise signatures;</li>
+<li>derive the negative binomial distribution of proteins produced in bursts;</li>
+<li>separate intrinsic and extrinsic noise;</li>
+<li>estimate the free-energy cost of gene expression.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Gene expression is the paradigmatic stochastic process of cell biology. A gene is present in one or a few copies, transcription factors in tens to thousands, and many mRNAs in fewer than ten copies per cell. Genetically identical cells in identical environments therefore differ in their protein content, sometimes dramatically <span class="citation" data-cites="Elowitz2002 Golding2005">(<a href="../references.html#ref-Elowitz2002" role="doc-biblioref">Elowitz et al. 2002</a>; <a href="../references.html#ref-Golding2005" role="doc-biblioref">Golding et al. 2005</a>)</span>. This chapter builds models of gene expression of increasing realism <span class="citation" data-cites="Santillan2014">(<a href="../references.html#ref-Santillan2014" role="doc-biblioref">Santillán 2014</a>, Ch. 8)</span>, analyses them stochastically, deterministically and thermodynamically, and shows how the time scale of regulation shapes the noise.</p>
+<p>A useful number to keep in mind: in an <em>E. coli</em> cell (<span class="math inline">\(V\approx1\)</span> fL, <span class="math inline">\(\Omega = N_{\mathrm{A}}V\approx6\times10^8\)</span> M<span class="math inline">\(^{-1}\)</span>), one molecule corresponds to about 1.7 nM (<a href="../appendices/A-units-and-conventions.html" class="quarto-xref"><span>Appendix A</span></a>).</p>
+<section id="constitutive-transcription" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="constitutive-transcription"><span class="header-section-number">21.1</span> Constitutive transcription</h2>
+<p>At an unregulated promoter, initiation is a sequence of steps: RNA polymerase (pol) finds the promoter <span class="math inline">\(G\)</span> and forms a closed complex; the complex isomerizes, melting about a dozen base pairs into an open complex; the polymerase escapes the promoter and elongates; the transcript is released. Single-molecule and kinetic studies show that the first step is reversible and fast, while open-complex formation is slow and nearly irreversible <span class="citation" data-cites="McClure1985">(<a href="../references.html#ref-McClure1985" role="doc-biblioref">McClure 1985</a>)</span>. A minimal model therefore keeps one reversible binding step and lumps everything after it into one irreversible event of rate <span class="math inline">\(k_{\mathrm{ini}}\)</span>: <span class="math display">\[
+G + \mathrm{pol}\ \underset{k_{\mathrm{pol}}^-}{\overset{k_{\mathrm{pol}}^+}{\rightleftharpoons}}\ G{\cdot}\mathrm{pol}\ \xrightarrow{k_{\mathrm{ini}}}\ G + \mathrm{pol} + M,\qquad M\xrightarrow{\gamma_M}\varnothing .
+\]</span> Formally this is Michaelis–Menten kinetics with the gene as the enzyme, free polymerase as the substrate and mRNA as the product, so the reduction of <a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a> applies directly when binding is fast. Its consequences are worth stating in biological terms. The polymerase occupancy of the promoter, <span class="math inline">\(c_{\mathrm{pol}}/(c_{\mathrm{pol}}+K_{\mathrm{pol}})\)</span> with <span class="math inline">\(K_{\mathrm{pol}} = k_{\mathrm{pol}}^-/k_{\mathrm{pol}}^+\)</span>, multiplies the maximal initiation rate to give the effective transcription rate per gene copy, <span class="math display">\[
+\lambda_M = k_{\mathrm{ini}}\,\frac{c_{\mathrm{pol}}}{c_{\mathrm{pol}}+K_{\mathrm{pol}}} .
+\]</span> Because each initiation is an independent rare event, transcripts are produced by a Poisson process, and with first-order degradation the copy number is a birth–death process (<a href="16-chemical-master-equation.html" class="quarto-xref"><span>Chapter 16</span></a>): Poisson-distributed, with mean <span class="math inline">\(\lambda_M/\gamma_M\)</span>, Fano factor 1, and a relaxation time <span class="math inline">\(1/\gamma_M\)</span> that in bacteria is a few minutes. Measured mRNA distributions of constitutive bacterial genes are indeed close to Poisson; departures from Fano factor 1 are the signature of the regulatory mechanisms discussed next.</p>
+<div id="fig-ch21-scheme" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch21-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch21-scheme.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch21-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.1: Reaction scheme of the gene-expression models in this chapter: promoter switching, transcription, translation and degradation.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="regulation-by-a-fast-repressor" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="regulation-by-a-fast-repressor"><span class="header-section-number">21.2</span> Regulation by a fast repressor</h2>
+<p>A repressor <span class="math inline">\(R\)</span> binds an operator overlapping the promoter and prevents initiation. If repressor binding and unbinding are fast compared with transcription, the promoter’s states (free, polymerase-bound, repressor-bound, both) equilibrate quickly. With independent binding sites (<a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a>), the probability of the transcriptionally active state (polymerase bound, repressor absent) is <span id="eq-fast-repression"><span class="math display">\[
+P_{\mathrm{active}} = \frac{c_{\mathrm{pol}}/K_{\mathrm{pol}}}{(1+c_{\mathrm{pol}}/K_{\mathrm{pol}})(1+c_R/K_R)} = \frac{c_{\mathrm{pol}}}{c_{\mathrm{pol}}+K_{\mathrm{pol}}}\cdot\frac{K_R}{c_R+K_R}.
+\tag{21.1}\]</span></span> The effective transcription rate becomes <span class="math inline">\(\lambda_M = k_{\mathrm{ini}}P_{\mathrm{active}}\)</span>, and mRNA statistics remain Poisson. The repressor simply rescales the synthesis rate. This “thermodynamic model” of gene regulation <span class="citation" data-cites="Ackers1982 Bintu2005">(<a href="../references.html#ref-Ackers1982" role="doc-biblioref">Ackers et al. 1982</a>; <a href="../references.html#ref-Bintu2005" role="doc-biblioref">Bintu et al. 2005</a>)</span> extends to any number of regulators: <span class="math inline">\(P_{\mathrm{active}}\)</span> is the ratio of the active terms of the promoter’s binding polynomial to the whole polynomial, with cooperative interactions entering as <span class="math inline">\(e^{-\Delta G_{\mathrm{coop}}/RT}\)</span> factors. It is called “thermodynamic” because the fast promoter subsystem is at equilibrium: it dissipates no free energy.</p>
+<div id="fig-ch21-distributions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch21-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch21-distributions.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch21-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.2: Stationary mRNA distributions for a promoter active 50 % of the time with <span class="math inline">\(\lambda_M/\gamma_M = 10\)</span>. Fast regulation gives a Poisson distribution. Very slow regulation gives the bimodal mixture of the slow-switching limit: cells are either off or on.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="regulation-by-a-slow-repressor-bursting" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="regulation-by-a-slow-repressor-bursting"><span class="header-section-number">21.3</span> Regulation by a slow repressor: bursting</h2>
+<p>Real-time measurements in single bacteria show that repressor binding and unbinding can be the <em>slowest</em> processes in gene expression <span class="citation" data-cites="Golding2005">(<a href="../references.html#ref-Golding2005" role="doc-biblioref">Golding et al. 2005</a>)</span>. The promoter then switches between an active state, where it transcribes at rate <span class="math inline">\(\lambda_M\)</span>, and a repressed state, where it is silent, on time scales of minutes to tens of minutes. This is the <strong>telegraph model</strong>: <span class="math display">\[
+D_{\mathrm{off}}\ \underset{k_{\mathrm{off}}}{\overset{k_{\mathrm{on}}}{\rightleftharpoons}}\ D_{\mathrm{on}},\qquad D_{\mathrm{on}}\xrightarrow{\lambda_M}D_{\mathrm{on}}+M,\qquad M\xrightarrow{\gamma_M}\varnothing,
+\]</span> with <span class="math inline">\(k_{\mathrm{off}} = k_R^+c_R\)</span> (repressor binding) and <span class="math inline">\(k_{\mathrm{on}} = k_R^-\)</span> (unbinding). For a single gene copy, the master equation for <span class="math inline">\(P(d,n_M,t)\)</span>, with <span class="math inline">\(d\in\{0,1\}\)</span>, can be solved exactly <span class="citation" data-cites="PeccoudYcart1995">(<a href="../references.html#ref-PeccoudYcart1995" role="doc-biblioref">Peccoud and Ycart 1995</a>)</span>. Its mean and Fano factor are <span id="eq-telegraph"><span class="math display">\[
+\bar n_M = \frac{\lambda_M}{\gamma_M}\frac{k_{\mathrm{on}}}{k_{\mathrm{on}}+k_{\mathrm{off}}},\qquad
+\mathrm{Fano} = 1 + \frac{\lambda_M}{k_{\mathrm{on}}+k_{\mathrm{off}}+\gamma_M}\cdot\frac{k_{\mathrm{off}}}{k_{\mathrm{on}}+k_{\mathrm{off}}}.
+\tag{21.2}\]</span></span> The <strong>mean is the same as with fast regulation</strong>, since <span class="math inline">\(k_{\mathrm{on}}/(k_{\mathrm{on}}+k_{\mathrm{off}}) = K_R/(c_R+K_R)\)</span>. The <strong>noise is not</strong>: the Fano factor exceeds 1, and it is largest when promoter switching is slow compared with mRNA degradation.</p>
+<p>Two limits illuminate the physics:</p>
+<ul>
+<li><strong>Very slow switching</strong> (<span class="math inline">\(k_{\mathrm{on}},k_{\mathrm{off}}\ll\gamma_M\)</span>). mRNA follows the promoter state quasi-statically: it is essentially absent while the promoter is off and Poisson-distributed with mean <span class="math inline">\(\lambda_M/\gamma_M\)</span> while it is on. The stationary distribution is then a weighted mixture of a spike at zero and a Poisson distribution: <span class="math display">\[
+P(n_M)\approx\frac{c_R}{c_R+K_R}\,\delta_{n_M,0} + \frac{K_R}{c_R+K_R}\,\frac{(\lambda_M/\gamma_M)^{n_M}}{n_M!}e^{-\lambda_M/\gamma_M},
+\]</span> which is bimodal when <span class="math inline">\(\lambda_M/\gamma_M\)</span> is large. Cells are either “off” or “on”, and the population is heterogeneous.</li>
+<li><strong>Short, rare active periods</strong> (<span class="math inline">\(k_{\mathrm{off}}\gg k_{\mathrm{on}}\)</span>, <span class="math inline">\(k_{\mathrm{off}}\gg\gamma_M\)</span>). Transcription occurs in <strong>bursts</strong>: each active period produces a geometrically distributed number of mRNAs with mean <span class="math inline">\(b = \lambda_M/k_{\mathrm{off}}\)</span>, and bursts arrive as a Poisson process at rate <span class="math inline">\(k_{\mathrm{on}}\)</span>. The Fano factor approaches <span class="math inline">\(1+b\)</span>.</li>
+</ul>
+<p>Deterministically, the mean promoter activity <span class="math inline">\(\langle d\rangle\)</span> and mean mRNA obey linear equations whose stationary values coincide with those of the fast-regulation model. Fast and slow regulation are indistinguishable at the level of averages but differ radically in single cells. Deterministic models of gene networks capture what happens on average, but not cell-to-cell variability, and may miss bimodality altogether.</p>
+<div id="fig-ch21-telegraph" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch21-telegraph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch21-telegraph.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch21-telegraph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.3: mRNA trajectories for a promoter active half of the time (shading: promoter on). With fast switching (top), expression resembles constitutive Poisson expression at half the rate. With slow switching (bottom), the cell alternates between long silent and long active periods. The mean is the same in both cases, but the noise is far larger.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="translation-and-protein-noise" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="translation-and-protein-noise"><span class="header-section-number">21.4</span> Translation and protein noise</h2>
+<p>Proteins are translated from mRNA by ribosomes. Adding translation and protein degradation: <span class="math display">\[
+M\xrightarrow{k_P}M + Pr,\qquad Pr\xrightarrow{\gamma_P}\varnothing ,
+\]</span> with <span class="math inline">\(k_P\)</span> the translation rate per mRNA. Typically mRNAs live minutes while proteins are stable and diluted by growth over an hour or more: <span class="math inline">\(\gamma_P\ll\gamma_M\)</span>.</p>
+<p><strong>Mean behaviour.</strong> Since all propensities are linear, the means obey <span class="math display">\[
+\frac{\mathrm d\langle n_M\rangle}{\mathrm dt} = \lambda_M - \gamma_M\langle n_M\rangle,\qquad
+\frac{\mathrm d\langle n_P\rangle}{\mathrm dt} = k_P\langle n_M\rangle - \gamma_P\langle n_P\rangle,
+\]</span> with <span class="math inline">\(\bar n_P = \lambda_Mk_P/(\gamma_M\gamma_P)\)</span>.</p>
+<p><strong>Translational bursts.</strong> A newly made mRNA is translated a random number of times before it is degraded. Each time, it is either translated (propensity <span class="math inline">\(k_P\)</span>) or degraded (propensity <span class="math inline">\(\gamma_M\)</span>), so the number of proteins made per mRNA is geometric: <span class="math display">\[
+\Pr(r) = \left(\frac{k_P}{k_P+\gamma_M}\right)^r\frac{\gamma_M}{k_P+\gamma_M},\qquad\langle r\rangle = b = \frac{k_P}{\gamma_M}.
+\]</span> When <span class="math inline">\(\gamma_P\ll\gamma_M\)</span>, each mRNA produces an effectively instantaneous <strong>burst</strong> of proteins on the protein time scale. The protein master equation becomes <span class="math display">\[
+\frac{\partial P(n,t)}{\partial t} = \lambda_M\sum_{r\ge1}\Pr(r)\left[P(n-r,t) - P(n,t)\right] + \gamma_P\left[(n+1)P(n+1,t) - nP(n,t)\right],
+\]</span> whose stationary solution is a <strong>negative binomial distribution</strong> <span class="citation" data-cites="ShahrezaeiSwain2008">(<a href="../references.html#ref-ShahrezaeiSwain2008" role="doc-biblioref">Shahrezaei and Swain 2008</a>)</span>: <span id="eq-negative-binomial"><span class="math display">\[
+P(n) = \frac{\Gamma(a+n)}{n!\,\Gamma(a)}\left(\frac{b}{1+b}\right)^n\left(\frac{1}{1+b}\right)^a,\qquad a = \frac{\lambda_M}{\gamma_P},
+\tag{21.3}\]</span></span> with mean <span class="math inline">\(ab = \bar n_P\)</span> and Fano factor <span class="math inline">\(1+b\)</span>. Burst frequency <span class="math inline">\(a\)</span> and burst size <span class="math inline">\(b\)</span> can be read off from measured protein distributions. Typical bacterial values are <span class="math inline">\(a\sim0.1\)</span>–10 bursts per cell cycle and <span class="math inline">\(b\sim1\)</span>–1000 proteins per burst.</p>
+<p>This result is a useful warning about time-scale arguments. mRNA is indeed fast compared with protein <em>degradation</em>, and one might be tempted to replace <span class="math inline">\(n_M\)</span> by its mean in the protein equation. That would give a Poisson protein distribution, with Fano factor 1 instead of <span class="math inline">\(1+b\)</span>. The error comes from treating translation, whose rate <span class="math inline">\(k_P\)</span> is comparable to or larger than <span class="math inline">\(\gamma_M\)</span>, as if it were slow: what is fast is the <em>burst</em>, not each translation event. The correct reduction (<a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a>) eliminates mRNA by integrating over its lifetime, which turns individual translation events into a compound jump. Both reductions give the same mean equations, so no deterministic measurement can tell them apart; only the distribution can.</p>
+<p><strong>Intrinsic and extrinsic noise.</strong> The noise computed above is <em>intrinsic</em>: it arises from the randomness of the reactions of the gene itself. Cells also differ in polymerase, ribosome and regulator concentrations, cell volume and cell-cycle phase, which modulate all genes together (<em>extrinsic</em> noise). Dual-reporter experiments, two identical genes with different fluorescent proteins in the same cell, separate the two <span class="citation" data-cites="Elowitz2002">(<a href="../references.html#ref-Elowitz2002" role="doc-biblioref">Elowitz et al. 2002</a>)</span>: intrinsic noise makes the reporters differ, extrinsic noise makes them co-vary.</p>
+<div id="fig-ch21-negative-binomial" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch21-negative-binomial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch21-negative-binomial.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch21-negative-binomial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;21.4: Stationary protein distributions in the bursty limit (<a href="#eq-negative-binomial" class="quarto-xref">Equation&nbsp;<span>21.3</span></a>) with the same mean <span class="math inline">\(ab = 100\)</span>. Rare, large bursts (small <span class="math inline">\(a\)</span>, large <span class="math inline">\(b\)</span>) produce broad, skewed distributions with Fano factor <span class="math inline">\(1+b\)</span>; frequent small bursts approach a Poisson distribution.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="feedback" class="level2" data-number="21.5">
+<h2 data-number="21.5" class="anchored" data-anchor-id="feedback"><span class="header-section-number">21.5</span> Feedback</h2>
+<p>Many genes regulate themselves. In <strong>negative autoregulation</strong>, the protein represses its own promoter, which speeds up the response and reduces noise relative to an unregulated gene of the same mean. Combining a slow-repressor promoter with protein bursts yields a master equation that can be reduced by time-scale separation and solved numerically <span class="citation" data-cites="ZeronSantillan2010">(<a href="../references.html#ref-ZeronSantillan2010" role="doc-biblioref">Zerón and Santillán 2010</a>)</span>. In <strong>positive autoregulation</strong>, the protein activates its own gene. With cooperative activation (Hill coefficient &gt; 1), the deterministic model can be bistable, and the stochastic model shows noise-driven switching between low and high states. This is the basis of many cell-fate decisions. Such behaviour requires a nonequilibrium driving force (<a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>), supplied by the continuous synthesis and degradation of mRNA and protein.</p>
+</section>
+<section id="thermodynamics-of-gene-expression" class="level2" data-number="21.6">
+<h2 data-number="21.6" class="anchored" data-anchor-id="thermodynamics-of-gene-expression"><span class="header-section-number">21.6</span> Thermodynamics of gene expression</h2>
+<p>The promoter’s binding and unbinding of polymerase and regulators involve a fixed number of molecules switching between states. In the stationary state they are at chemical equilibrium and dissipate nothing. All the dissipation is associated with <strong>synthesis and degradation</strong>: substrates (nucleotide triphosphates, charged tRNAs, GTP, ATP) at high chemical potential are converted into macromolecules and eventually into degradation products at low chemical potential. In the stationary state, the synthesis and degradation rates are equal, and the rate of free-energy dissipation per gene is <span class="math display">\[
+\dot Q_M = \bar\lambda_M\left(\mu_{S_M} - \mu_{Y_M}\right),\qquad \dot Q_P = \bar\lambda_M\frac{k_P}{\gamma_M}\left(\mu_{S_P} - \mu_{Y_P}\right),
+\]</span> where <span class="math inline">\(\bar\lambda_M = k_{\mathrm{ini}}P_{\mathrm{active}}\)</span> is the mean transcription rate, <span class="math inline">\(S\)</span> denotes the precursors (per mRNA or per protein molecule) and <span class="math inline">\(Y\)</span> the degradation products. Since the dissipation rate is linear in the transcription rate, its long-time average depends only on <span class="math inline">\(P_{\mathrm{active}}\)</span> and not on how fast the promoter switches. Bursty and non-bursty genes of the same mean expression cost the same free energy per unit time; bursting changes how that cost is distributed in time, not its total.</p>
+<p>The numbers are large. Each peptide bond costs about four phosphoanhydride bonds (two for amino-acid activation and two GTP in elongation), so the polymerization of a 300-residue protein dissipates about <span class="math inline">\(1200\times50\)</span> kJ mol<span class="math inline">\(^{-1}\approx6\times10^4\)</span> kJ per mole of protein. Protein synthesis accounts for the majority of the ATP budget of a growing bacterium. The thermodynamic uncertainty relation (<a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>) adds a further constraint. Making protein levels precise requires many synthesis events per cell cycle, and each event dissipates free energy. Precision in gene expression is paid for in ATP.</p>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Reading burst parameters from a protein distribution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Single-cell fluorescence of a constitutively expressed protein gives a mean of 500 molecules and a variance of <span class="math inline">\(1.3\times10^4\)</span>. The Fano factor is <span class="math inline">\(1.3\times10^4/500 = 26\)</span>. Interpreting the distribution as negative binomial (<a href="#eq-negative-binomial" class="quarto-xref">Equation&nbsp;<span>21.3</span></a>), <span class="math display">\[
+b = \mathrm{Fano} - 1 = 25\ \text{proteins per burst},\qquad a = \frac{\langle n\rangle}{b} = 20\ \text{bursts per protein lifetime}.
+\]</span> If the protein is stable and diluted by growth with a 30-minute doubling time (<span class="math inline">\(\gamma_P = \ln2/30\)</span> min<span class="math inline">\(^{-1}\)</span>, lifetime 43 min), mRNAs are made at <span class="math inline">\(a\gamma_P\approx0.46\)</span> min<span class="math inline">\(^{-1}\)</span>, about one every two minutes. If the mRNA lifetime is 2 min, each mRNA is translated <span class="math inline">\(b\gamma_M = 25\times0.5 = 12.5\)</span> times per minute.</p>
+<p>These numbers assume that all the noise is intrinsic. Extrinsic noise (<a href="#sec-gene" class="quarto-xref"><span>Chapter 21</span></a>) inflates the Fano factor, so in practice the dual-reporter method is needed to separate the two.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="21.7">
+<h2 data-number="21.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">21.7</span> Summary</h2>
+<ul>
+<li>Constitutive transcription with fast polymerase binding yields Poisson mRNA statistics with mean <span class="math inline">\(\lambda_M/\gamma_M\)</span>.</li>
+<li>Fast regulation rescales the transcription rate by the equilibrium probability of the active promoter state (the thermodynamic model); noise stays Poissonian.</li>
+<li>Slow regulation produces telegraph switching and transcriptional bursting; means are unchanged, Fano factors exceed 1, and distributions may be bimodal.</li>
+<li>Translation of short-lived mRNAs produces geometric protein bursts and negative-binomial protein distributions with Fano factor <span class="math inline">\(1+b\)</span>.</li>
+<li>Deterministic models capture means but not variability; feedback shapes both.</li>
+<li>Promoter switching dissipates no free energy; synthesis and degradation dissipate a great deal, and precision costs ATP.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="21.8">
+<h2 data-number="21.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">21.8</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="RajvanOudenaarden2008">Raj and Oudenaarden (<a href="../references.html#ref-RajvanOudenaarden2008" role="doc-biblioref">2008</a>)</span>: a review of stochastic gene expression and its consequences.</li>
+<li><span class="citation" data-cites="Paulsson2004">Paulsson (<a href="../references.html#ref-Paulsson2004" role="doc-biblioref">2004</a>)</span>: a compact framework for noise propagation in gene networks.</li>
+<li><span class="citation" data-cites="Alon2019">Alon (<a href="../references.html#ref-Alon2019" role="doc-biblioref">2019</a>)</span>: design principles of gene circuits, including feedback.</li>
+<li><span class="citation" data-cites="Phillips2013">Phillips et al. (<a href="../references.html#ref-Phillips2013" role="doc-biblioref">2013</a>)</span>: the thermodynamic model of transcriptional regulation.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="21.9">
+<h2 data-number="21.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">21.9</span> Exercises</h2>
+<ol type="1">
+<li>Derive <a href="#eq-fast-repression" class="quarto-xref">Equation&nbsp;<span>21.1</span></a> from the binding polynomial of a promoter with independent polymerase and repressor sites. Generalize to an activator that interacts cooperatively with polymerase.</li>
+<li>From the telegraph master equation, derive the equations for <span class="math inline">\(\langle d\rangle\)</span>, <span class="math inline">\(\langle n_M\rangle\)</span>, <span class="math inline">\(\langle dn_M\rangle\)</span> and <span class="math inline">\(\langle n_M^2\rangle\)</span>, and obtain <a href="#eq-telegraph" class="quarto-xref">Equation&nbsp;<span>21.2</span></a>.</li>
+<li>Show that the mixture distribution of the slow-switching limit has the same mean as the fast-regulation Poisson distribution and compute its Fano factor.</li>
+<li>Verify that <a href="#eq-negative-binomial" class="quarto-xref">Equation&nbsp;<span>21.3</span></a> solves the stationary bursty master equation using generating functions.</li>
+<li>A protein has mean 500 copies per cell and Fano factor 21. Estimate burst size and burst frequency. If its mRNA half-life is 2 min, what is the translation rate?</li>
+<li>Estimate the free energy dissipated per hour by an <em>E. coli</em> cell expressing 2000 copies per cell-cycle of a 300-residue protein, with a doubling time of 1 h.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="21.9.1">
+<h3 data-number="21.9.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">21.9.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] Simulate the telegraph model with translation and compare the protein distribution with the negative binomial for slow, intermediate and fast promoter switching.</li>
+<li>Simulate negative autoregulation with Hill-type repression and compare the noise with an unregulated gene of the same mean.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Ackers1982" class="csl-entry" role="listitem">
+Ackers, Gary K., Alexander D. Johnson, and Madeline A. Shea. 1982. <span>“Quantitative Model for Gene Regulation by <span class="math inline">\(\lambda\)</span> Phage Repressor.”</span> <em>Proceedings of the National Academy of Sciences USA</em> 79: 1129–33.
+</div>
+<div id="ref-Alon2019" class="csl-entry" role="listitem">
+Alon, Uri. 2019. <em>An Introduction to Systems Biology: Design Principles of Biological Circuits</em>. 2nd ed. CRC Press.
+</div>
+<div id="ref-Bintu2005" class="csl-entry" role="listitem">
+Bintu, Lacramioara, Nicolas E. Buchler, Hernan G. Garcia, et al. 2005. <span>“Transcriptional Regulation by the Numbers: Models.”</span> <em>Current Opinion in Genetics &amp; Development</em> 15: 116–24.
+</div>
+<div id="ref-Elowitz2002" class="csl-entry" role="listitem">
+Elowitz, Michael B., Arnold J. Levine, Eric D. Siggia, and Peter S. Swain. 2002. <span>“Stochastic Gene Expression in a Single Cell.”</span> <em>Science</em> 297: 1183–86.
+</div>
+<div id="ref-Golding2005" class="csl-entry" role="listitem">
+Golding, Ido, Johan Paulsson, Scott M. Zawilski, and Edward C. Cox. 2005. <span>“Real-Time Kinetics of Gene Activity in Individual Bacteria.”</span> <em>Cell</em> 123: 1025–36.
+</div>
+<div id="ref-McClure1985" class="csl-entry" role="listitem">
+McClure, William R. 1985. <span>“Mechanism and Control of Transcription Initiation in Prokaryotes.”</span> <em>Annual Review of Biochemistry</em> 54: 171–204.
+</div>
+<div id="ref-Paulsson2004" class="csl-entry" role="listitem">
+Paulsson, Johan. 2004. <span>“Summing up the Noise in Gene Networks.”</span> <em>Nature</em> 427: 415–18.
+</div>
+<div id="ref-PeccoudYcart1995" class="csl-entry" role="listitem">
+Peccoud, Jean, and Bernard Ycart. 1995. <span>“Markovian Modeling of Gene-Product Synthesis.”</span> <em>Theoretical Population Biology</em> 48: 222–34.
+</div>
+<div id="ref-Phillips2013" class="csl-entry" role="listitem">
+Phillips, Rob, Jane Kondev, Julie Theriot, and Hernan G. Garcia. 2013. <em>Physical Biology of the Cell</em>. 2nd ed. Garland Science.
+</div>
+<div id="ref-RajvanOudenaarden2008" class="csl-entry" role="listitem">
+Raj, Arjun, and Alexander van Oudenaarden. 2008. <span>“Nature, Nurture, or Chance: Stochastic Gene Expression and Its Consequences.”</span> <em>Cell</em> 135: 216–26.
+</div>
+<div id="ref-Santillan2014" class="csl-entry" role="listitem">
+Santillán, Moisés. 2014. <em>Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</em>. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer. <a href="https://doi.org/10.1007/978-3-319-06689-9">https://doi.org/10.1007/978-3-319-06689-9</a>.
+</div>
+<div id="ref-ShahrezaeiSwain2008" class="csl-entry" role="listitem">
+Shahrezaei, Vahid, and Peter S. Swain. 2008. <span>“Analytical Distributions for Stochastic Gene Expression.”</span> <em>Proceedings of the National Academy of Sciences USA</em> 105: 17256–61.
+</div>
+<div id="ref-ZeronSantillan2010" class="csl-entry" role="listitem">
+Zerón, Eduardo S., and Moisés Santillán. 2010. <span>“Distributions for Negative-Feedback-Regulated Stochastic Gene Expression: Dimension Reduction and Numerical Solution of the Chemical Master Equation.”</span> <em>Journal of Theoretical Biology</em> 264: 377–85.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/20-enzymes.html" class="pagination-link" aria-label="Enzymes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/22-ion-channels-transport.html" class="pagination-link" aria-label="Ion channels and membrane transport">
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/21-gene-expression.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

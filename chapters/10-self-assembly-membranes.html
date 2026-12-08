@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Self-assembly and biological membranes – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/11-electrochemistry-membranes.html" rel="next">
+<link href="../chapters/09-binding-cooperativity.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-chemical-equilibrium.html">Thermodynamics of chemical and biochemical processes</a></li><li class="breadcrumb-item"><a href="../chapters/10-self-assembly-membranes.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#thermodynamics-of-aggregation" id="toc-thermodynamics-of-aggregation" class="nav-link active" data-scroll-target="#thermodynamics-of-aggregation"><span class="header-section-number">10.1</span> Thermodynamics of aggregation</a>
+  <ul class="collapse">
+  <li><a href="#critical-micelle-concentration" id="toc-critical-micelle-concentration" class="nav-link" data-scroll-target="#critical-micelle-concentration"><span class="header-section-number">10.1.1</span> Critical micelle concentration</a></li>
+  <li><a href="#geometry-decides-shape-the-packing-parameter" id="toc-geometry-decides-shape-the-packing-parameter" class="nav-link" data-scroll-target="#geometry-decides-shape-the-packing-parameter"><span class="header-section-number">10.1.2</span> Geometry decides shape: the packing parameter</a></li>
+  </ul></li>
+  <li><a href="#mechanics-of-the-bilayer" id="toc-mechanics-of-the-bilayer" class="nav-link" data-scroll-target="#mechanics-of-the-bilayer"><span class="header-section-number">10.2</span> Mechanics of the bilayer</a>
+  <ul class="collapse">
+  <li><a href="#stretching" id="toc-stretching" class="nav-link" data-scroll-target="#stretching"><span class="header-section-number">10.2.1</span> Stretching</a></li>
+  <li><a href="#bending-the-helfrich-free-energy" id="toc-bending-the-helfrich-free-energy" class="nav-link" data-scroll-target="#bending-the-helfrich-free-energy"><span class="header-section-number">10.2.2</span> Bending: the Helfrich free energy</a></li>
+  </ul></li>
+  <li><a href="#phase-behaviour-of-lipid-membranes" id="toc-phase-behaviour-of-lipid-membranes" class="nav-link" data-scroll-target="#phase-behaviour-of-lipid-membranes"><span class="header-section-number">10.3</span> Phase behaviour of lipid membranes</a></li>
+  <li><a href="#permeability-partition-and-diffusion" id="toc-permeability-partition-and-diffusion" class="nav-link" data-scroll-target="#permeability-partition-and-diffusion"><span class="header-section-number">10.4</span> Permeability: partition and diffusion</a>
+  <ul class="collapse">
+  <li><a href="#electrical-properties" id="toc-electrical-properties" class="nav-link" data-scroll-target="#electrical-properties"><span class="header-section-number">10.4.1</span> Electrical properties</a></li>
+  </ul></li>
+  <li><a href="#membrane-proteins" id="toc-membrane-proteins" class="nav-link" data-scroll-target="#membrane-proteins"><span class="header-section-number">10.5</span> Membrane proteins</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.6</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">10.7</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">10.8</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">10.8.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/10-self-assembly-membranes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-chemical-equilibrium.html">Thermodynamics of chemical and biochemical processes</a></li><li class="breadcrumb-item"><a href="../chapters/10-self-assembly-membranes.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-membranes" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>derive the critical micelle concentration from the thermodynamics of aggregation;</li>
+<li>explain from molecular shape why lipids form bilayers;</li>
+<li>use the Helfrich energy to describe membrane bending and vesicle formation;</li>
+<li>interpret the main lipid phase transition and domain formation;</li>
+<li>estimate passive permeabilities with the solubility–diffusion model.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Every cell is bounded by a lipid bilayer about 4 nm thick. It is held together by no covalent bond, only by the hydrophobic effect (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>), and it nevertheless withstands osmotic stresses, seals itself after damage and is almost impermeable to ions. Membranes are therefore a superb example of thermodynamics at work: their existence follows from a free-energy balance of aggregation, their shape from a competition between elasticity and thermal fluctuations, their state from phase equilibria, and their barrier function from partition and diffusion. This chapter develops these topics and prepares the ground for the ion gradients and channels of <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a> and <a href="22-ion-channels-transport.html" class="quarto-xref"><span>Chapter 22</span></a>.</p>
+<section id="thermodynamics-of-aggregation" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="thermodynamics-of-aggregation"><span class="header-section-number">10.1</span> Thermodynamics of aggregation</h2>
+<p>Amphiphiles (lipids, detergents, soaps) have a polar head group and one or two hydrocarbon tails. In water they spontaneously form aggregates (micelles, bilayers, vesicles) that bury the tails and expose the heads. We treat aggregation with the tools of chemical equilibrium (<a href="08-chemical-equilibrium.html" class="quarto-xref"><span>Chapter 8</span></a>).</p>
+<p>Let <span class="math inline">\(\mu_N^\circ\)</span> be the standard chemical potential <em>per molecule</em>, on the molar scale, of an amphiphile in an aggregate of <span class="math inline">\(N\)</span> molecules. Here <span class="math inline">\(\mu_1^\circ\)</span> refers to free monomers. An aggregate of <span class="math inline">\(N\)</span> molecules is a chemical species with standard chemical potential <span class="math inline">\(N\mu_N^\circ\)</span>, and in dilute solution its chemical potential is <span class="math inline">\(N\mu_N^\circ + RT\ln(X_N/N)\)</span>, where <span class="math inline">\(X_N\)</span> is the mole fraction of amphiphile <em>molecules</em> that are in aggregates of size <span class="math inline">\(N\)</span> (so <span class="math inline">\(X_N/N\)</span> is the mole fraction of aggregates). Equilibrium between aggregates of all sizes requires the chemical potential per molecule to be the same: <span class="math display">\[
+\mu = \mu_1^\circ + RT\ln X_1 = \mu_N^\circ + \frac{RT}{N}\ln\frac{X_N}{N}\qquad\text{for all }N .
+\]</span> Solving for <span class="math inline">\(X_N\)</span>, <span id="eq-aggregation"><span class="math display">\[
+X_N = N\left[X_1\,e^{(\mu_1^\circ - \mu_N^\circ)/RT}\right]^N .
+\tag{10.1}\]</span></span> This is the law of mass action for the reaction <span class="math inline">\(N\,\mathrm A_1\rightleftharpoons\mathrm A_N\)</span>. Its consequences depend on how <span class="math inline">\(\mu_N^\circ\)</span> varies with <span class="math inline">\(N\)</span>:</p>
+<ul>
+<li>If <span class="math inline">\(\mu_N^\circ = \mu_1^\circ\)</span> for all <span class="math inline">\(N\)</span> (no gain from aggregation), aggregates are negligible: <span class="math inline">\(X_N\approx NX_1^N\ll X_1\)</span>.</li>
+<li>If <span class="math inline">\(\mu_N^\circ\)</span> decreases with <span class="math inline">\(N\)</span> and reaches a minimum <span class="math inline">\(\mu_M^\circ\)</span> at some optimal size <span class="math inline">\(M\)</span> (as for spherical micelles), aggregates appear abruptly. Because of the power <span class="math inline">\(N\)</span>, <span class="math inline">\(X_M\)</span> is negligible while <span class="math inline">\(X_1e^{(\mu_1^\circ-\mu_M^\circ)/RT}&lt;1\)</span>, and grows explosively once that quantity approaches 1.</li>
+</ul>
+<section id="critical-micelle-concentration" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="critical-micelle-concentration"><span class="header-section-number">10.1.1</span> Critical micelle concentration</h3>
+<p>The total amphiphile concentration <span class="math inline">\(X = X_1 + \sum_NX_N\)</span> therefore has a threshold, the <strong>critical micelle concentration</strong>: <span id="eq-cmc"><span class="math display">\[
+X_{\mathrm{CMC}}\approx e^{-(\mu_1^\circ - \mu_M^\circ)/RT}.
+\tag{10.2}\]</span></span> Below the CMC almost all amphiphiles are monomers; above it, the monomer concentration stays nearly constant at <span class="math inline">\(X_{\mathrm{CMC}}\)</span> and every additional molecule joins an aggregate. The free-energy gain per molecule, <span class="math inline">\(\mu_1^\circ - \mu_M^\circ\)</span>, is essentially the hydrophobic transfer free energy of the tail, which grows linearly with chain length: about 3 kJ mol<span class="math inline">\(^{-1}\)</span> (≈1.2 <span class="math inline">\(RT\)</span>) per CH<span class="math inline">\(_2\)</span> group. Each additional methylene group therefore lowers the CMC about threefold. Single-chain detergents have CMCs in the millimolar range (SDS: ≈8 mM). Double-chain phospholipids, with twice the hydrocarbon, have CMCs of order <span class="math inline">\(10^{-10}\)</span> M. Free lipid monomers are practically absent, and lipids exchange between membranes only on time scales of hours unless helped by transfer proteins.</p>
+<p>Detergents used to solubilize membrane proteins must be used above their CMC. Dialysis removes detergents with high CMCs quickly and those with low CMCs very slowly, a direct consequence of <a href="#eq-cmc" class="quarto-xref">Equation&nbsp;<span>10.2</span></a>.</p>
+<div id="fig-ch10-cmc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch10-cmc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch10-cmc.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch10-cmc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: Monomer and micellar concentrations versus total amphiphile concentration for micelles of <span class="math inline">\(M = 60\)</span> molecules with <span class="math inline">\(\mu_1^\circ - \mu_M^\circ = 12RT\)</span> (<a href="#eq-aggregation" class="quarto-xref">Equation&nbsp;<span>10.1</span></a>). Above the CMC the free monomer concentration saturates and all additional amphiphile goes into micelles.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="geometry-decides-shape-the-packing-parameter" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="geometry-decides-shape-the-packing-parameter"><span class="header-section-number">10.1.2</span> Geometry decides shape: the packing parameter</h3>
+<p>Which aggregate minimizes <span class="math inline">\(\mu_N^\circ\)</span>? An amphiphile with tail volume <span class="math inline">\(v\)</span>, maximal tail length <span class="math inline">\(\ell\)</span> and optimal head-group area <span class="math inline">\(a_0\)</span> (set by the balance between hydrocarbon–water interfacial tension and head-group repulsion) packs best into aggregates whose curvature matches its shape. The dimensionless <strong>packing parameter</strong> <span class="math inline">\(p = v/(a_0\ell)\)</span> classifies the possibilities <span class="citation" data-cites="DillBromberg2011">(<a href="../references.html#ref-DillBromberg2011" role="doc-biblioref">Dill and Bromberg 2011</a>)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: left;">molecular shape</th>
+<th style="text-align: left;">preferred aggregate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(&lt;1/3\)</span></td>
+<td style="text-align: left;">cone</td>
+<td style="text-align: left;">spherical micelles</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1/3\)</span>–<span class="math inline">\(1/2\)</span></td>
+<td style="text-align: left;">truncated cone</td>
+<td style="text-align: left;">cylindrical micelles</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1/2\)</span>–<span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">cylinder</td>
+<td style="text-align: left;">bilayers, vesicles</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(&gt;1\)</span></td>
+<td style="text-align: left;">inverted cone</td>
+<td style="text-align: left;">inverted phases</td>
+</tr>
+</tbody>
+</table>
+<p>Single-chain detergents have large heads relative to one tail and form micelles. Two-chain phospholipids such as phosphatidylcholine have <span class="math inline">\(p\approx1\)</span> and form bilayers. Lipids with small heads, such as phosphatidylethanolamine, favour negative curvature, and cells use them to tune membrane curvature for fusion and fission.</p>
+<div id="fig-ch10-packing-cartoon" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch10-packing-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch10-packing-cartoon.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch10-packing-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: Schematic (not to scale) of how molecular shape selects the aggregate. Single-chain amphiphiles with large head groups are cone-shaped and pack into micelles; two-chain lipids are roughly cylindrical and pack into bilayers, which close into vesicles to eliminate their exposed edges. Heads are drawn as circles, hydrocarbon chains as lines.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="mechanics-of-the-bilayer" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="mechanics-of-the-bilayer"><span class="header-section-number">10.2</span> Mechanics of the bilayer</h2>
+<p>On length scales much larger than its thickness, a bilayer is an elastic sheet. Its free energy, after integrating out molecular degrees of freedom, depends only on how the sheet is stretched and bent.</p>
+<section id="stretching" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="stretching"><span class="header-section-number">10.2.1</span> Stretching</h3>
+<p>The <strong>area-stretch modulus</strong> <span class="math inline">\(K_A\)</span> relates tension <span class="math inline">\(\tau\)</span> to relative area change: <span class="math inline">\(\tau = K_A\,\Delta A/A_0\)</span>. For fluid phospholipid bilayers <span class="math inline">\(K_A\approx0.2\)</span>–0.25 N m<span class="math inline">\(^{-1}\)</span>. Bilayers rupture at a <strong>lysis tension</strong> of 5–10 mN m<span class="math inline">\(^{-1}\)</span>, i.e.&nbsp;after only 2–5 % area expansion. This is why osmotic swelling (<a href="03-mixtures-solutions-phases.html" class="quarto-xref"><span>Chapter 3</span></a>) is so dangerous for wall-less cells: a modest volume increase of a spherical cell stretches its membrane to rupture. Mechanosensitive channels, which open at tensions just below lysis, act as osmotic safety valves in bacteria.</p>
+</section>
+<section id="bending-the-helfrich-free-energy" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="bending-the-helfrich-free-energy"><span class="header-section-number">10.2.2</span> Bending: the Helfrich free energy</h3>
+<p>The bending free energy per unit area of a fluid membrane is, to lowest order in the curvatures, <span id="eq-helfrich"><span class="math display">\[
+f_{\mathrm{bend}} = \frac{\kappa}{2}\left(2H - c_0\right)^2 + \bar\kappa K ,
+\tag{10.3}\]</span></span> where <span class="math inline">\(H\)</span> and <span class="math inline">\(K\)</span> are the mean and Gaussian curvatures, <span class="math inline">\(c_0\)</span> the spontaneous curvature, and <span class="math inline">\(\kappa\)</span>, <span class="math inline">\(\bar\kappa\)</span> the bending and Gaussian moduli. For phospholipid bilayers <span class="math inline">\(\kappa\approx10\)</span>–20 <span class="math inline">\(k_{\mathrm{B}}T\)</span> (per molecule scale; <span class="math inline">\(\approx25\)</span>–50 kJ mol<span class="math inline">\(^{-1}\)</span> in molar units). Two results show the power of this form:</p>
+<ul>
+<li><strong>Vesicles cost a fixed bending energy.</strong> For a sphere of radius <span class="math inline">\(R\)</span> with <span class="math inline">\(c_0 = 0\)</span>, <span class="math inline">\(H = 1/R\)</span> and <span class="math inline">\(\int(2H)^2\,\mathrm dA = 4\pi R^2\cdot4/R^2 = 16\pi\)</span>, so <span class="math inline">\(E_{\mathrm{bend}} = 8\pi\kappa\)</span>, independent of size; by the Gauss–Bonnet theorem, the Gaussian term adds a constant <span class="math inline">\(4\pi\bar\kappa\)</span> for any closed surface. Closing a bilayer into a vesicle costs <span class="math inline">\(8\pi\kappa\approx250\)</span>–500 <span class="math inline">\(k_{\mathrm{B}}T\)</span>, which is repaid by eliminating the edge, whose line tension is <span class="math inline">\(\sim10^{-11}\)</span> N. Balancing the two predicts a minimum vesicle size of a few tens of nanometres, consistent with the smallest vesicles observed.</li>
+<li><strong>Thermal undulations are weak but measurable.</strong> Equipartition applied to each Fourier mode of a tensionless membrane gives <span class="math inline">\(\langle|h_q|^2\rangle = k_{\mathrm{B}}T/(\kappa q^4A)\)</span>. The flicker spectroscopy of giant vesicles and red blood cells measures <span class="math inline">\(\kappa\)</span> in this way. For <span class="math inline">\(\kappa\sim20k_{\mathrm{B}}T\)</span> the membrane stays essentially flat over micrometres. Its orientational persistence length grows exponentially with <span class="math inline">\(\kappa/k_{\mathrm{B}}T\)</span> and is, for lipid bilayers, astronomically large.</li>
+</ul>
+<p>Proteins that bend membranes (BAR domains, clathrin, ESCRT) work against <span class="math inline">\(\kappa\)</span>. The free energy they must supply to form a vesicle, <span class="math inline">\(8\pi\kappa\approx250\)</span>–500 <span class="math inline">\(k_{\mathrm{B}}T\)</span>, is paid by binding energy or by nucleotide hydrolysis.</p>
+</section>
+</section>
+<section id="phase-behaviour-of-lipid-membranes" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="phase-behaviour-of-lipid-membranes"><span class="header-section-number">10.3</span> Phase behaviour of lipid membranes</h2>
+<p>Lipid bilayers undergo a <strong>main (gel–fluid) transition</strong> at a temperature <span class="math inline">\(T_m\)</span> where the hydrocarbon chains melt: from ordered, all-trans chains (gel, <span class="math inline">\(L_\beta\)</span>) to disordered chains with many gauche conformers (fluid, <span class="math inline">\(L_\alpha\)</span>). For dipalmitoylphosphatidylcholine (DPPC), <span class="math inline">\(T_m\approx41\)</span> °C and <span class="math inline">\(\Delta H\approx35\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>, which gives <span class="math inline">\(\Delta S = \Delta H/T_m\approx110\)</span> J mol<span class="math inline">\(^{-1}\)</span>K<span class="math inline">\(^{-1}\)</span>, about <span class="math inline">\(13R\)</span> per lipid, mostly from chain conformational entropy. The transition is highly cooperative: the calorimetric peak is a fraction of a degree wide, implying a cooperative unit of hundreds of lipids (compare the van ’t Hoff analysis of <a href="07-macromolecules.html" class="quarto-xref"><span>Chapter 7</span></a>). Unsaturated chains lower <span class="math inline">\(T_m\)</span> drastically, which is how cells adjust membrane fluidity to growth temperature (homeoviscous adaptation).</p>
+<p>Cholesterol creates a third state, the <strong>liquid-ordered phase</strong>, in which chains are ordered but lateral diffusion remains fast. Mixtures of saturated lipids, unsaturated lipids and cholesterol separate into coexisting liquid-ordered and liquid-disordered phases, as described by the phase-separation thermodynamics of <a href="03-mixtures-solutions-phases.html" class="quarto-xref"><span>Chapter 3</span></a>. Near a critical composition the domains fluctuate on all scales. Whether, and on what scales, such domains (“rafts”) exist in living plasma membranes remains debated. The thermodynamic ingredients are nevertheless the same as for any binary mixture with a positive interaction parameter.</p>
+<div id="fig-ch10-main-transition" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch10-main-transition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch10-main-transition.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch10-main-transition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: Calorimetric peaks of a DPPC-like main transition (<span class="math inline">\(T_m = 41\)</span> °C, <span class="math inline">\(\Delta H = 35\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>) computed for different sizes of the cooperative unit (logarithmic axis). The observed sharpness, a fraction of a degree, implies that hundreds of lipids melt together.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="permeability-partition-and-diffusion" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="permeability-partition-and-diffusion"><span class="header-section-number">10.4</span> Permeability: partition and diffusion</h2>
+<p>How does a small molecule cross a bilayer without a protein? In the <strong>solubility–diffusion model</strong>, the molecule partitions from water into the hydrocarbon core, diffuses across it, and partitions out on the other side. With partition coefficient <span class="math inline">\(K_p\)</span>, diffusion coefficient <span class="math inline">\(D_m\)</span> in the core and core thickness <span class="math inline">\(d\)</span>, the flux in the linear regime (<a href="13-linear-irreversible-thermodynamics.html" class="quarto-xref"><span>Chapter 13</span></a>) is <span class="math inline">\(J = P\,\Delta c\)</span> with permeability <span id="eq-permeability"><span class="math display">\[
+P = \frac{K_pD_m}{d},\qquad K_p = e^{-\Delta G_{\mathrm{tr}}/RT},
+\tag{10.4}\]</span></span> where <span class="math inline">\(\Delta G_{\mathrm{tr}}\)</span> is the standard free energy of transfer from water to hydrocarbon. This explains <strong>Overton’s rule</strong>: permeability correlates with oil–water partition coefficients. Approximate orders of magnitude are <span class="math inline">\(P\sim10^{-3}\)</span> cm s<span class="math inline">\(^{-1}\)</span> for water and small gases, <span class="math inline">\(\sim10^{-7}\)</span> cm s<span class="math inline">\(^{-1}\)</span> for glucose, and <span class="math inline">\(10^{-12}\)</span> cm s<span class="math inline">\(^{-1}\)</span> or less for small ions. The extreme impermeability to ions is the Born energy at work. Moving a monovalent ion from water (<span class="math inline">\(\varepsilon_r\approx78\)</span>) into hydrocarbon (<span class="math inline">\(\varepsilon_r\approx2\)</span>) costs well over 100 kJ mol<span class="math inline">\(^{-1}\)</span> (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>), so <span class="math inline">\(K_p\)</span> is astronomically small. This single number makes possible everything in <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>: without it, membrane potentials and ion gradients would collapse in seconds, and with it, cells must provide channels and transporters for every ion they wish to move.</p>
+<div id="fig-ch10-overton" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch10-overton-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch10-overton.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch10-overton-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.4: Solubility–diffusion model of passive permeability (<span class="math inline">\(D_m = 10^{-6}\)</span> cm<span class="math inline">\(^2\)</span> s<span class="math inline">\(^{-1}\)</span>, core thickness 3 nm, 310 K). Each 6 kJ mol<span class="math inline">\(^{-1}\)</span> of transfer free energy lowers <span class="math inline">\(P\)</span> about tenfold. The points mark the transfer free energies that reproduce the orders of magnitude quoted in the text for gases, water, glucose and small ions; they are not measured values.
+</figcaption>
+</figure>
+</div>
+<section id="electrical-properties" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="electrical-properties"><span class="header-section-number">10.4.1</span> Electrical properties</h3>
+<p>The hydrocarbon core is a thin insulator between two conducting solutions, i.e.&nbsp;a capacitor with specific capacitance <span class="math inline">\(C_m = \varepsilon_0\varepsilon_r/d\)</span>. With <span class="math inline">\(\varepsilon_r\approx2\)</span>–3 and <span class="math inline">\(d\approx2.5\)</span>–3 nm, <span class="math inline">\(C_m\approx0.6\)</span>–1 μF cm<span class="math inline">\(^{-2}\)</span>, close to the measured value used in <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>. The electric field across a membrane at 100 mV is about <span class="math inline">\(3\times10^7\)</span> V m<span class="math inline">\(^{-1}\)</span>, enormous on macroscopic scales. This field moves the gating charges of voltage-sensitive channels (<a href="22-ion-channels-transport.html" class="quarto-xref"><span>Chapter 22</span></a>).</p>
+</section>
+</section>
+<section id="membrane-proteins" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="membrane-proteins"><span class="header-section-number">10.5</span> Membrane proteins</h2>
+<p>Membrane proteins must bury their transmembrane segments in the hydrocarbon core. The thermodynamics of insertion is governed by the same transfer free energies. Hydrophobic residues gain several kJ mol<span class="math inline">\(^{-1}\)</span> each when moved from water to the bilayer interior, while charged residues pay large Born and desolvation penalties. Hydrophobicity scales based on such transfer free energies predict transmembrane helices from sequence with good accuracy. Mismatch between the hydrophobic thickness of a protein and that of the bilayer costs elastic energy, which can drive proteins into domains of matching thickness or tilt them. These are examples of how the continuum elasticity of the previous sections couples to protein function.</p>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: What the CMC of SDS tells us
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sodium dodecyl sulfate has a CMC of about 8 mM at 25 °C. In mole-fraction units, <span class="math inline">\(X_{\mathrm{cmc}} = 8\times10^{-3}/55.5 = 1.4\times10^{-4}\)</span>. For large micelles, <span class="math inline">\(\mu_M^\circ - \mu_1^\circ\approx RT\ln X_{\mathrm{cmc}}\)</span>, so the standard free energy of transferring one surfactant molecule from water into a micelle is <span class="math display">\[
+\Delta\mu^\circ\approx(8.314)(298.15)\ln(1.4\times10^{-4}) = -22\ \text{kJ mol}^{-1}.
+\]</span> This is less than the transfer free energy of a dodecane chain into bulk hydrocarbon, about <span class="math inline">\(-36\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> (roughly 3 kJ mol<span class="math inline">\(^{-1}\)</span> per CH<span class="math inline">\(_2\)</span> group). The difference is paid by the electrostatic repulsion between the sulfate head groups crowded at the micelle surface, and by the residual contact of the chains with water. Added salt screens the repulsion and lowers the CMC, as observed.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.6</span> Summary</h2>
+<ul>
+<li>Amphiphile aggregation obeys mass action, <a href="#eq-aggregation" class="quarto-xref">Equation&nbsp;<span>10.1</span></a>; a minimum in <span class="math inline">\(\mu_N^\circ\)</span> at finite <span class="math inline">\(N\)</span> produces a sharp critical micelle concentration, <span class="math inline">\(X_{\mathrm{CMC}}\approx e^{-(\mu_1^\circ-\mu_M^\circ)/RT}\)</span>, which falls about threefold per CH<span class="math inline">\(_2\)</span> group.</li>
+<li>The packing parameter predicts micelles for single-chain detergents and bilayers for two-chain lipids, whose CMCs are around <span class="math inline">\(10^{-10}\)</span> M.</li>
+<li>Bilayers are elastic sheets: area-stretch modulus ~0.2 N m<span class="math inline">\(^{-1}\)</span>, lysis at a few per cent strain, bending modulus 10–20 <span class="math inline">\(k_{\mathrm{B}}T\)</span>; closing a vesicle costs <span class="math inline">\(8\pi\kappa\)</span> regardless of size.</li>
+<li>Lipids undergo cooperative gel–fluid transitions and, with cholesterol, liquid-ordered/liquid-disordered phase separation.</li>
+<li>Passive permeability is partition × diffusion; the Born energy makes bilayers nearly impermeable to ions, which is the basis of all membrane bioenergetics.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">10.7</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Tanford1980">Tanford (<a href="../references.html#ref-Tanford1980" role="doc-biblioref">1980</a>)</span>: the classic account of micelle and bilayer formation.</li>
+<li><span class="citation" data-cites="Israelachvili2011">Israelachvili (<a href="../references.html#ref-Israelachvili2011" role="doc-biblioref">2011</a>)</span>: packing parameters and self-assembly.</li>
+<li><span class="citation" data-cites="Boal2012">Boal (<a href="../references.html#ref-Boal2012" role="doc-biblioref">2012</a>)</span>: membrane elasticity and mechanics.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">10.8</span> Exercises</h2>
+<ol type="1">
+<li>Derive <a href="#eq-aggregation" class="quarto-xref">Equation&nbsp;<span>10.1</span></a> from the equality of chemical potentials per molecule, and show that for <span class="math inline">\(\mu_N^\circ = \mu_1^\circ\)</span> aggregates are negligible.</li>
+<li>Model spherical micelles by <span class="math inline">\(\mu_N^\circ = \mu_M^\circ\)</span> for <span class="math inline">\(N = M\)</span> and <span class="math inline">\(\mu_N^\circ = \mu_1^\circ\)</span> otherwise. Compute <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_M\)</span> as functions of the total <span class="math inline">\(X\)</span> for <span class="math inline">\(M = 60\)</span> and <span class="math inline">\(\mu_1^\circ - \mu_M^\circ = 12RT\)</span>, and show that the transition sharpens as <span class="math inline">\(M\)</span> grows.</li>
+<li>If each CH<span class="math inline">\(_2\)</span> group contributes 3 kJ mol<span class="math inline">\(^{-1}\)</span> to <span class="math inline">\(\mu_1^\circ - \mu_M^\circ\)</span>, by what factor does the CMC change between C<span class="math inline">\(_{10}\)</span> and C<span class="math inline">\(_{14}\)</span> chains at 298 K?</li>
+<li>A spherical cell of radius 5 μm with membrane <span class="math inline">\(K_A = 0.2\)</span> N m<span class="math inline">\(^{-1}\)</span> and lysis tension 8 mN m<span class="math inline">\(^{-1}\)</span> swells osmotically. Estimate the fractional volume increase at lysis, and the corresponding change in external osmolarity if internal osmolarity is 300 mosM.</li>
+<li>Show that the bending energy of a sphere is <span class="math inline">\(8\pi\kappa\)</span> independent of radius, and estimate the minimum vesicle radius if the edge of a disk-shaped bilayer patch has line tension <span class="math inline">\(\lambda = 10^{-11}\)</span> N and <span class="math inline">\(\kappa = 20k_{\mathrm{B}}T\)</span>.</li>
+<li>Using <a href="#eq-permeability" class="quarto-xref">Equation&nbsp;<span>10.4</span></a>, estimate the ratio of permeabilities of Na<span class="math inline">\(^+\)</span> and water if their diffusion coefficients in the core are comparable and the Born transfer energy of Na<span class="math inline">\(^+\)</span> is 150 kJ mol<span class="math inline">\(^{-1}\)</span> larger.</li>
+<li>Estimate the number of lipids in the cooperative unit of the DPPC main transition if the calorimetric peak has a half-width of 0.3 K, using the van ’t Hoff relation of <a href="07-macromolecules.html" class="quarto-xref"><span>Chapter 7</span></a>.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="10.8.1">
+<h3 data-number="10.8.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">10.8.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>Solve the multiple-equilibrium aggregation model with a micelle size distribution <span class="math inline">\(\mu_N^\circ\)</span> that has a minimum at <span class="math inline">\(N = 60\)</span>, and compute the size distribution above the CMC.</li>
+<li>Compute the heat capacity of the lipid main transition in a one-dimensional Ising-like model by transfer matrices and show how the cooperative unit controls the peak width.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Boal2012" class="csl-entry" role="listitem">
+Boal, David. 2012. <em>Mechanics of the Cell</em>. 2nd ed. Cambridge University Press.
+</div>
+<div id="ref-DillBromberg2011" class="csl-entry" role="listitem">
+Dill, Ken A., and Sarina Bromberg. 2011. <em>Molecular Driving Forces</em>. 2nd ed. Garland Science.
+</div>
+<div id="ref-Israelachvili2011" class="csl-entry" role="listitem">
+Israelachvili, Jacob N. 2011. <em>Intermolecular and Surface Forces</em>. 3rd ed. Academic Press.
+</div>
+<div id="ref-Tanford1980" class="csl-entry" role="listitem">
+Tanford, Charles. 1980. <em>The Hydrophobic Effect: Formation of Micelles and Biological Membranes</em>. 2nd ed. Wiley.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/09-binding-cooperativity.html" class="pagination-link" aria-label="Binding, cooperativity and allostery">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/11-electrochemistry-membranes.html" class="pagination-link" aria-label="Electrochemistry and membrane equilibria">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/10-self-assembly-membranes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Concepts and laws of thermodynamics – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/02-formal-structure.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-concepts-and-laws.html">Equilibrium thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/01-concepts-and-laws.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-objects-of-thermodynamics" id="toc-the-objects-of-thermodynamics" class="nav-link active" data-scroll-target="#the-objects-of-thermodynamics"><span class="header-section-number">1.1</span> The objects of thermodynamics</a></li>
+  <li><a href="#thermodynamic-equilibrium" id="toc-thermodynamic-equilibrium" class="nav-link" data-scroll-target="#thermodynamic-equilibrium"><span class="header-section-number">1.2</span> Thermodynamic equilibrium</a></li>
+  <li><a href="#thermodynamic-contacts" id="toc-thermodynamic-contacts" class="nav-link" data-scroll-target="#thermodynamic-contacts"><span class="header-section-number">1.3</span> Thermodynamic contacts</a></li>
+  <li><a href="#thermodynamic-quantities" id="toc-thermodynamic-quantities" class="nav-link" data-scroll-target="#thermodynamic-quantities"><span class="header-section-number">1.4</span> Thermodynamic quantities</a></li>
+  <li><a href="#thermodynamic-processes" id="toc-thermodynamic-processes" class="nav-link" data-scroll-target="#thermodynamic-processes"><span class="header-section-number">1.5</span> Thermodynamic processes</a></li>
+  <li><a href="#the-zeroth-law-temperature" id="toc-the-zeroth-law-temperature" class="nav-link" data-scroll-target="#the-zeroth-law-temperature"><span class="header-section-number">1.6</span> The zeroth law: temperature</a>
+  <ul class="collapse">
+  <li><a href="#constructing-a-thermometer" id="toc-constructing-a-thermometer" class="nav-link" data-scroll-target="#constructing-a-thermometer"><span class="header-section-number">1.6.1</span> Constructing a thermometer</a></li>
+  </ul></li>
+  <li><a href="#the-first-law-energy" id="toc-the-first-law-energy" class="nav-link" data-scroll-target="#the-first-law-energy"><span class="header-section-number">1.7</span> The first law: energy</a></li>
+  <li><a href="#sec-second-law" id="toc-sec-second-law" class="nav-link" data-scroll-target="#sec-second-law"><span class="header-section-number">1.8</span> The second law: entropy</a>
+  <ul class="collapse">
+  <li><a href="#kelvins-and-clausius-statements" id="toc-kelvins-and-clausius-statements" class="nav-link" data-scroll-target="#kelvins-and-clausius-statements"><span class="header-section-number">1.8.1</span> Kelvin’s and Clausius’ statements</a></li>
+  <li><a href="#carnots-theorem" id="toc-carnots-theorem" class="nav-link" data-scroll-target="#carnots-theorem"><span class="header-section-number">1.8.2</span> Carnot’s theorem</a></li>
+  <li><a href="#the-absolute-temperature-scale" id="toc-the-absolute-temperature-scale" class="nav-link" data-scroll-target="#the-absolute-temperature-scale"><span class="header-section-number">1.8.3</span> The absolute temperature scale</a></li>
+  <li><a href="#clausius-theorem" id="toc-clausius-theorem" class="nav-link" data-scroll-target="#clausius-theorem"><span class="header-section-number">1.8.4</span> Clausius’ theorem</a></li>
+  <li><a href="#entropy" id="toc-entropy" class="nav-link" data-scroll-target="#entropy"><span class="header-section-number">1.8.5</span> Entropy</a></li>
+  <li><a href="#entropy-production" id="toc-entropy-production" class="nav-link" data-scroll-target="#entropy-production"><span class="header-section-number">1.8.6</span> Entropy production</a></li>
+  </ul></li>
+  <li><a href="#the-third-law" id="toc-the-third-law" class="nav-link" data-scroll-target="#the-third-law"><span class="header-section-number">1.9</span> The third law</a></li>
+  <li><a href="#worked-example-entropy-of-mixing" id="toc-worked-example-entropy-of-mixing" class="nav-link" data-scroll-target="#worked-example-entropy-of-mixing"><span class="header-section-number">1.10</span> Worked example: entropy of mixing</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">1.11</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">1.12</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.13</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">1.13.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/01-concepts-and-laws.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-concepts-and-laws.html">Equilibrium thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/01-concepts-and-laws.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-laws" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>define system, surroundings, state variables and equilibrium, and classify walls and contacts;</li>
+<li>state the zeroth, first, second and third laws and apply them to simple processes;</li>
+<li>distinguish heat and work as process quantities from energy and entropy as state functions;</li>
+<li>convert between molar and molecular quantities using <span class="math inline">\(R = N_{\mathrm{A}} k_{\mathrm{B}}\)</span>;</li>
+<li>compute entropy changes for heating, expansion and mixing.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Thermodynamics is a theory of macroscopic systems that makes no reference to their microscopic constitution. Its power comes from this restraint: a handful of postulates, distilled from experience, constrain what any macroscopic system can do, whether it is a steam engine, a solution of proteins or a living cell. This chapter introduces the objects of the theory and its four laws. The next chapter develops the formal structure that turns the laws into a working calculus.</p>
+<section id="the-objects-of-thermodynamics" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="the-objects-of-thermodynamics"><span class="header-section-number">1.1</span> The objects of thermodynamics</h2>
+<p>The following concepts are fundamental. We favour conceptual clarity over the most rigorous possible definitions.</p>
+<p><strong>System.</strong> The macroscopic entity under study, accessible to ordinary measurements. It consists of an enormous number of constituents (molecules, atoms, electrons) or of fields (such as the electromagnetic field). Mechanically, a thermodynamic system is a dynamical system with an extremely large number of degrees of freedom, of the order of Avogadro’s number <span class="math inline">\(N_{\mathrm{A}}\approx 6\times10^{23}\)</span>. Systems with few degrees of freedom lie outside the scope of classical thermodynamics. We will return to them in Part V, where small systems are the main subject.</p>
+<p><strong>Surroundings.</strong> Everything that is not the system. When a portion of the universe is chosen as the system, the rest constitutes its surroundings. The surroundings act by imposing conditions on the system: a fixed temperature, pressure, chemical potential or volume.</p>
+<p><strong>Isolated, closed and open systems.</strong> An <em>isolated</em> system has no interaction with its surroundings. A <em>closed</em> system exchanges energy but not matter with its surroundings. An <em>open</em> system exchanges both energy and matter. Living cells are open systems, and much of this book is about the consequences of that fact.</p>
+</section>
+<section id="thermodynamic-equilibrium" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="thermodynamic-equilibrium"><span class="header-section-number">1.2</span> Thermodynamic equilibrium</h2>
+<p><strong>Equilibrium of an isolated system.</strong> Experience shows that an isolated system, however complicated its initial state, eventually reaches a stationary state in which its macroscopic properties no longer change. This state is called <em>thermodynamic equilibrium</em>. The time needed to reach it, the <em>relaxation time</em>, can range from picoseconds to geological times, but its existence is a basic empirical fact.</p>
+<p><strong>Mutual equilibrium.</strong> Bring two systems <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, each initially in equilibrium, into contact through a wall that allows them to interact. The composite system <span class="math inline">\(A+B\)</span> relaxes to a new equilibrium state. We then say that <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <em>in equilibrium with each other</em>, written <span class="math inline">\(A\sim B\)</span>. This condition persists: if the contact is broken and later re-established, nothing changes. Equivalently, two systems are in mutual equilibrium if their states remain unaltered when they are brought into contact.</p>
+<p><strong>Thermodynamic state.</strong> The phrase is usually a synonym for equilibrium state. More generally, a composite system is said to be in a thermodynamic state if each of its parts is in <em>local</em> equilibrium, even when the whole has not yet reached global equilibrium. This notion of local equilibrium is the foundation of irreversible thermodynamics (<a href="13-linear-irreversible-thermodynamics.html" class="quarto-xref"><span>Chapter 13</span></a>).</p>
+</section>
+<section id="thermodynamic-contacts" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="thermodynamic-contacts"><span class="header-section-number">1.3</span> Thermodynamic contacts</h2>
+<p>The walls separating a system from other systems allow three kinds of interaction:</p>
+<ul>
+<li><strong>Mechanical interaction.</strong> One system does work on the other, through mechanical forces (a moving piston) or electromagnetic fields.</li>
+<li><strong>Thermal interaction.</strong> Energy is exchanged as <em>heat</em>, by conduction or radiation. A wall that forbids heat exchange is called <em>adiabatic</em>. One that allows it is <em>diathermal</em>.</li>
+<li><strong>Material interaction.</strong> Matter is transported from one system to the other. A wall that allows this is <em>permeable</em>, possibly only to some species (<em>semipermeable</em>). Cell membranes are the paradigmatic semipermeable walls.</li>
+</ul>
+</section>
+<section id="thermodynamic-quantities" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="thermodynamic-quantities"><span class="header-section-number">1.4</span> Thermodynamic quantities</h2>
+<p><strong>State quantities</strong> (state functions) are physical quantities that take a unique, well-defined value in each equilibrium state.</p>
+<p><strong>State variables</strong> are a set of state quantities that is necessary and sufficient to specify the equilibrium state. Once such a set is chosen as independent, every other state quantity becomes a function of it. The number of independent variables, the <em>thermodynamic degrees of freedom</em>, is determined empirically. For a simple fluid of one component it is three: for instance <span class="math inline">\((U,V,N)\)</span> or <span class="math inline">\((T,P,N)\)</span>.</p>
+<p><strong>Intensive and extensive quantities.</strong> Divide a system in equilibrium into parts by inserting rigid, adiabatic, impermeable walls. Each part remains in equilibrium. Quantities that take the same value in every part, independently of its size, are <em>intensive</em>: temperature <span class="math inline">\(T\)</span>, pressure <span class="math inline">\(P\)</span>, chemical potential <span class="math inline">\(\mu\)</span>. Quantities that are proportional to the size of the part are <em>extensive</em>: internal energy <span class="math inline">\(U\)</span>, entropy <span class="math inline">\(S\)</span>, volume <span class="math inline">\(V\)</span>, amounts of substance <span class="math inline">\(N_i\)</span>. The ratio of two extensive quantities is intensive (molar volume <span class="math inline">\(V/N\)</span>, concentration <span class="math inline">\(N_i/V\)</span>).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Moles or molecules?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Throughout the book, <span class="math inline">\(N_i\)</span> denotes the <strong>amount</strong> of species <span class="math inline">\(i\)</span> in <strong>moles</strong>, and <span class="math inline">\(\mu_i\)</span> is the <strong>molar</strong> chemical potential (J mol<span class="math inline">\(^{-1}\)</span>). When we need molecule numbers, we write <span class="math inline">\(n_i = N_{\mathrm{A}}N_i\)</span>. See <a href="../appendices/A-units-and-conventions.html" class="quarto-xref"><span>Appendix A</span></a> for the complete set of conversion rules.</p>
+</div>
+</div>
+</section>
+<section id="thermodynamic-processes" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="thermodynamic-processes"><span class="header-section-number">1.5</span> Thermodynamic processes</h2>
+<p>Thermodynamics deals with processes whose initial and final states are thermodynamic states. The intermediate states are, in general, complicated non-equilibrium states, unless the process is carried out very slowly. Several idealized classes of processes are important:</p>
+<ul>
+<li><strong>Cycle.</strong> A process whose final state coincides with its initial state.</li>
+<li><strong>Infinitesimal process.</strong> One in which initial and final states differ infinitesimally.</li>
+<li><strong>Quasistatic process.</strong> An idealized process in which every intermediate state is an equilibrium (or local equilibrium) state; it is achieved by changing the constraints infinitely slowly.</li>
+<li><strong>Reversible process.</strong> An idealized process whose time reverse can also occur, returning <em>both system and surroundings</em> to their original conditions.</li>
+</ul>
+<p>Every reversible process is quasistatic, but not every quasistatic process is reversible. A succession of infinitesimal, infinitely slow free expansions of a gas into vacuum is quasistatic but irreversible: the gas never spontaneously recompresses.</p>
+</section>
+<section id="the-zeroth-law-temperature" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="the-zeroth-law-temperature"><span class="header-section-number">1.6</span> The zeroth law: temperature</h2>
+<p><strong>Zeroth law (transitivity of equilibrium).</strong> If <span class="math inline">\(A\)</span> is in thermal equilibrium with <span class="math inline">\(B\)</span>, and <span class="math inline">\(B\)</span> is in thermal equilibrium with <span class="math inline">\(C\)</span>, then <span class="math inline">\(A\)</span> is in thermal equilibrium with <span class="math inline">\(C\)</span>: <span class="math display">\[
+A\sim B,\; B\sim C \;\Longrightarrow\; A\sim C.
+\]</span></p>
+<p>Transitivity makes “being in thermal equilibrium” an equivalence relation, which partitions all equilibrium states into classes. Labelling each class with a number defines an empirical <strong>temperature</strong> <span class="math inline">\(\theta\)</span>. Two systems are in thermal equilibrium if and only if <span class="math display">\[
+\theta_A = \theta_B .
+\]</span></p>
+<section id="constructing-a-thermometer" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="constructing-a-thermometer"><span class="header-section-number">1.6.1</span> Constructing a thermometer</h3>
+<p>To build a thermometer we need a <em>thermometric property</em> <span class="math inline">\(y\)</span>, an easily measured quantity that varies monotonically with temperature: the length of a mercury column, the resistance of a platinum wire, the pressure of a gas at fixed volume. The simplest scale assumes a linear dependence, <span class="math display">\[
+y = a + b\,\theta,
+\]</span> and fixes <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with two reference states <span class="math inline">\((y_1,\theta_1)\)</span> and <span class="math inline">\((y_2,\theta_2)\)</span>: <span class="math display">\[
+b = \frac{y_2-y_1}{\theta_2-\theta_1},\qquad a = y_1 - b\,\theta_1 .
+\]</span> Different thermometers built this way agree at the reference points but generally disagree elsewhere, because no physical property is exactly linear in “true” temperature.</p>
+<p><strong>The constant-volume gas thermometer</strong> is an exception in an important limit. The pressure of a dilute gas at fixed volume varies linearly with temperature, independently of the gas, as the density tends to zero. This defines the <em>ideal-gas temperature scale</em>. We shall see that it coincides with the absolute scale defined by the second law.</p>
+</section>
+</section>
+<section id="the-first-law-energy" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="the-first-law-energy"><span class="header-section-number">1.7</span> The first law: energy</h2>
+<p><strong>First law.</strong> Every system possesses a state function, the <strong>internal energy</strong> <span class="math inline">\(U\)</span>. When the system passes from state 1 to state 2, the change in <span class="math inline">\(U\)</span> equals the energy transferred across its boundary as heat <span class="math inline">\(Q\)</span>, mechanical work <span class="math inline">\(W\)</span> and chemical work <span class="math inline">\(Z\)</span>: <span id="eq-first-law"><span class="math display">\[
+U_2 - U_1 = Q + W + Z .
+\tag{1.1}\]</span></span> For an infinitesimal process, <span id="eq-first-law-diff"><span class="math display">\[
+\mathrm{d}U = \delta Q + \delta W + \delta Z .
+\tag{1.2}\]</span></span></p>
+<p>The symbol <span class="math inline">\(\delta\)</span> indicates that heat and work are <strong>not</strong> differentials of state functions: their values depend on the path followed, not only on the endpoints. Only their sum is path independent. Our sign convention counts energy <em>received</em> by the system as positive.</p>
+<p>For a simple fluid, the mechanical work in a quasistatic process is <span class="math inline">\(\delta W = -P\,\mathrm{d}V\)</span> and the chemical work associated with adding <span class="math inline">\(\mathrm{d}N_i\)</span> moles of species <span class="math inline">\(i\)</span> is <span class="math inline">\(\delta Z = \sum_i\mu_i\,\mathrm{d}N_i\)</span>, where <span class="math inline">\(\mu_i\)</span> is the chemical potential. Electrical work, <span class="math inline">\(\delta W_{\mathrm{el}} = \phi\,\mathrm{d}q\)</span>, will become important in <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>.</p>
+<p><strong>Internal energy.</strong> <span class="math inline">\(U\)</span> is the total energy of the system excluding the kinetic and potential energy of its macroscopic motion. Microscopically it is the sum of the kinetic energies and interaction energies of all constituents. Classical thermodynamics, however, uses only its macroscopic properties, above all the fact that it is a state function.</p>
+<p><strong>Perpetual motion of the first kind.</strong> In a cycle, <span class="math inline">\(\Delta U = 0\)</span>, so <span class="math inline">\(Q + W + Z = 0\)</span>. A system can deliver work (<span class="math inline">\(W&lt;0\)</span>) only at the expense of absorbing heat or matter. A machine that would produce work in a cycle with no energy input, a <em>perpetuum mobile of the first kind</em>, is forbidden.</p>
+</section>
+<section id="sec-second-law" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sec-second-law"><span class="header-section-number">1.8</span> The second law: entropy</h2>
+<p>The first law says that energy is conserved. It does not say in which direction processes go. Heat flows from hot to cold, gases expand into vacuum, solutes diffuse down their concentration gradients, and never the reverse. The second law captures this asymmetry.</p>
+<section id="kelvins-and-clausius-statements" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="kelvins-and-clausius-statements"><span class="header-section-number">1.8.1</span> Kelvin’s and Clausius’ statements</h3>
+<p><strong>Kelvin–Planck statement.</strong> No process is possible whose <em>sole</em> result is the extraction of heat from a single reservoir and its complete conversion into work.</p>
+<p><strong>Clausius statement.</strong> No process is possible whose <em>sole</em> result is the transfer of heat from a colder body to a hotter one.</p>
+<p>A machine violating Kelvin’s statement would be a <em>perpetuum mobile of the second kind</em>: it could, for example, power a ship by cooling the ocean.</p>
+<p><strong>The two statements are equivalent.</strong> We show that the negation of each implies the negation of the other.</p>
+<p><em>If Clausius is false, Kelvin is false.</em> Suppose a device <span class="math inline">\(\bar C\)</span> transfers heat <span class="math inline">\(Q_2\)</span> from a cold reservoir to a hot one with no other effect. Run an ordinary engine between the same reservoirs: it takes <span class="math inline">\(Q_1\)</span> from the hot reservoir, delivers work <span class="math inline">\(W = Q_1 - Q_2\)</span> and rejects <span class="math inline">\(Q_2\)</span> to the cold reservoir. The combined device leaves the cold reservoir unchanged, takes the net heat <span class="math inline">\(Q_1 - Q_2\)</span> from the hot reservoir and converts it entirely into work, contradicting Kelvin.</p>
+<p><em>If Kelvin is false, Clausius is false.</em> Suppose a device <span class="math inline">\(\bar K\)</span> converts heat <span class="math inline">\(Q\)</span> from the hot reservoir entirely into work <span class="math inline">\(W=Q\)</span>. Use <span class="math inline">\(W\)</span> to drive a refrigerator that extracts <span class="math inline">\(Q_c\)</span> from the cold reservoir and delivers <span class="math inline">\(Q_c+W\)</span> to the hot one. The net result is the transfer of <span class="math inline">\(Q_c\)</span> from cold to hot with no other effect, contradicting Clausius.</p>
+</section>
+<section id="carnots-theorem" class="level3" data-number="1.8.2">
+<h3 data-number="1.8.2" class="anchored" data-anchor-id="carnots-theorem"><span class="header-section-number">1.8.2</span> Carnot’s theorem</h3>
+<p>A <strong>Carnot engine</strong> is an idealized engine operating between two reservoirs in which every step of the cycle is reversible. It absorbs heat <span class="math inline">\(Q_1\)</span> at the hot reservoir (<span class="math inline">\(\theta_1\)</span>), rejects <span class="math inline">\(Q_2\)</span> at the cold one (<span class="math inline">\(\theta_2\)</span>) and delivers work <span class="math inline">\(W = Q_1 - Q_2\)</span> (counted positive here as output). Its efficiency is <span class="math inline">\(\eta = W/Q_1 = 1 - Q_2/Q_1\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Carnot’s theorem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No engine operating between two given reservoirs is more efficient than a Carnot engine operating between the same reservoirs. All Carnot engines between the same reservoirs have the same efficiency.</p>
+</div>
+</div>
+<p><em>Proof.</em> Let an arbitrary engine <span class="math inline">\(I\)</span> and a reversible engine <span class="math inline">\(R\)</span> operate between the same reservoirs and deliver the same work <span class="math inline">\(W\)</span>, with efficiencies <span class="math inline">\(\eta_I\)</span> and <span class="math inline">\(\eta_R\)</span>. Suppose <span class="math inline">\(\eta_I &gt; \eta_R\)</span>; then <span class="math inline">\(I\)</span> draws less heat from the hot reservoir: <span class="math inline">\(Q_1^{I} &lt; Q_1^{R}\)</span>. Because <span class="math inline">\(R\)</span> is reversible, it can be run backwards as a refrigerator, driven by the work <span class="math inline">\(W\)</span> produced by <span class="math inline">\(I\)</span>. The combined device produces no net work. The hot reservoir receives <span class="math inline">\(Q_1^R\)</span> and gives <span class="math inline">\(Q_1^I\)</span>, a net gain of <span class="math inline">\(Q_1^R - Q_1^I &gt; 0\)</span>, which by the first law must come from the cold reservoir. Heat has been transferred from cold to hot with no other effect, contradicting Clausius. Hence <span class="math inline">\(\eta_I \le \eta_R\)</span>. If <span class="math inline">\(I\)</span> is also reversible, the argument can be run with the roles exchanged, giving <span class="math inline">\(\eta_I = \eta_R\)</span>. <span class="math inline">\(\square\)</span></p>
+<div id="fig-ch01-carnot-engine" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch01-carnot-engine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch01-carnot-engine.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch01-carnot-engine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: A heat engine operating between two reservoirs. It absorbs heat <span class="math inline">\(Q_1\)</span> at <span class="math inline">\(T_1\)</span>, rejects <span class="math inline">\(Q_2\)</span> at <span class="math inline">\(T_2&lt;T_1\)</span> and delivers work <span class="math inline">\(W = Q_1-Q_2\)</span>. Carnot’s theorem bounds its efficiency <span class="math inline">\(W/Q_1\)</span> by <span class="math inline">\(1-T_2/T_1\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-absolute-temperature-scale" class="level3" data-number="1.8.3">
+<h3 data-number="1.8.3" class="anchored" data-anchor-id="the-absolute-temperature-scale"><span class="header-section-number">1.8.3</span> The absolute temperature scale</h3>
+<p>Since all Carnot engines between two reservoirs have the same efficiency, this efficiency depends only on the reservoirs’ temperatures: <span class="math display">\[
+\frac{Q_2}{Q_1} = f(\theta_1,\theta_2).
+\]</span> Considering three reservoirs and two Carnot engines in series shows that <span class="math inline">\(f(\theta_1,\theta_3) = f(\theta_1,\theta_2)f(\theta_2,\theta_3)\)</span>, whose general solution is <span class="math inline">\(f(\theta_1,\theta_2) = \tau(\theta_2)/\tau(\theta_1)\)</span> for some monotonic function <span class="math inline">\(\tau\)</span>. We <em>define</em> the <strong>absolute (thermodynamic) temperature</strong> <span class="math inline">\(T\)</span> by choosing <span class="math inline">\(\tau = T\)</span>: <span id="eq-carnot-efficiency"><span class="math display">\[
+\frac{Q_2}{Q_1} = \frac{T_2}{T_1},\qquad \eta_{\mathrm{C}} = 1 - \frac{T_2}{T_1}.
+\tag{1.3}\]</span></span> This scale depends only on the second law, not on any substance. Since <span class="math inline">\(0\le\eta_{\mathrm{C}}&lt;1\)</span>, absolute temperatures are positive. A chain of Carnot engines in series, each delivering the same work <span class="math inline">\(W\)</span>, has <span class="math inline">\(T_n/Q_n = T_{n+1}/Q_{n+1}\equiv x\)</span> and hence <span class="math inline">\(T_n - T_{n+1} = xW\)</span>: equal work steps correspond to equal temperature steps. Choosing the unit so that the triple point of water is at 273.16 K defines the Kelvin scale. (Since 2019 the kelvin is defined by fixing the value of <span class="math inline">\(k_{\mathrm{B}}\)</span>, but the logic is unchanged.)</p>
+<p>By computing the efficiency of a Carnot cycle that uses an ideal gas as working substance (Exercise 1.3), one finds <span class="math inline">\(\eta = 1-\theta_2/\theta_1\)</span> in terms of the ideal-gas temperature. The ideal-gas scale therefore coincides with the absolute scale.</p>
+<div id="fig-ch01-carnot-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch01-carnot-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch01-carnot-cycle.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch01-carnot-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: The Carnot cycle of an ideal gas: isothermal expansion at <span class="math inline">\(T_1\)</span> (1→2), adiabatic expansion (2→3), isothermal compression at <span class="math inline">\(T_2\)</span> (3→4) and adiabatic compression (4→1). The enclosed area is the work delivered per cycle.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="clausius-theorem" class="level3" data-number="1.8.4">
+<h3 data-number="1.8.4" class="anchored" data-anchor-id="clausius-theorem"><span class="header-section-number">1.8.4</span> Clausius’ theorem</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Clausius’ theorem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For any cyclic process in which the system exchanges heat with reservoirs at well-defined temperatures, <span id="eq-clausius-inequality"><span class="math display">\[
+\oint\frac{\delta Q}{T}\le 0,
+\tag{1.4}\]</span></span> with equality if the cycle is reversible. Here <span class="math inline">\(T\)</span> is the temperature of the reservoir that supplies <span class="math inline">\(\delta Q\)</span>.</p>
+</div>
+</div>
+<p><em>Proof (discrete case).</em> Let the system exchange heats <span class="math inline">\(Q_i\)</span> with reservoirs at <span class="math inline">\(T_i\)</span>, <span class="math inline">\(i=1,\dots,n\)</span>, during a cycle. Couple each reservoir <span class="math inline">\(T_i\)</span> to a common reservoir <span class="math inline">\(T_0\)</span> by a Carnot engine that restores to reservoir <span class="math inline">\(i\)</span> exactly the heat <span class="math inline">\(Q_i\)</span> it gave to the system. This Carnot engine draws heat <span class="math inline">\(Q_{0,i} = T_0 Q_i/T_i\)</span> from <span class="math inline">\(T_0\)</span>. After one cycle, the system and all reservoirs <span class="math inline">\(T_i\)</span> are back in their initial states. The only net effect is the extraction of heat <span class="math inline">\(Q_0 = \sum_iQ_{0,i}\)</span> from the single reservoir <span class="math inline">\(T_0\)</span> and its conversion into work. By Kelvin, <span class="math inline">\(Q_0\le0\)</span>: <span class="math display">\[
+T_0\sum_i\frac{Q_i}{T_i}\le0 \;\Longrightarrow\; \sum_i\frac{Q_i}{T_i}\le0 .
+\]</span> If the cycle is reversible, running it backwards changes the sign of each <span class="math inline">\(Q_i\)</span>, so equality must hold. The continuous case follows by taking infinitesimal exchanges. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="entropy" class="level3" data-number="1.8.5">
+<h3 data-number="1.8.5" class="anchored" data-anchor-id="entropy"><span class="header-section-number">1.8.5</span> Entropy</h3>
+<p>Clausius’ theorem implies that, along <em>reversible</em> paths, <span class="math inline">\(\int_A^B\delta Q/T\)</span> is independent of the path: two reversible paths from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> form, with one reversed, a reversible cycle for which the integral vanishes. We may therefore define a state function, the <strong>entropy</strong>, by <span id="eq-entropy-def"><span class="math display">\[
+S(B) - S(A) = \int_A^B\frac{\delta Q_{\mathrm{rev}}}{T},\qquad \mathrm{d}S = \frac{\delta Q_{\mathrm{rev}}}{T}.
+\tag{1.5}\]</span></span> In mathematical language, <span class="math inline">\(1/T\)</span> is an integrating factor for the inexact differential <span class="math inline">\(\delta Q_{\mathrm{rev}}\)</span> (<a href="../appendices/B-mathematical-tools.html" class="quarto-xref"><span>Appendix B</span></a>).</p>
+<p>Now let a process go from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> along an arbitrary, possibly irreversible, path and return reversibly. Applying <a href="#eq-clausius-inequality" class="quarto-xref">Equation&nbsp;<span>1.4</span></a> to this cycle gives the <strong>general form of the second law</strong>: <span id="eq-second-law"><span class="math display">\[
+\int_A^B\frac{\delta Q}{T}\le S(B)-S(A).
+\tag{1.6}\]</span></span> Equality holds for reversible processes and strict inequality for irreversible ones. In differential form, <span class="math inline">\(\mathrm{d}S\ge\delta Q/T\)</span>.</p>
+<p><strong>Isolated systems.</strong> If the system is isolated, <span class="math inline">\(\delta Q = 0\)</span> and <span class="math display">\[
+\Delta S\ge0 .
+\]</span> <em>The entropy of an isolated system never decreases.</em> Any process that would lower the total entropy of a system and its surroundings is impossible.</p>
+</section>
+<section id="entropy-production" class="level3" data-number="1.8.6">
+<h3 data-number="1.8.6" class="anchored" data-anchor-id="entropy-production"><span class="header-section-number">1.8.6</span> Entropy production</h3>
+<p>It is useful to split every entropy change into two parts: <span id="eq-entropy-split"><span class="math display">\[
+\mathrm{d}S = \mathrm{d}_{\mathrm{e}}S + \mathrm{d}_{\mathrm{i}}S,\qquad \mathrm{d}_{\mathrm{e}}S = \frac{\delta Q}{T},\qquad \mathrm{d}_{\mathrm{i}}S\ge 0 .
+\tag{1.7}\]</span></span> <span class="math inline">\(\mathrm{d}_{\mathrm{e}}S\)</span> is the entropy <em>exchanged</em> with the surroundings and can have either sign. <span class="math inline">\(\mathrm{d}_{\mathrm{i}}S\)</span> is the entropy <em>produced</em> inside the system by irreversible processes and is never negative. (For open systems, <span class="math inline">\(\mathrm{d}_{\mathrm{e}}S\)</span> also includes the entropy carried by matter.) This decomposition, due to de Donder and Prigogine, is the starting point of Part IV: the rate of entropy production <span class="math inline">\(\dot S_{\mathrm{i}}\)</span> measures how far a process is from reversibility, and <span class="math inline">\(T\dot S_{\mathrm{i}}\)</span> is the rate at which free energy is dissipated.</p>
+</section>
+</section>
+<section id="the-third-law" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="the-third-law"><span class="header-section-number">1.9</span> The third law</h2>
+<p><strong>Third law.</strong> The entropy of a system in equilibrium tends to a universal constant, which may be taken to be zero, as the absolute temperature tends to zero. Two forms are commonly stated:</p>
+<ul>
+<li><strong>Weak form (Nernst’s heat theorem).</strong> Entropy differences between equilibrium states connected by changes of any variable <span class="math inline">\(X\)</span> vanish as <span class="math inline">\(T\to0\)</span>: <span class="math display">\[
+\lim_{T\to0}\left(\frac{\partial S}{\partial X}\right)_T = 0 .
+\]</span></li>
+<li><strong>Strong form (Planck).</strong> <span class="math inline">\(\lim_{T\to0}S = 0\)</span>.</li>
+</ul>
+<p>Consequences include the vanishing of heat capacities as <span class="math inline">\(T\to0\)</span> and the unattainability of absolute zero in a finite number of steps. Statistical mechanics explains the third law as a consequence of the ground state of a quantum system being (nearly) non-degenerate (<a href="05-quantum-statistical-mechanics.html" class="quarto-xref"><span>Chapter 5</span></a>). The third law has little direct relevance for biochemistry, which takes place in a narrow range around 300 K, but it fixes absolute entropies and hence tabulated standard entropies.</p>
+</section>
+<section id="worked-example-entropy-of-mixing" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="worked-example-entropy-of-mixing"><span class="header-section-number">1.10</span> Worked example: entropy of mixing</h2>
+<p>Two ideal gases, <span class="math inline">\(N_A\)</span> moles of <span class="math inline">\(A\)</span> and <span class="math inline">\(N_B\)</span> moles of <span class="math inline">\(B\)</span>, are initially separated by a partition in volumes <span class="math inline">\(V_A\)</span> and <span class="math inline">\(V_B\)</span> at the same <span class="math inline">\(T\)</span> and <span class="math inline">\(P\)</span>. The partition is removed and the gases mix irreversibly. To compute <span class="math inline">\(\Delta S\)</span>, replace the process by a reversible one with the same endpoints: expand each gas isothermally and reversibly from its initial volume to <span class="math inline">\(V = V_A+V_B\)</span>, using semipermeable pistons. For an isothermal ideal-gas expansion, <span class="math inline">\(\Delta U = 0\)</span>, so <span class="math inline">\(Q_{\mathrm{rev}} = -W = N_iRT\ln(V/V_i)\)</span> and <span class="math display">\[
+\Delta S_{\mathrm{mix}} = N_AR\ln\frac{V}{V_A} + N_BR\ln\frac{V}{V_B} = -NR\left(x_A\ln x_A + x_B\ln x_B\right) &gt; 0,
+\]</span> where <span class="math inline">\(N = N_A+N_B\)</span> and <span class="math inline">\(x_i = N_i/N = V_i/V\)</span> are mole fractions. The mixing increases entropy although no heat is exchanged with the surroundings; all of <span class="math inline">\(\Delta S\)</span> is <em>produced</em>. This expression reappears in the thermodynamics of solutions (<a href="03-mixtures-solutions-phases.html" class="quarto-xref"><span>Chapter 3</span></a>) and, in statistical form, as the Gibbs–Shannon entropy (<a href="04-classical-statistical-mechanics.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
+<div id="fig-ch01-mixing-entropy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch01-mixing-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch01-mixing-entropy.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch01-mixing-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Molar entropy of mixing of two ideal gases, <span class="math inline">\(-R(x_A\ln x_A + x_B\ln x_B)\)</span>. It is maximal, <span class="math inline">\(R\ln2\)</span>, for an equimolar mixture and has infinite slope at the pure components.
+</figcaption>
+</figure>
+</div>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Warming a litre of water to body temperature
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>One kilogram of water at 20 °C is placed in contact with a large reservoir at 37 °C until it reaches 37 °C. Take <span class="math inline">\(c_P = 4.184\)</span> J g<span class="math inline">\(^{-1}\)</span>K<span class="math inline">\(^{-1}\)</span>, constant.</p>
+<ul>
+<li>Heat absorbed: <span class="math inline">\(Q = mc_P\Delta T = 1000\times4.184\times17 = 71.1\)</span> kJ.</li>
+<li>Entropy change of the water, along any reversible path between the same states: <span class="math inline">\(\Delta S_{\mathrm{w}} = mc_P\ln(T_2/T_1) = 4184\ln(310.15/293.15) = +235.9\)</span> J K<span class="math inline">\(^{-1}\)</span>.</li>
+<li>Entropy change of the reservoir, which gives up <span class="math inline">\(Q\)</span> at constant temperature: <span class="math inline">\(\Delta S_{\mathrm{res}} = -71{,}128/310.15 = -229.3\)</span> J K<span class="math inline">\(^{-1}\)</span>.</li>
+<li>Total: <span class="math inline">\(\Delta S_{\mathrm{univ}} = +6.5\)</span> J K<span class="math inline">\(^{-1}&gt;0\)</span>, as the second law requires.</li>
+</ul>
+<p>The entropy produced is small compared with each term because the temperature difference is small compared with <span class="math inline">\(T\)</span>: to second order, <span class="math inline">\(\Delta S_{\mathrm{univ}}\approx mc_P(\Delta T)^2/2T^2\)</span>, which gives 6.3 J K<span class="math inline">\(^{-1}\)</span> here.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">1.11</span> Summary</h2>
+<ul>
+<li>Thermodynamics describes equilibrium states of macroscopic systems through a few state variables, divided into intensive and extensive quantities.</li>
+<li>The <strong>zeroth law</strong> establishes temperature; the <strong>first law</strong> establishes internal energy and energy conservation; the <strong>second law</strong> establishes entropy and the direction of spontaneous processes; the <strong>third law</strong> fixes the zero of entropy.</li>
+<li>Kelvin’s and Clausius’ statements are equivalent and imply Carnot’s theorem, the absolute temperature scale and Clausius’ inequality.</li>
+<li>For any process, <span class="math inline">\(\mathrm{d}S = \mathrm{d}_{\mathrm{e}}S + \mathrm{d}_{\mathrm{i}}S\)</span> with <span class="math inline">\(\mathrm{d}_{\mathrm{i}}S\ge0\)</span>. Entropy production, the central quantity of Part IV, is born here.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">1.12</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Fermi1956">Fermi (<a href="../references.html#ref-Fermi1956" role="doc-biblioref">1956</a>)</span>: a short, lucid classic; the clearest first account of the laws.</li>
+<li><span class="citation" data-cites="Callen1985">Callen (<a href="../references.html#ref-Callen1985" role="doc-biblioref">1985</a>)</span>: the postulational approach used from <a href="02-formal-structure.html" class="quarto-xref"><span>Chapter 2</span></a> onwards.</li>
+<li><span class="citation" data-cites="Planck1945">Planck (<a href="../references.html#ref-Planck1945" role="doc-biblioref">1945</a>)</span>: the historical source of much of the classical presentation.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.13</span> Exercises</h2>
+<ol type="1">
+<li><strong>Quasistatic vs.&nbsp;reversible.</strong> Give two examples of processes that are quasistatic but irreversible, and explain in each case which entropy is produced.</li>
+<li><strong>Joule expansion.</strong> One mole of an ideal gas expands freely and adiabatically from <span class="math inline">\(V\)</span> to <span class="math inline">\(2V\)</span>. Compute <span class="math inline">\(\Delta S\)</span> of the gas and of the universe. Repeat for a reversible isothermal expansion at <span class="math inline">\(T\)</span> in contact with a reservoir.</li>
+<li><strong>Carnot cycle of an ideal gas.</strong> Using <span class="math inline">\(PV = NR\theta\)</span> and <span class="math inline">\(U = U(\theta)\)</span> for an ideal gas, compute the heats exchanged on the two isotherms of a Carnot cycle and show that <span class="math inline">\(Q_2/Q_1 = \theta_2/\theta_1\)</span>, so that the ideal-gas temperature coincides with the absolute temperature.</li>
+<li><strong>Heat flow between two bodies.</strong> Two identical bodies of constant heat capacity <span class="math inline">\(C\)</span>, at temperatures <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span>, are put in thermal contact inside an adiabatic enclosure. Find the final temperature and show that <span class="math inline">\(\Delta S = C\ln[(T_1+T_2)^2/(4T_1T_2)]\ge0\)</span>.</li>
+<li><strong>Maximum work from two bodies.</strong> In Exercise 4, suppose instead that a reversible engine operates between the two bodies until they reach a common temperature. Show that the final temperature is <span class="math inline">\(\sqrt{T_1T_2}\)</span> and compute the work delivered.</li>
+<li><strong>Entropy production in heat conduction.</strong> A rod conducts a steady heat current <span class="math inline">\(\dot Q\)</span> from a reservoir at <span class="math inline">\(T_1\)</span> to one at <span class="math inline">\(T_2&lt;T_1\)</span>. Show that the rate of entropy production is <span class="math inline">\(\dot S_{\mathrm{i}} = \dot Q(1/T_2 - 1/T_1)&gt;0\)</span>.</li>
+<li><strong>Mixing identical gases.</strong> Repeat the mixing example when <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are the same gas. Why is <span class="math inline">\(\Delta S = 0\)</span>? (This is the Gibbs paradox, resolved in <a href="04-classical-statistical-mechanics.html" class="quarto-xref"><span>Chapter 4</span></a>.)</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="1.13.1">
+<h3 data-number="1.13.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">1.13.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>Integrate the Carnot cycle of an ideal gas numerically for <span class="math inline">\(T_1 = 400\)</span> K, <span class="math inline">\(T_2 = 300\)</span> K and <span class="math inline">\(\gamma = 5/3\)</span>, computing <span class="math inline">\(Q\)</span> and <span class="math inline">\(W\)</span> on each branch. Check that <span class="math inline">\(\oint\delta Q/T = 0\)</span> to numerical precision, and repeat for an irreversible cycle in which the isothermal expansion is replaced by a free expansion to the same volume.</li>
+<li>Compute the entropy of mixing of <span class="math inline">\(n\)</span> species with random mole fractions and verify numerically that it never exceeds <span class="math inline">\(R\ln n\)</span>.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Callen1985" class="csl-entry" role="listitem">
+Callen, Herbert B. 1985. <em>Thermodynamics and an Introduction to Thermostatistics</em>. 2nd ed. Wiley.
+</div>
+<div id="ref-Fermi1956" class="csl-entry" role="listitem">
+Fermi, Enrico. 1956. <em>Thermodynamics</em>. Dover.
+</div>
+<div id="ref-Planck1945" class="csl-entry" role="listitem">
+Planck, Max. 1945. <em>Treatise on Thermodynamics</em>. Dover.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/02-formal-structure.html" class="pagination-link" aria-label="The formal structure of thermodynamics">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/01-concepts-and-laws.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

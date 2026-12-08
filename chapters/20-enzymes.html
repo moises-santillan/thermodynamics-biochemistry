@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Enzymes – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/21-gene-expression.html" rel="next">
+<link href="../chapters/19-stochastic-thermodynamics.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#how-enzymes-work-the-landscape-view" id="toc-how-enzymes-work-the-landscape-view" class="nav-link active" data-scroll-target="#how-enzymes-work-the-landscape-view"><span class="header-section-number">20.1</span> How enzymes work: the landscape view</a></li>
+  <li><a href="#michaelismenten-kinetics" id="toc-michaelismenten-kinetics" class="nav-link" data-scroll-target="#michaelismenten-kinetics"><span class="header-section-number">20.2</span> Michaelis–Menten kinetics</a>
+  <ul class="collapse">
+  <li><a href="#the-irreversible-scheme" id="toc-the-irreversible-scheme" class="nav-link" data-scroll-target="#the-irreversible-scheme"><span class="header-section-number">20.2.1</span> The irreversible scheme</a></li>
+  <li><a href="#reversible-michaelismenten-and-the-haldane-relation" id="toc-reversible-michaelismenten-and-the-haldane-relation" class="nav-link" data-scroll-target="#reversible-michaelismenten-and-the-haldane-relation"><span class="header-section-number">20.2.2</span> Reversible Michaelis–Menten and the Haldane relation</a></li>
+  </ul></li>
+  <li><a href="#inhibition-and-the-binding-polynomial" id="toc-inhibition-and-the-binding-polynomial" class="nav-link" data-scroll-target="#inhibition-and-the-binding-polynomial"><span class="header-section-number">20.3</span> Inhibition and the binding polynomial</a></li>
+  <li><a href="#two-substrate-reactions" id="toc-two-substrate-reactions" class="nav-link" data-scroll-target="#two-substrate-reactions"><span class="header-section-number">20.4</span> Two-substrate reactions</a></li>
+  <li><a href="#dependence-on-ph-and-temperature" id="toc-dependence-on-ph-and-temperature" class="nav-link" data-scroll-target="#dependence-on-ph-and-temperature"><span class="header-section-number">20.5</span> Dependence on pH and temperature</a></li>
+  <li><a href="#metabolic-control-analysis" id="toc-metabolic-control-analysis" class="nav-link" data-scroll-target="#metabolic-control-analysis"><span class="header-section-number">20.6</span> Metabolic control analysis</a></li>
+  <li><a href="#thermodynamics-of-enzymatic-flux" id="toc-thermodynamics-of-enzymatic-flux" class="nav-link" data-scroll-target="#thermodynamics-of-enzymatic-flux"><span class="header-section-number">20.7</span> Thermodynamics of enzymatic flux</a></li>
+  <li><a href="#single-enzyme-kinetics" id="toc-single-enzyme-kinetics" class="nav-link" data-scroll-target="#single-enzyme-kinetics"><span class="header-section-number">20.8</span> Single-enzyme kinetics</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">20.9</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">20.10</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">20.11</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">20.11.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/20-enzymes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-enzymes" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>explain catalysis as a modification of the free-energy landscape;</li>
+<li>derive Michaelis–Menten kinetics and its reversible (Haldane) form;</li>
+<li>analyse inhibition with binding polynomials;</li>
+<li>relate enzymatic flux to affinity and dissipation;</li>
+<li>interpret single-enzyme turnover statistics.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Enzymes accelerate reactions by factors of up to <span class="math inline">\(10^{17}\)</span> while leaving their equilibria untouched. They make metabolism fast enough to sustain life and are the main targets of its regulation. This chapter brings the whole toolkit of the book to bear on enzyme catalysis: landscapes explain how enzymes work, deterministic kinetics gives the Michaelis–Menten and Haldane relations, thermodynamics fixes the direction and the dissipation, and stochastic kinetics describes single enzyme molecules turning over one substrate at a time.</p>
+<section id="how-enzymes-work-the-landscape-view" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="how-enzymes-work-the-landscape-view"><span class="header-section-number">20.1</span> How enzymes work: the landscape view</h2>
+<p>On the free-energy landscape of <a href="07-macromolecules.html" class="quarto-xref"><span>Chapter 7</span></a>, an uncatalysed reaction <span class="math inline">\(S\to P\)</span> has a single high barrier. The enzyme provides an alternative path, <span class="math inline">\(E+S\rightleftharpoons ES\rightleftharpoons EP\rightleftharpoons E+P\)</span>, whose barriers are lower. The minima <span class="math inline">\(E+S\)</span> and <span class="math inline">\(E+P\)</span> have the same relative height as <span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span> in the uncatalysed reaction, because the enzyme is regenerated unchanged. Hence:</p>
+<ol type="1">
+<li><strong>Enzymes do not change equilibria.</strong> The ratio of forward to backward overall rates is fixed by <span class="math inline">\(\mu_S - \mu_P\)</span> (detailed balance), not by the enzyme.</li>
+<li><strong>Enzymes accelerate both directions equally</strong>, by lowering the barriers of the catalysed path. By transition-state theory, a rate enhancement of <span class="math inline">\(10^{10}\)</span> corresponds to lowering <span class="math inline">\(\Delta G^\ddagger\)</span> by <span class="math inline">\(RT\ln10^{10}\approx57\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>.</li>
+<li><strong>Catalysis requires binding the transition state more tightly than the substrate.</strong> If the enzyme bound <span class="math inline">\(S\)</span> and the transition state equally, both minimum and saddle would drop together and the barrier from <span class="math inline">\(ES\)</span> would be unchanged. Tight substrate binding without transition-state stabilization <em>slows</em> catalysis by creating a deep <span class="math inline">\(ES\)</span> trap. This is Pauling’s principle, and it underlies the design of transition-state analogue inhibitors.</li>
+</ol>
+<div id="fig-ch20-landscape" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-landscape-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch20-landscape.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-landscape-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.1: Free-energy profiles of an uncatalysed reaction (dashed) and its enzymatic pathway (solid). The enzyme lowers the barriers but leaves the free energies of the end states, and hence the equilibrium constant, unchanged.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="michaelismenten-kinetics" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="michaelismenten-kinetics"><span class="header-section-number">20.2</span> Michaelis–Menten kinetics</h2>
+<section id="the-irreversible-scheme" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="the-irreversible-scheme"><span class="header-section-number">20.2.1</span> The irreversible scheme</h3>
+<p>For <span class="math inline">\(E + S\underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}ES\xrightarrow{k_{\mathrm{cat}}}E+P\)</span> with substrate in excess, the quasi-steady-state reduction of <a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a> gives <span id="eq-mm"><span class="math display">\[
+v = \frac{k_{\mathrm{cat}}e_T\,s}{K_M + s},\qquad K_M = \frac{k_{-1}+k_{\mathrm{cat}}}{k_1},
+\tag{20.1}\]</span></span> where <span class="math inline">\(s\)</span> is the substrate concentration and <span class="math inline">\(e_T\)</span> the total enzyme concentration. The parameters have direct meanings:</p>
+<ul>
+<li><span class="math inline">\(k_{\mathrm{cat}}\)</span> (turnover number): maximal number of catalytic events per enzyme per unit time, reached at saturating substrate.</li>
+<li><span class="math inline">\(K_M\)</span>: the substrate concentration giving half-maximal rate. It equals the dissociation constant <span class="math inline">\(K_S = k_{-1}/k_1\)</span> only if <span class="math inline">\(k_{\mathrm{cat}}\ll k_{-1}\)</span>.</li>
+<li><span class="math inline">\(k_{\mathrm{cat}}/K_M\)</span> (<strong>specificity constant</strong>): the effective second-order rate constant at low substrate, <span class="math inline">\(v\approx(k_{\mathrm{cat}}/K_M)e_Ts\)</span>. It cannot exceed the diffusion limit, <span class="math inline">\(\sim10^8\)</span>–<span class="math inline">\(10^9\)</span> M<span class="math inline">\(^{-1}\)</span>s<span class="math inline">\(^{-1}\)</span> (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>). When two substrates compete for one enzyme, the ratio of their specificity constants is the ratio of their rates at equal concentrations.</li>
+</ul>
+<p>The Michaelis–Menten function is formally a Langmuir isotherm (<a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a>): <span class="math inline">\(v/V_{\mathrm{max}}\)</span> is the fraction of enzyme in the <span class="math inline">\(ES\)</span> state.</p>
+</section>
+<section id="reversible-michaelismenten-and-the-haldane-relation" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="reversible-michaelismenten-and-the-haldane-relation"><span class="header-section-number">20.2.2</span> Reversible Michaelis–Menten and the Haldane relation</h3>
+<p>All reactions are reversible. For <span class="math inline">\(E+S\rightleftharpoons ES\rightleftharpoons E+P\)</span> with all steps reversible, the steady-state rate is <span id="eq-reversible-mm"><span class="math display">\[
+v = \frac{\dfrac{V_{\mathrm{f}}}{K_S^M}s - \dfrac{V_{\mathrm{r}}}{K_P^M}p}{1 + \dfrac{s}{K_S^M} + \dfrac{p}{K_P^M}},
+\tag{20.2}\]</span></span> where <span class="math inline">\(V_{\mathrm{f}}\)</span>, <span class="math inline">\(V_{\mathrm{r}}\)</span> are the maximal forward and reverse rates and <span class="math inline">\(K_S^M\)</span>, <span class="math inline">\(K_P^M\)</span> the Michaelis constants for substrate and product. At equilibrium <span class="math inline">\(v=0\)</span>, which gives the <strong>Haldane relation</strong> <span id="eq-haldane"><span class="math display">\[
+K_{\mathrm{eq}} = \frac{\bar p}{\bar s} = \frac{V_{\mathrm{f}}K_P^M}{V_{\mathrm{r}}K_S^M}.
+\tag{20.3}\]</span></span> Kinetic parameters are not independent: they are constrained by thermodynamics. An enzyme cannot be “good in the forward direction” without being proportionally good in the reverse direction, unless it also binds product less tightly. This is detailed balance applied to a composite mechanism.</p>
+<p>The numerator of <a href="#eq-reversible-mm" class="quarto-xref">Equation&nbsp;<span>20.2</span></a> can be rewritten with <span class="math inline">\(\mathcal A = -\Delta_{\mathrm{r}}G = RT\ln(K_{\mathrm{eq}}s/p)\)</span> as <span id="eq-enzyme-flux-force"><span class="math display">\[
+v = v_+\left(1 - e^{-\mathcal A/RT}\right),\qquad v_+ = \frac{V_{\mathrm{f}}s/K_S^M}{1 + s/K_S^M + p/K_P^M}.
+\tag{20.4}\]</span></span> This is the flux–force relation for an enzyme. <strong>Thermodynamics fixes the fraction of the forward flux that survives as net flux.</strong> For an enzyme operating at <span class="math inline">\(\mathcal A = RT\)</span>, only 63 % of its catalytic activity produces net product; at <span class="math inline">\(\mathcal A = 0.1RT\)</span>, only 10 %. Near-equilibrium enzymes are inefficient in this sense. A metabolic pathway that must carry a high flux with little enzyme concentrates its driving force on a few steps, which then become the natural control points.</p>
+<div id="fig-ch20-reversible-mm" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-reversible-mm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch20-reversible-mm.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-reversible-mm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.2: Reversible Michaelis–Menten kinetics with <span class="math inline">\(K_{\mathrm{eq}} = 10\)</span> and the reverse parameters fixed by the Haldane relation. With product present, the net rate changes sign at <span class="math inline">\(s = p/K_{\mathrm{eq}}\)</span> (dots), where the reaction is at equilibrium, whatever the enzyme’s kinetic constants.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="inhibition-and-the-binding-polynomial" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="inhibition-and-the-binding-polynomial"><span class="header-section-number">20.3</span> Inhibition and the binding polynomial</h2>
+<p>Inhibitors are ligands, and the binding polynomials of <a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a> give their effects at once. With rapid binding equilibria:</p>
+<ul>
+<li><strong>Competitive inhibitor</strong> <span class="math inline">\(I\)</span> binds free <span class="math inline">\(E\)</span> only (dissociation constant <span class="math inline">\(K_I\)</span>): the enzyme’s binding polynomial is <span class="math inline">\(1 + s/K_S + i/K_I\)</span>, so <span class="math inline">\(K_M^{\mathrm{app}} = K_M(1+i/K_I)\)</span> and <span class="math inline">\(V_{\mathrm{max}}\)</span> is unchanged.</li>
+<li><strong>Uncompetitive inhibitor</strong> binds <span class="math inline">\(ES\)</span> only: <span class="math inline">\(V_{\mathrm{max}}^{\mathrm{app}} = V_{\mathrm{max}}/(1+i/K_I')\)</span> and <span class="math inline">\(K_M^{\mathrm{app}} = K_M/(1+i/K_I')\)</span>.</li>
+<li><strong>Mixed inhibitor</strong> binds <span class="math inline">\(E\)</span> (dissociation constant <span class="math inline">\(K_I\)</span>) and <span class="math inline">\(ES\)</span> (<span class="math inline">\(K_I'\)</span>). Free enzyme is distributed over <span class="math inline">\(E\)</span> and <span class="math inline">\(EI\)</span>, so its weight is multiplied by <span class="math inline">\(1+i/K_I\)</span>; the complex is distributed over <span class="math inline">\(ES\)</span> and <span class="math inline">\(ESI\)</span>, so its weight is multiplied by <span class="math inline">\(1+i/K_I'\)</span>. Only <span class="math inline">\(ES\)</span> turns over, which gives <span id="eq-mixed-inhibition"><span class="math display">\[
+v = \frac{V_{\mathrm{max}}\,s}{K_M\left(1+\dfrac{i}{K_I}\right) + s\left(1+\dfrac{i}{K_I'}\right)},\qquad
+V_{\mathrm{max}}^{\mathrm{app}} = \frac{V_{\mathrm{max}}}{1+i/K_I'},\quad K_M^{\mathrm{app}} = K_M\frac{1+i/K_I}{1+i/K_I'} .
+\tag{20.5}\]</span></span> Competitive (<span class="math inline">\(K_I'\to\infty\)</span>) and uncompetitive (<span class="math inline">\(K_I\to\infty\)</span>) inhibition are its limits. The special case <span class="math inline">\(K_I = K_I'\)</span>, <strong>noncompetitive</strong> inhibition, lowers <span class="math inline">\(V_{\mathrm{max}}\)</span> and leaves <span class="math inline">\(K_M\)</span> unchanged: the inhibitor simply removes a fixed fraction of enzyme from service. In a double-reciprocal plot (<span class="math inline">\(1/v\)</span> against <span class="math inline">\(1/s\)</span>), competitive inhibitors change the slope, uncompetitive ones the intercept, and mixed ones both, with lines that cross to the left of the <span class="math inline">\(1/v\)</span> axis.</li>
+</ul>
+<p>Allosteric enzymes, with several catalytic subunits and effector sites, are described by MWC-type binding polynomials, with catalysis occurring preferentially in the R state. Their sigmoidal rate laws give metabolic pathways switch-like responses to effectors.</p>
+<div id="fig-ch20-inhibition" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-inhibition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch20-inhibition.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-inhibition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.3: Michaelis–Menten kinetics with and without inhibitors. A competitive inhibitor raises the apparent <span class="math inline">\(K_M\)</span> but not <span class="math inline">\(V_{\mathrm{max}}\)</span>; an uncompetitive inhibitor lowers both.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="two-substrate-reactions" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="two-substrate-reactions"><span class="header-section-number">20.4</span> Two-substrate reactions</h2>
+<p>Most enzymes have two substrates: kinases bind ATP and an acceptor, dehydrogenases bind NAD<span class="math inline">\(^+\)</span> and a reduced substrate, aminotransferases exchange an amino group between two partners. For <span class="math inline">\(A + B\rightleftharpoons P + Q\)</span>, the mechanisms fall into two families, which differ in whether all substrates are bound at the same time.</p>
+<p><strong>Sequential mechanisms</strong> form a ternary complex <span class="math inline">\(EAB\)</span> before any product leaves. Binding may be <em>ordered</em> (<span class="math inline">\(A\)</span> must bind first) or <em>random</em>. Under rapid-equilibrium binding with <span class="math inline">\(A\)</span> binding first (dissociation constant <span class="math inline">\(K_{iA}\)</span>) and then <span class="math inline">\(B\)</span> (<span class="math inline">\(K_B\)</span>), the occupancy of the productive complex follows from the binding polynomial <span class="math inline">\(1 + a/K_{iA} + ab/(K_{iA}K_B)\)</span>. The initial rate is <span class="math display">\[
+v = \frac{V_{\mathrm{max}}\,ab}{K_{iA}K_B + K_Ba + ab}.
+\]</span> The general steady-state treatment adds a term in <span class="math inline">\(b\)</span> alone and gives the standard form <span id="eq-bisubstrate-sequential"><span class="math display">\[
+v = \frac{V_{\mathrm{max}}\,ab}{K_{iA}K_B + K_Ba + K_Ab + ab},
+\tag{20.6}\]</span></span> in which <span class="math inline">\(K_A\)</span> and <span class="math inline">\(K_B\)</span> are the Michaelis constants for each substrate at saturating levels of the other, and <span class="math inline">\(K_{iA}\)</span> is the dissociation constant of <span class="math inline">\(EA\)</span>. Random rapid-equilibrium binding gives the same form, with the thermodynamic box constraint <span class="math inline">\(K_{iA}K_B = K_AK_{iB}\)</span> of <a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
+<p><strong>Ping-pong mechanisms</strong> release the first product before the second substrate binds. The enzyme shuttles between two forms, <span class="math inline">\(E\)</span> and a modified <span class="math inline">\(F\)</span> (for aminotransferases, the pyridoxamine form): <span class="math display">\[
+E + A\rightleftharpoons EA\rightleftharpoons F + P,\qquad F + B\rightleftharpoons FB\rightleftharpoons E + Q .
+\]</span> Because no complex contains both substrates, there is no product <span class="math inline">\(K_{iA}K_B\)</span> in the denominator: <span id="eq-pingpong"><span class="math display">\[
+v = \frac{V_{\mathrm{max}}\,ab}{K_Ba + K_Ab + ab}.
+\tag{20.7}\]</span></span></p>
+<p><strong>Diagnosis.</strong> At fixed <span class="math inline">\(b\)</span>, a plot of <span class="math inline">\(1/v\)</span> against <span class="math inline">\(1/a\)</span> is a straight line with slope <span class="math inline">\((K_A + K_{iA}K_B/b)/V_{\mathrm{max}}\)</span> for the sequential mechanism, and <span class="math inline">\(K_A/V_{\mathrm{max}}\)</span> for ping-pong. Varying <span class="math inline">\(b\)</span> therefore gives a family of lines that <strong>intersect</strong> for sequential mechanisms and are <strong>parallel</strong> for ping-pong ones. Product inhibition patterns and isotope exchange then distinguish ordered from random binding. Each mechanism has its own Haldane relations linking <span class="math inline">\(K_{\mathrm{eq}}\)</span> to the kinetic constants, by the same detailed-balance argument as for one substrate.</p>
+<div id="fig-ch20-bisubstrate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-bisubstrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch20-bisubstrate.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-bisubstrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.4: Double-reciprocal plots of initial rates against the concentration <span class="math inline">\(a\)</span> of the first substrate, at three concentrations <span class="math inline">\(b\)</span> of the second. Sequential mechanisms (<a href="#eq-bisubstrate-sequential" class="quarto-xref">Equation&nbsp;<span>20.6</span></a>, here with <span class="math inline">\(K_{iA} = K_A = K_B\)</span>) give lines that intersect; ping-pong mechanisms (<a href="#eq-pingpong" class="quarto-xref">Equation&nbsp;<span>20.7</span></a>) give parallel lines.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="dependence-on-ph-and-temperature" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="dependence-on-ph-and-temperature"><span class="header-section-number">20.5</span> Dependence on pH and temperature</h2>
+<p><strong>pH.</strong> Catalysis usually requires particular protonation states of active-site groups. If only the form <span class="math inline">\(EH\)</span> of the free enzyme binds substrate productively, with acid dissociation constants <span class="math inline">\(K_1\)</span> (for <span class="math inline">\(EH_2^+\rightleftharpoons EH + H^+\)</span>) and <span class="math inline">\(K_2\)</span> (for <span class="math inline">\(EH\rightleftharpoons E^- + H^+\)</span>), then the fraction of enzyme in the active form is <span class="math inline">\(1/(1 + h/K_1 + K_2/h)\)</span>, with <span class="math inline">\(h = [\mathrm H^+]\)</span>, and <span class="math display">\[
+\frac{k_{\mathrm{cat}}}{K_M}(h) = \frac{(k_{\mathrm{cat}}/K_M)_{\mathrm{max}}}{1 + h/K_1 + K_2/h}.
+\]</span> On a plot of <span class="math inline">\(\log(k_{\mathrm{cat}}/K_M)\)</span> against pH, this bell-shaped curve has limiting slopes <span class="math inline">\(+1\)</span> and <span class="math inline">\(-1\)</span> that meet at the p<span class="math inline">\(K_a\)</span> values of the <strong>free enzyme</strong> (or free substrate). The same analysis applied to <span class="math inline">\(k_{\mathrm{cat}}\)</span> reports the p<span class="math inline">\(K_a\)</span> values in the <strong>enzyme–substrate complex</strong>. Both are often shifted from their solution values by the electrostatic effects of <a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>; for example, the catalytic glutamate of lysozyme has a p<span class="math inline">\(K_a\)</span> near 6, about 2 units above that of a free glutamate side chain.</p>
+<p><strong>Temperature.</strong> By transition-state theory (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>), <span class="math inline">\(k_{\mathrm{cat}} = (k_{\mathrm{B}}T/h)\,e^{\Delta S^\ddagger/R}e^{-\Delta H^\ddagger/RT}\)</span>, which rises with temperature. The enzyme is also folded only with probability <span class="math inline">\(f_N(T) = 1/(1+e^{-\Delta G_{\mathrm{unf}}(T)/RT})\)</span> (<a href="07-macromolecules.html" class="quarto-xref"><span>Chapter 7</span></a>). The observed activity, roughly <span class="math inline">\(k_{\mathrm{cat}}(T)f_N(T)\)</span>, therefore has an <strong>optimum</strong> a few degrees below the melting temperature, and the optimum depends on the assay time when unfolding is irreversible. Enzymes from cold-adapted organisms typically have lower <span class="math inline">\(\Delta H^\ddagger\)</span> and less stable folds than their thermophilic homologues: activity and stability trade off.</p>
+</section>
+<section id="metabolic-control-analysis" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="metabolic-control-analysis"><span class="header-section-number">20.6</span> Metabolic control analysis</h2>
+<p>Which enzyme controls the flux through a pathway? The intuitive notion of a single “rate-limiting step” is replaced by a quantitative one. Let <span class="math inline">\(J\)</span> be the steady-state flux of a pathway and <span class="math inline">\(e_i\)</span> the concentration of enzyme <span class="math inline">\(i\)</span>. The <strong>flux control coefficient</strong> of enzyme <span class="math inline">\(i\)</span> is <span class="math display">\[
+C^J_i = \frac{\partial\ln J}{\partial\ln e_i},
+\]</span> the fractional change in flux per fractional change in enzyme. The <strong>elasticity</strong> of the rate <span class="math inline">\(v_i\)</span> with respect to a metabolite <span class="math inline">\(x\)</span> is <span class="math inline">\(\varepsilon^i_x = \partial\ln v_i/\partial\ln x\)</span>, a local, single-enzyme property.</p>
+<p><strong>Summation theorem.</strong> If every rate is proportional to its enzyme concentration, <span class="math inline">\(v_i = e_if_i(\mathbf x)\)</span>, then multiplying <em>all</em> enzyme concentrations by the same factor <span class="math inline">\(\lambda\)</span> multiplies all rates by <span class="math inline">\(\lambda\)</span> and leaves the steady-state metabolite concentrations unchanged. The flux becomes <span class="math inline">\(\lambda J\)</span>, and Euler’s theorem for homogeneous functions (<a href="../appendices/B-mathematical-tools.html" class="quarto-xref"><span>Appendix B</span></a>) gives <span id="eq-mca-summation"><span class="math display">\[
+\sum_iC^J_i = 1 .
+\tag{20.8}\]</span></span> Control is shared: if one enzyme has high control, the others must have little.</p>
+<p><strong>Connectivity theorem.</strong> Perturb one intermediate <span class="math inline">\(x\)</span> by changing two enzymes in such a way that their effects on <span class="math inline">\(x\)</span> cancel; the flux is then unchanged. Working this through gives <span id="eq-mca-connectivity"><span class="math display">\[
+\sum_iC^J_i\,\varepsilon^i_x = 0
+\tag{20.9}\]</span></span> for every intermediate <span class="math inline">\(x\)</span>. For a two-step pathway <span class="math inline">\(S\xrightarrow{1}X\xrightarrow{2}P\)</span>, the two theorems give <span class="math display">\[
+C^J_1 = \frac{\varepsilon^2_x}{\varepsilon^2_x - \varepsilon^1_x},\qquad C^J_2 = \frac{-\varepsilon^1_x}{\varepsilon^2_x - \varepsilon^1_x},
+\]</span> where <span class="math inline">\(\varepsilon^1_x&lt;0\)</span> (product inhibition and the reverse reaction of step 1) and <span class="math inline">\(\varepsilon^2_x&gt;0\)</span>.</p>
+<p><strong>The thermodynamic link.</strong> For an enzyme with flux <span class="math inline">\(v = v_+(1-e^{-\mathcal A/RT})\)</span> (<a href="#eq-enzyme-flux-force" class="quarto-xref">Equation&nbsp;<span>20.4</span></a>), the elasticity towards its product contains the term <span class="math inline">\(-v_-/v = -1/(e^{\mathcal A/RT}-1)\)</span>, which diverges as <span class="math inline">\(\mathcal A\to0\)</span>. <strong>Near-equilibrium enzymes are extremely sensitive to their products</strong>, so by the connectivity theorem they have little control over the flux, however slow they are in isolation. Flux control therefore concentrates on steps far from equilibrium, which is the quantitative version of the remark in <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a> that regulated steps are those that dissipate most of the free energy.</p>
+</section>
+<section id="thermodynamics-of-enzymatic-flux" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="thermodynamics-of-enzymatic-flux"><span class="header-section-number">20.7</span> Thermodynamics of enzymatic flux</h2>
+<p>Each turnover converts one <span class="math inline">\(S\)</span> into one <span class="math inline">\(P\)</span> and dissipates the affinity <span class="math inline">\(\mathcal A = \mu_S - \mu_P\)</span>. At steady state the rate of free-energy dissipation per unit volume is <span class="math display">\[
+T\sigma = v\,\mathcal A\ \ge0 .
+\]</span> Increasing enzyme concentration or substrate concentration speeds up the reaction and increases dissipation proportionally. The only way to run an enzymatic reaction reversibly is at zero net rate. If the enzyme’s binding step is at equilibrium (rapid-equilibrium regime), it dissipates nothing, and all dissipation occurs in the catalytic and product-release steps (<a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a>).</p>
+<p><strong>Coupled enzymes.</strong> When an enzyme couples two reactions (hexokinase couples ATP hydrolysis to glucose phosphorylation, <a href="08-chemical-equilibrium.html" class="quarto-xref"><span>Chapter 8</span></a>), the relevant affinity is that of the overall coupled reaction. The enzyme’s mechanism must prevent the exergonic reaction from proceeding alone (“slippage”). The degree of coupling of <a href="13-linear-irreversible-thermodynamics.html" class="quarto-xref"><span>Chapter 13</span></a> quantifies how well it succeeds, and uncoupled turnover appears thermodynamically as wasted dissipation.</p>
+</section>
+<section id="single-enzyme-kinetics" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="single-enzyme-kinetics"><span class="header-section-number">20.8</span> Single-enzyme kinetics</h2>
+<p>With fluorogenic substrates, the turnovers of an individual enzyme molecule can be observed one by one. Each turnover is a stochastic event. Consider the scheme <span class="math inline">\(E+S\rightleftharpoons ES\to E+P\)</span> at constant <span class="math inline">\(s\)</span>. It is a Markov process on two enzyme states, <span class="math inline">\(E\)</span> (exit propensity <span class="math inline">\(k_1s\)</span>) and <span class="math inline">\(ES\)</span> (exit propensities <span class="math inline">\(k_{-1}\)</span> back to <span class="math inline">\(E\)</span> and <span class="math inline">\(k_{\mathrm{cat}}\)</span> forward to <span class="math inline">\(E+P\)</span>). Let <span class="math inline">\(\tau\)</span> be the waiting time between consecutive product releases.</p>
+<p><strong>Mean waiting time.</strong> Starting in <span class="math inline">\(E\)</span>, the enzyme waits on average <span class="math inline">\(1/k_1s\)</span> to bind, then in <span class="math inline">\(ES\)</span> for <span class="math inline">\(1/(k_{-1}+k_{\mathrm{cat}})\)</span>, after which it completes with probability <span class="math inline">\(\pi = k_{\mathrm{cat}}/(k_{-1}+k_{\mathrm{cat}})\)</span> or returns to <span class="math inline">\(E\)</span>. The number of binding attempts before success is geometric with mean <span class="math inline">\(1/\pi\)</span>, so <span class="math display">\[
+\langle\tau\rangle = \frac1\pi\left(\frac{1}{k_1s} + \frac{1}{k_{-1}+k_{\mathrm{cat}}}\right) = \frac{1}{k_{\mathrm{cat}}} + \frac{K_M}{k_{\mathrm{cat}}s} .
+\]</span> Hence <span id="eq-single-molecule-mm"><span class="math display">\[
+\frac{1}{\langle\tau\rangle} = \frac{k_{\mathrm{cat}}s}{K_M + s},
+\tag{20.10}\]</span></span> the <strong>single-molecule Michaelis–Menten equation</strong>. The ensemble rate law holds for a single enzyme as a statement about the mean turnover time, even though individual waiting times are random.</p>
+<p><strong>Beyond the mean.</strong> The full waiting-time distribution is a difference of two exponentials (it has a rising phase, because at least two steps are required), and its relative variance, the <strong>randomness parameter</strong> <span class="math inline">\(r = \operatorname{Var}(\tau)/\langle\tau\rangle^2\)</span>, lies between <span class="math inline">\(1/2\)</span> and <span class="math inline">\(1\)</span> for this scheme. More generally, <span class="math inline">\(1/r\)</span> gives a lower bound on the number of rate-limiting steps in a turnover cycle. Single-molecule experiments have also revealed <strong>dynamic disorder</strong>: the catalytic rate of a single enzyme fluctuates slowly as the enzyme visits different conformational substates, a direct manifestation of its rugged landscape. The thermodynamic uncertainty relation (<a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>) provides a complementary bound: for an enzyme turning over <span class="math inline">\(n\)</span> times with affinity <span class="math inline">\(\mathcal A\)</span> per turnover, the relative variance of the number of products is at least <span class="math inline">\(2RT/(n\mathcal A)\)</span> (molar units).</p>
+<p><strong>Noise in product formation.</strong> For an ensemble of <span class="math inline">\(n_T\)</span> enzymes at constant substrate, product formation is, to a first approximation, a Poisson process with rate <span class="math inline">\(n_Tk_{\mathrm{cat}}s/(K_M+s)\)</span> (<a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a>). Downstream molecules inherit this noise, which is the starting point for the analysis of noise in metabolic and signalling networks.</p>
+<div id="fig-ch20-single-molecule" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-single-molecule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch20-single-molecule.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-single-molecule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.5: Distribution of waiting times between product releases of a single enzyme (<span class="math inline">\(k_1s = 2\)</span>, <span class="math inline">\(k_{-1} = 1\)</span>, <span class="math inline">\(k_{\mathrm{cat}} = 3\)</span>). The rising phase at short times reveals that at least two steps are required per turnover. The randomness parameter <span class="math inline">\(r&lt;1\)</span> reflects the same fact.
+</figcaption>
+</figure>
+</div>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Flux control in a two-enzyme pathway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the two-step pathway <span class="math inline">\(S\xrightarrow{1}X\xrightarrow{2}P\)</span>, suppose enzyme 1 operates close to equilibrium with <span class="math inline">\(\mathcal A_1 = 0.1RT\)</span>, and its rate law is otherwise linear in the metabolites, so that its elasticity towards <span class="math inline">\(X\)</span> is <span class="math inline">\(\varepsilon^1_x = -1/(e^{0.1}-1) = -9.5\)</span>. Enzyme 2 is far from equilibrium and first order in <span class="math inline">\(X\)</span>: <span class="math inline">\(\varepsilon^2_x = 1\)</span>. By the summation and connectivity theorems, <span class="math display">\[
+C^J_1 = \frac{1}{1+9.5} = 0.095,\qquad C^J_2 = \frac{9.5}{1+9.5} = 0.905 .
+\]</span> Doubling enzyme 1 would raise the flux by only about 7 % (<span class="math inline">\(2^{0.095} = 1.07\)</span>), while doubling enzyme 2 would nearly double it. A drug or a mutation that halves the activity of a near-equilibrium enzyme can therefore have almost no effect on the pathway, a common observation in metabolic engineering.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">20.9</span> Summary</h2>
+<ul>
+<li>Enzymes lower barriers by stabilizing transition states; they leave equilibria unchanged.</li>
+<li>Michaelis–Menten kinetics follows from quasi-steady-state reduction; <span class="math inline">\(k_{\mathrm{cat}}\)</span>, <span class="math inline">\(K_M\)</span> and <span class="math inline">\(k_{\mathrm{cat}}/K_M\)</span> have clear meanings, and the specificity constant is limited by diffusion.</li>
+<li>The Haldane relation links kinetic parameters to the equilibrium constant; the net flux is <span class="math inline">\(v_+(1-e^{-\mathcal A/RT})\)</span>.</li>
+<li>Inhibition and allostery follow from binding polynomials; mixed inhibition interpolates between competitive and uncompetitive.</li>
+<li>Two-substrate enzymes are sequential (ternary complex) or ping-pong (modified enzyme); double-reciprocal plots distinguish them.</li>
+<li>pH profiles report p<span class="math inline">\(K_a\)</span> values of the free enzyme (<span class="math inline">\(k_{\mathrm{cat}}/K_M\)</span>) and of the complex (<span class="math inline">\(k_{\mathrm{cat}}\)</span>); temperature optima reflect activation and unfolding together.</li>
+<li>Flux control coefficients sum to 1 and are linked to elasticities by the connectivity theorem; near-equilibrium enzymes have little control.</li>
+<li>Dissipation is <span class="math inline">\(v\mathcal A\)</span>; enzymes cannot be fast and reversible at once.</li>
+<li>Single enzymes obey Michaelis–Menten for the mean waiting time; waiting-time statistics reveal the number of steps and conformational dynamics.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">20.10</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="CornishBowden2012">Cornish-Bowden (<a href="../references.html#ref-CornishBowden2012" role="doc-biblioref">2012</a>)</span>: the standard text on enzyme kinetics.</li>
+<li><span class="citation" data-cites="Fersht1999">Fersht (<a href="../references.html#ref-Fersht1999" role="doc-biblioref">1999</a>)</span>: catalytic mechanism and its energetics.</li>
+<li><span class="citation" data-cites="Hill1977">Hill (<a href="../references.html#ref-Hill1977" role="doc-biblioref">1977</a>)</span>: enzyme cycles as free-energy transducers.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">20.11</span> Exercises</h2>
+<ol type="1">
+<li><p>Derive <a href="#eq-reversible-mm" class="quarto-xref">Equation&nbsp;<span>20.2</span></a> for the scheme <span class="math inline">\(E+S\rightleftharpoons ES\rightleftharpoons E+P\)</span> and express <span class="math inline">\(V_{\mathrm{f}}\)</span>, <span class="math inline">\(V_{\mathrm{r}}\)</span>, <span class="math inline">\(K_S^M\)</span>, <span class="math inline">\(K_P^M\)</span> in terms of the four rate constants. Verify the Haldane relation.</p></li>
+<li><p>Show that <a href="#eq-reversible-mm" class="quarto-xref">Equation&nbsp;<span>20.2</span></a> can be written as <a href="#eq-enzyme-flux-force" class="quarto-xref">Equation&nbsp;<span>20.4</span></a>.</p></li>
+<li><p>An enzyme with <span class="math inline">\(k_{\mathrm{cat}} = 100\)</span> s<span class="math inline">\(^{-1}\)</span> and <span class="math inline">\(K_M = 50\ \mu\)</span>M operates at <span class="math inline">\(s = 20\ \mu\)</span>M, <span class="math inline">\(p = 200\ \mu\)</span>M, with <span class="math inline">\(K_{\mathrm{eq}} = 20\)</span>. What fraction of its forward activity yields net flux?</p></li>
+<li><p>Compute the waiting-time distribution for the single-enzyme scheme of the text and show that <span class="math inline">\(1/2\le r\le1\)</span>.</p></li>
+<li><p>Derive <a href="#eq-mixed-inhibition" class="quarto-xref">Equation&nbsp;<span>20.5</span></a> from the binding polynomials, and show that the double-reciprocal lines for different <span class="math inline">\(i\)</span> intersect at <span class="math inline">\(1/s = -(1/K_M)(K_I/K_I')\)</span>.</p></li>
+<li><p>Sketch the free-energy landscape of <span class="math inline">\(E+S\rightleftharpoons ES\rightleftharpoons EP\rightleftharpoons E+P\)</span> for an enzyme that binds the substrate too tightly, and explain why its <span class="math inline">\(k_{\mathrm{cat}}/K_M\)</span> need not suffer while <span class="math inline">\(k_{\mathrm{cat}}\)</span> does.</p></li>
+<li><p>Derive <a href="#eq-pingpong" class="quarto-xref">Equation&nbsp;<span>20.7</span></a> by the King–Altman (or steady-state) method for the two-form ping-pong scheme, and show that the double-reciprocal plots are parallel.</p></li>
+<li><p>For the two-step pathway of the text with <span class="math inline">\(\varepsilon^1_x = -4\)</span> and <span class="math inline">\(\varepsilon^2_x = 0.5\)</span>, compute <span class="math inline">\(C^J_1\)</span> and <span class="math inline">\(C^J_2\)</span>. Then show that if step 1 is a mass-action reaction at <span class="math inline">\(\mathcal A_1 = 0.2RT\)</span>, its product elasticity is at most <span class="math inline">\(-1/(e^{0.2}-1)\approx-4.5\)</span>.</p></li>
+<li><p>A pH–rate profile of <span class="math inline">\(k_{\mathrm{cat}}/K_M\)</span> has limiting slopes <span class="math inline">\(+1\)</span> and <span class="math inline">\(-1\)</span> meeting at pH 4.6 and 8.1. Which groups might these be? What would you conclude if the <span class="math inline">\(k_{\mathrm{cat}}\)</span> profile showed only the 8.1 inflection?</p></li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="20.11.1">
+<h3 data-number="20.11.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">20.11.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>Fit the reversible Michaelis–Menten equation to synthetic initial-rate data with product present, and check whether the fitted parameters satisfy the Haldane relation.</li>
+<li>[S] Simulate single-enzyme turnovers for the Michaelis–Menten scheme, compute the randomness parameter <span class="math inline">\(r = \operatorname{Var}(\tau)/\langle\tau\rangle^2\)</span>, and show how it depends on substrate concentration.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-CornishBowden2012" class="csl-entry" role="listitem">
+Cornish-Bowden, Athel. 2012. <em>Fundamentals of Enzyme Kinetics</em>. 4th ed. Wiley-Blackwell.
+</div>
+<div id="ref-Fersht1999" class="csl-entry" role="listitem">
+Fersht, Alan. 1999. <em>Structure and Mechanism in Protein Science</em>. W. H. Freeman.
+</div>
+<div id="ref-Hill1977" class="csl-entry" role="listitem">
+Hill, Terrell L. 1977. <em>Free Energy Transduction in Biology</em>. Academic Press.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/19-stochastic-thermodynamics.html" class="pagination-link" aria-label="Stochastic thermodynamics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/21-gene-expression.html" class="pagination-link" aria-label="Gene expression and its regulation">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/20-enzymes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

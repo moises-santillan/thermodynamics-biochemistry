@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Nonequilibrium steady states – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/15-markov-processes.html" rel="next">
+<link href="../chapters/13-linear-irreversible-thermodynamics.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-chemical-kinetics.html">Kinetics and irreversible thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/14-nonequilibrium-steady-states.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#closed-versus-open-systems-a-linear-pathway" id="toc-closed-versus-open-systems-a-linear-pathway" class="nav-link active" data-scroll-target="#closed-versus-open-systems-a-linear-pathway"><span class="header-section-number">14.1</span> Closed versus open systems: a linear pathway</a>
+  <ul class="collapse">
+  <li><a href="#closed-system-equilibrium" id="toc-closed-system-equilibrium" class="nav-link" data-scroll-target="#closed-system-equilibrium"><span class="header-section-number">14.1.1</span> Closed system: equilibrium</a></li>
+  <li><a href="#open-system-chemostatted-boundaries" id="toc-open-system-chemostatted-boundaries" class="nav-link" data-scroll-target="#open-system-chemostatted-boundaries"><span class="header-section-number">14.1.2</span> Open system: chemostatted boundaries</a></li>
+  <li><a href="#free-energy-balance" id="toc-free-energy-balance" class="nav-link" data-scroll-target="#free-energy-balance"><span class="header-section-number">14.1.3</span> Free-energy balance</a></li>
+  <li><a href="#where-the-kinetics-enters" id="toc-where-the-kinetics-enters" class="nav-link" data-scroll-target="#where-the-kinetics-enters"><span class="header-section-number">14.1.4</span> Where the kinetics enters</a></li>
+  </ul></li>
+  <li><a href="#network-thermodynamics" id="toc-network-thermodynamics" class="nav-link" data-scroll-target="#network-thermodynamics"><span class="header-section-number">14.2</span> Network thermodynamics</a>
+  <ul class="collapse">
+  <li><a href="#entropy-production-in-the-steady-state" id="toc-entropy-production-in-the-steady-state" class="nav-link" data-scroll-target="#entropy-production-in-the-steady-state"><span class="header-section-number">14.2.1</span> Entropy production in the steady state</a></li>
+  <li><a href="#cycle-decomposition" id="toc-cycle-decomposition" class="nav-link" data-scroll-target="#cycle-decomposition"><span class="header-section-number">14.2.2</span> Cycle decomposition</a></li>
+  <li><a href="#steady-states-via-the-matrix-tree-theorem" id="toc-steady-states-via-the-matrix-tree-theorem" class="nav-link" data-scroll-target="#steady-states-via-the-matrix-tree-theorem"><span class="header-section-number">14.2.3</span> Steady states via the matrix-tree theorem</a></li>
+  </ul></li>
+  <li><a href="#sec-network-thermo" id="toc-sec-network-thermo" class="nav-link" data-scroll-target="#sec-network-thermo"><span class="header-section-number">14.3</span> Thermodynamic constraints on metabolic networks</a>
+  <ul class="collapse">
+  <li><a href="#flux-balance-analysis" id="toc-flux-balance-analysis" class="nav-link" data-scroll-target="#flux-balance-analysis"><span class="header-section-number">14.3.1</span> Flux balance analysis</a></li>
+  <li><a href="#the-loop-law" id="toc-the-loop-law" class="nav-link" data-scroll-target="#the-loop-law"><span class="header-section-number">14.3.2</span> The loop law</a></li>
+  <li><a href="#thermodynamics-based-flux-analysis" id="toc-thermodynamics-based-flux-analysis" class="nav-link" data-scroll-target="#thermodynamics-based-flux-analysis"><span class="header-section-number">14.3.3</span> Thermodynamics-based flux analysis</a></li>
+  <li><a href="#driving-force-and-enzyme-cost-the-maxmin-driving-force" id="toc-driving-force-and-enzyme-cost-the-maxmin-driving-force" class="nav-link" data-scroll-target="#driving-force-and-enzyme-cost-the-maxmin-driving-force"><span class="header-section-number">14.3.4</span> Driving force and enzyme cost: the max–min driving force</a></li>
+  </ul></li>
+  <li><a href="#what-dissipation-buys" id="toc-what-dissipation-buys" class="nav-link" data-scroll-target="#what-dissipation-buys"><span class="header-section-number">14.4</span> What dissipation buys</a>
+  <ul class="collapse">
+  <li><a href="#phosphorylationdephosphorylation-cycles" id="toc-phosphorylationdephosphorylation-cycles" class="nav-link" data-scroll-target="#phosphorylationdephosphorylation-cycles"><span class="header-section-number">14.4.1</span> Phosphorylation–dephosphorylation cycles</a></li>
+  <li><a href="#kinetic-proofreading" id="toc-kinetic-proofreading" class="nav-link" data-scroll-target="#kinetic-proofreading"><span class="header-section-number">14.4.2</span> Kinetic proofreading</a></li>
+  <li><a href="#dynamical-complexity" id="toc-dynamical-complexity" class="nav-link" data-scroll-target="#dynamical-complexity"><span class="header-section-number">14.4.3</span> Dynamical complexity</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">14.5</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">14.6</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">14.7</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">14.7.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/14-nonequilibrium-steady-states.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-chemical-kinetics.html">Kinetics and irreversible thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/14-nonequilibrium-steady-states.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ness" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>distinguish equilibrium from nonequilibrium steady states in open systems;</li>
+<li>compute steady states of Markov networks with the matrix-tree theorem and decompose fluxes into cycles;</li>
+<li>apply the loop law and thermodynamic constraints to metabolic networks;</li>
+<li>compute the max–min driving force of a pathway;</li>
+<li>explain why sustained oscillations, switches and proofreading require dissipation.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>A living cell is roughly stationary: its composition, volume and membrane potential stay nearly constant over its lifetime. It is nevertheless as far from equilibrium as a chemical system can be. Its ATP/ADP ratio is displaced by eight or nine orders of magnitude, its ion gradients store tens of kJ mol<span class="math inline">\(^{-1}\)</span>, and it dissipates free energy continuously. Stationarity without equilibrium is the defining feature of a <strong>nonequilibrium steady state (NESS)</strong>. This chapter develops the thermodynamics of NESS for chemical networks, building on <span class="citation" data-cites="Santillan2014">Santillán (<a href="../references.html#ref-Santillan2014" role="doc-biblioref">2014</a>)</span> (Chapters 4–5), <span class="citation" data-cites="Hill1977">Hill (<a href="../references.html#ref-Hill1977" role="doc-biblioref">1977</a>)</span>, <span class="citation" data-cites="Schnakenberg1976">Schnakenberg (<a href="../references.html#ref-Schnakenberg1976" role="doc-biblioref">1976</a>)</span> and <span class="citation" data-cites="BeardQian2008">Beard and Qian (<a href="../references.html#ref-BeardQian2008" role="doc-biblioref">2008</a>)</span>. We show how to recognize a NESS, how to compute its dissipation, and what it buys: properties that are impossible at equilibrium.</p>
+<section id="closed-versus-open-systems-a-linear-pathway" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="closed-versus-open-systems-a-linear-pathway"><span class="header-section-number">14.1</span> Closed versus open systems: a linear pathway</h2>
+<p>Consider the shortest pathway that can carry a flux: a substrate <span class="math inline">\(S\)</span> converted into a metabolite <span class="math inline">\(M\)</span>, which is converted into a waste product <span class="math inline">\(W\)</span>, <span class="math display">\[
+S\ \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}\ M\ \underset{k_{-2}}{\overset{k_2}{\rightleftharpoons}}\ W .
+\]</span> All steps are first order and each obeys local detailed balance (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>): <span id="eq-ness-db"><span class="math display">\[
+\frac{k_1}{k_{-1}} = e^{-(\mu_M^\circ-\mu_S^\circ)/RT},\qquad \frac{k_2}{k_{-2}} = e^{-(\mu_W^\circ-\mu_M^\circ)/RT}.
+\tag{14.1}\]</span></span> The same rate constants can describe two physically different situations, depending only on what the environment does with <span class="math inline">\(S\)</span> and <span class="math inline">\(W\)</span>.</p>
+<section id="closed-system-equilibrium" class="level3" data-number="14.1.1">
+<h3 data-number="14.1.1" class="anchored" data-anchor-id="closed-system-equilibrium"><span class="header-section-number">14.1.1</span> Closed system: equilibrium</h3>
+<p>If nothing enters or leaves, <span class="math inline">\(c_S + c_M + c_W\)</span> is conserved. The steady state of the linear rate equations is unique, and in it each step is separately balanced: <span class="math inline">\(k_1\bar c_S = k_{-1}\bar c_M\)</span> and <span class="math inline">\(k_2\bar c_M = k_{-2}\bar c_W\)</span>. (A two-step chain has no cycles, so a zero net flux through the whole chain forces a zero flux through each step.) Taking logarithms and using <a href="#eq-ness-db" class="quarto-xref">Equation&nbsp;<span>14.1</span></a>, the three chemical potentials coincide, <span class="math inline">\(\mu_S = \mu_M = \mu_W\)</span>. The populations are Boltzmann-distributed over the three basins, <span class="math inline">\(\bar c_i\propto e^{-\mu_i^\circ/RT}\)</span>, the Gibbs energy is at its minimum, and nothing is dissipated.</p>
+</section>
+<section id="open-system-chemostatted-boundaries" class="level3" data-number="14.1.2">
+<h3 data-number="14.1.2" class="anchored" data-anchor-id="open-system-chemostatted-boundaries"><span class="header-section-number">14.1.2</span> Open system: chemostatted boundaries</h3>
+<p>Now let the environment hold <span class="math inline">\(c_S\)</span> and <span class="math inline">\(c_W\)</span> fixed: <span class="math inline">\(S\)</span> is replenished as fast as it is used, and <span class="math inline">\(W\)</span> is removed as fast as it is formed. Only <span class="math inline">\(c_M\)</span> is free: <span class="math display">\[
+\frac{\mathrm dc_M}{\mathrm dt} = \underbrace{k_1c_S + k_{-2}c_W}_{\text{influx } \lambda} - \underbrace{(k_{-1}+k_2)}_{\gamma}\,c_M ,
+\]</span> the deterministic counterpart of the birth–death process of <a href="16-chemical-master-equation.html" class="quarto-xref"><span>Chapter 16</span></a>. The steady state <span class="math inline">\(\bar c_M = \lambda/\gamma\)</span> is unique and globally stable, but it is no longer an equilibrium.</p>
+<p>A convenient way to find the flux is to treat the pathway as two conductors in series. Write each step’s net flux in the flux–force form of <a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>, <span class="math inline">\(J_i = J_i^-\,(e^{\mathcal A_i/RT}-1)\)</span>, and note that near equilibrium <span class="math inline">\(J_i\approx (J_i^-/RT)\mathcal A_i\)</span>. The affinities add, <span class="math inline">\(\mathcal A_1 + \mathcal A_2 = \mu_S - \mu_W \equiv \Delta\mu\)</span>, while in the steady state the fluxes are equal, <span class="math inline">\(J_1 = J_2 = J\)</span>. Exactly as for resistors in series, the overall “resistance” is the sum of the step resistances. Solving the two balance equations exactly (rather than in the linear approximation) gives <span id="eq-ness-flux"><span class="math display">\[
+J = \frac{k_1k_2\,c_S - k_{-1}k_{-2}\,c_W}{k_{-1}+k_2}
+  = \frac{k_{-1}k_{-2}c_W}{k_{-1}+k_2}\left(e^{\Delta\mu/RT}-1\right),
+\tag{14.2}\]</span></span> where the second form follows from <a href="#eq-ness-db" class="quarto-xref">Equation&nbsp;<span>14.1</span></a>, because <span class="math inline">\(k_1k_2c_S/(k_{-1}k_{-2}c_W) = e^{\Delta\mu/RT}\)</span>. The ratio of forward to backward one-way flux through the whole pathway is <span class="math inline">\(e^{\Delta\mu/RT}\)</span>, irrespective of the kinetic details. The kinetics only decides <em>how large</em> the flux is for a given drive.</p>
+<p>In the steady state, <span class="math inline">\(\mu_M\)</span> settles strictly between <span class="math inline">\(\mu_S\)</span> and <span class="math inline">\(\mu_W\)</span>, at the level that makes the two step fluxes equal. If the first step is fast and the second slow, <span class="math inline">\(\mu_M\)</span> sits close to <span class="math inline">\(\mu_S\)</span> and almost all of the drop <span class="math inline">\(\Delta\mu\)</span> occurs across the slow step, as in a series circuit where the voltage drops across the largest resistor.</p>
+</section>
+<section id="free-energy-balance" class="level3" data-number="14.1.3">
+<h3 data-number="14.1.3" class="anchored" data-anchor-id="free-energy-balance"><span class="header-section-number">14.1.3</span> Free-energy balance</h3>
+<p>The internal state is constant, but free energy passes through the system. Each mole that enters as <span class="math inline">\(S\)</span> and leaves as <span class="math inline">\(W\)</span> brings in <span class="math inline">\(\Delta\mu\)</span>, and the second law requires that it be dissipated: <span id="eq-ness-dissipation"><span class="math display">\[
+\dot Q = T\sigma = J\,\Delta\mu = J(\mu_S-\mu_M) + J(\mu_M-\mu_W)\ \ge0 .
+\tag{14.3}\]</span></span> The dissipation is apportioned among the steps according to their affinities, so the slow (rate-limiting) step is also where most of the free energy is lost. This is why the rate-limiting steps of metabolic pathways are, as a rule, the steps far from equilibrium, and why they are the natural sites of regulation (<a href="#sec-network-thermo" class="quarto-xref"><span>Section 14.3</span></a>).</p>
+<p>Three features distinguish this steady state from the equilibrium of the closed system, and all three are faces of the same second-law statement: matter flows through the system at a constant rate; the chemical potentials of source, intermediate and sink differ; and the reservoirs continuously supply free energy that the system turns into heat. A cell’s homeostasis is of this kind: a constant composition maintained by flows, not the constancy of equilibrium.</p>
+<div id="fig-ch14-closed-open" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-closed-open-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch14-closed-open.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-closed-open-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: Chemical potentials along the pathway <span class="math inline">\(S\rightleftharpoons M\rightleftharpoons W\)</span>. Left, closed system: the three potentials are equal and no net flux flows. Right, source and sink held by reservoirs: <span class="math inline">\(\mu_M\)</span> settles between <span class="math inline">\(\mu_S\)</span> and <span class="math inline">\(\mu_W\)</span>, a steady flux runs downhill, and free energy is dissipated at the rate <span class="math inline">\(J\,\Delta\mu\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="where-the-kinetics-enters" class="level3" data-number="14.1.4">
+<h3 data-number="14.1.4" class="anchored" data-anchor-id="where-the-kinetics-enters"><span class="header-section-number">14.1.4</span> Where the kinetics enters</h3>
+<p><a href="#eq-ness-flux" class="quarto-xref">Equation&nbsp;<span>14.2</span></a> shows that an enzyme can change the magnitude of <span class="math inline">\(J\)</span> but never its sign, which is fixed by <span class="math inline">\(\Delta\mu\)</span>. In the landscape language of <a href="07-macromolecules.html#sec-landscape" class="quarto-xref"><span>Section 7.3</span></a>, the two step barriers act like valves. If the barrier of the second step is lowered relative to the first, the prefactor of <a href="#eq-ness-flux" class="quarto-xref">Equation&nbsp;<span>14.2</span></a> approaches the conductance of the first step alone, and the pathway is limited by entry; if it is raised, the pathway becomes limited by exit, and the flux vanishes as the second barrier becomes insurmountable. Catalysis acts on these barriers, never on the driving force.</p>
+</section>
+</section>
+<section id="network-thermodynamics" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="network-thermodynamics"><span class="header-section-number">14.2</span> Network thermodynamics</h2>
+<p>For a general reaction network with stoichiometric matrix <span class="math inline">\(\mathsf S\)</span>, some species (“chemostatted”) have concentrations held fixed by the environment and the rest are internal. Let <span class="math inline">\(\mathbf v\)</span> be the vector of net reaction rates. At steady state the internal species satisfy <span class="math inline">\(\mathsf S_{\mathrm{int}}\mathbf v = 0\)</span>.</p>
+<section id="entropy-production-in-the-steady-state" class="level3" data-number="14.2.1">
+<h3 data-number="14.2.1" class="anchored" data-anchor-id="entropy-production-in-the-steady-state"><span class="header-section-number">14.2.1</span> Entropy production in the steady state</h3>
+<p>The rate of free-energy dissipation is the sum over reactions of flux times affinity, <span id="eq-network-dissipation"><span class="math display">\[
+T\dot S_{\mathrm{i}} = V\sum_\rho v_\rho\mathcal A_\rho = V\,RT\sum_\rho(v_\rho^+ - v_\rho^-)\ln\frac{v_\rho^+}{v_\rho^-}\ge0 .
+\tag{14.4}\]</span></span> Each term is non-negative separately, a stronger statement than the second law, which requires only the sum to be.</p>
+</section>
+<section id="cycle-decomposition" class="level3" data-number="14.2.2">
+<h3 data-number="14.2.2" class="anchored" data-anchor-id="cycle-decomposition"><span class="header-section-number">14.2.2</span> Cycle decomposition</h3>
+<p>Steady-state flux vectors satisfying <span class="math inline">\(\mathsf S_{\mathrm{int}}\mathbf v = 0\)</span> can be decomposed into <strong>cycles</strong>, closed loops of reactions that leave all internal species unchanged: <span class="math display">\[
+\mathbf v = \sum_CJ_C\,\mathbf u_C .
+\]</span> Substituting into <a href="#eq-network-dissipation" class="quarto-xref">Equation&nbsp;<span>14.4</span></a>, <span id="eq-cycle-dissipation"><span class="math display">\[
+T\dot S_{\mathrm{i}} = V\sum_CJ_C\mathcal A_C,\qquad \mathcal A_C = \sum_\rho u_{C\rho}\mathcal A_\rho .
+\tag{14.5}\]</span></span> This result is due to Hill <span class="citation" data-cites="Hill1977">(<a href="../references.html#ref-Hill1977" role="doc-biblioref">Hill 1977</a>)</span> and Schnakenberg <span class="citation" data-cites="Schnakenberg1976">(<a href="../references.html#ref-Schnakenberg1976" role="doc-biblioref">Schnakenberg 1976</a>)</span>.</p>
+<p><strong>Cycle affinities depend only on the chemostats.</strong> Write <span class="math inline">\(\mathcal A_\rho = -\sum_iS_{i\rho}\mu_i\)</span> and split the species into internal and chemostatted ones, <span class="math inline">\(\mathsf S = \binom{\mathsf S_{\mathrm{int}}}{\mathsf S_{\mathrm{ext}}}\)</span>. Then <span class="math display">\[
+\mathcal A_C = -\sum_i\mu_i\left(\mathsf S\mathbf u_C\right)_i = -\sum_{i\in\mathrm{ext}}\mu_i\left(\mathsf S_{\mathrm{ext}}\mathbf u_C\right)_i ,
+\]</span> because <span class="math inline">\(\mathsf S_{\mathrm{int}}\mathbf u_C = 0\)</span> by definition of a cycle. The chemical potentials of internal species, which depend on the unknown steady-state concentrations, drop out. The cycle affinity is the free energy of the net conversion of chemostatted species that one turn of the cycle accomplishes: for a cycle that hydrolyses one ATP, <span class="math inline">\(\mathcal A_C = \mu_{\mathrm{ATP}} - \mu_{\mathrm{ADP}} - \mu_{\mathrm{P_i}}\)</span>.</p>
+<p><strong>Expression in terms of rate constants.</strong> For mass-action kinetics, each <span class="math inline">\(\mathcal A_\rho = RT\ln(v_\rho^+/v_\rho^-)\)</span> (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>). Write each one-way rate as a pseudo-first-order rate constant <span class="math inline">\(\kappa_\rho^\pm\)</span>, which absorbs the fixed chemostat concentrations, times the concentration of the internal species consumed. Around a cycle every internal concentration appears once in a numerator and once in a denominator and cancels, leaving <span id="eq-cycle-affinity"><span class="math display">\[
+\mathcal A_C = RT\ln\frac{\prod_{\rho\in C}\kappa_\rho^+}{\prod_{\rho\in C}\kappa_\rho^-}.
+\tag{14.6}\]</span></span> Two kinds of cycles exist:</p>
+<ul>
+<li><strong>Internal cycles</strong> involve no chemostatted species. Their affinity is fixed by rate constants alone and must vanish by the Wegscheider condition <a href="12-chemical-kinetics.html#eq-wegscheider" class="quarto-xref">Equation&nbsp;<span>12.8</span></a>: no free lunch.</li>
+<li><strong>Driven cycles</strong> convert chemostatted species, for example ATP <span class="math inline">\(\to\)</span> ADP + P<span class="math inline">\(_{\mathrm{i}}\)</span>. Their affinity equals the free energy of the overall conversion, for instance <span class="math inline">\(\Delta G_{\mathrm{ATP}}\)</span>. Mass action combined with fixed, non-equilibrium chemostat concentrations makes the products of effective rate constants around the cycle <strong>violate</strong> the Wegscheider condition by exactly the factor <span class="math inline">\(e^{\mathcal A_C/RT}\)</span>.</li>
+</ul>
+<p>This gives an operational criterion: <strong>a reaction network modelled with pseudo-first-order rate constants describes an equilibrium system if and only if every cycle satisfies the Wegscheider condition.</strong> Kinetic models in systems biology that close a cycle with “irreversible” steps have, implicitly, an infinite cycle affinity. The model is fine kinetically, but its thermodynamic accounting is lost.</p>
+<div id="fig-ch14-flux-affinity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-flux-affinity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch14-flux-affinity.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-flux-affinity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: Cycle flux as a function of cycle affinity for a model in which the drive is split symmetrically between forward and backward rates. The flux has the sign of the affinity and is linear in it only near equilibrium; the kinetic factor (here two values of the spanning-tree sum <span class="math inline">\(\Sigma\)</span>) sets its magnitude.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="steady-states-via-the-matrix-tree-theorem" class="level3" data-number="14.2.3">
+<h3 data-number="14.2.3" class="anchored" data-anchor-id="steady-states-via-the-matrix-tree-theorem"><span class="header-section-number">14.2.3</span> Steady states via the matrix-tree theorem</h3>
+<p>For a single enzyme or molecular machine cycling through discrete states (the setting of Hill’s <em>Free Energy Transduction</em>), stationary state probabilities can be written exactly using the matrix-tree theorem (<a href="../appendices/B-mathematical-tools.html" class="quarto-xref"><span>Appendix B</span></a>). This gives analytical expressions for cycle fluxes in terms of all rate constants. For a single cycle of <span class="math inline">\(n\)</span> states, the net cycle flux is <span class="math display">\[
+J_C = \frac{\prod_{\rho}\kappa_\rho^+ - \prod_\rho\kappa_\rho^-}{\Sigma},
+\]</span> where <span class="math inline">\(\Sigma\)</span> is the sum over all spanning trees (a positive polynomial in the rate constants). The numerator is <span class="math inline">\(\prod_\rho\kappa_\rho^-\left(e^{\mathcal A_C/RT}-1\right)\)</span>, so the cycle turns forward if and only if its affinity is positive.</p>
+<p><strong>Worked case: a three-state cycle.</strong> Let a machine cycle through states <span class="math inline">\(1\to2\to3\to1\)</span> with forward rates <span class="math inline">\(k_{12},k_{23},k_{31}\)</span> and backward rates <span class="math inline">\(k_{21},k_{32},k_{13}\)</span>. The state graph is a triangle, and each state has three spanning trees directed toward it (delete one of the three edges and orient the rest toward the root). The matrix-tree theorem gives <span class="math display">\[
+P_1\propto k_{21}k_{31} + k_{23}k_{31} + k_{32}k_{21},\quad
+P_2\propto k_{12}k_{32} + k_{31}k_{12} + k_{13}k_{32},\quad
+P_3\propto k_{13}k_{23} + k_{12}k_{23} + k_{21}k_{13},
+\]</span> with normalization <span class="math inline">\(\Sigma\)</span> equal to the sum of all nine products. That these are stationary can be checked directly: substituting into <span class="math inline">\(\dot P_1 = k_{21}P_2 + k_{31}P_3 - (k_{12}+k_{13})P_1\)</span>, all terms cancel in pairs. The net flux along any edge equals the cycle flux: <span class="math display">\[
+J_C = k_{12}P_1 - k_{21}P_2 = \frac{k_{12}k_{23}k_{31} - k_{21}k_{32}k_{13}}{\Sigma}.
+\]</span> It vanishes if and only if the Wegscheider condition holds, and its sign is that of <span class="math inline">\(\mathcal A_C = RT\ln(k_{12}k_{23}k_{31}/k_{21}k_{32}k_{13})\)</span>. The dissipation rate per machine is <span class="math inline">\(J_C\mathcal A_C\ge0\)</span>. For larger networks with several cycles, each spanning tree plus one extra edge defines a fundamental cycle, and the steady-state probability currents decompose into fundamental-cycle currents <span class="citation" data-cites="Schnakenberg1976">(<a href="../references.html#ref-Schnakenberg1976" role="doc-biblioref">Schnakenberg 1976</a>)</span>. That is the precise content of <a href="#eq-cycle-dissipation" class="quarto-xref">Equation&nbsp;<span>14.5</span></a>.</p>
+<div id="fig-ch14-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch14-cycle.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: A three-state cycle. Forward transitions (blue) have rates <span class="math inline">\(k_{12},k_{23},k_{31}\)</span>; backward transitions (grey, straight) have rates <span class="math inline">\(k_{21},k_{32},k_{13}\)</span>. The cycle affinity is the logarithm of the ratio of the rate products around the cycle. It vanishes (Wegscheider condition) if and only if the stationary state is an equilibrium.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-network-thermo" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-network-thermo"><span class="header-section-number">14.3</span> Thermodynamic constraints on metabolic networks</h2>
+<p>Genome-scale metabolic models contain thousands of reactions. Their kinetic parameters are mostly unknown, but their stoichiometry and, to a good approximation, their standard Gibbs energies are known. This section shows how far stoichiometry and thermodynamics alone constrain the fluxes and concentrations of a network.</p>
+<section id="flux-balance-analysis" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="flux-balance-analysis"><span class="header-section-number">14.3.1</span> Flux balance analysis</h3>
+<p>At steady state the internal metabolites satisfy <span class="math inline">\(\mathsf S_{\mathrm{int}}\mathbf v = 0\)</span>. Together with bounds on individual fluxes (enzyme capacities, measured uptake rates, irreversibility assignments), this defines a convex polytope of admissible flux vectors. <strong>Flux balance analysis (FBA)</strong> selects a point in it by optimizing a biologically motivated linear objective, typically the rate of biomass production: <span id="eq-fba"><span class="math display">\[
+\max_{\mathbf v}\ \mathbf w^{\mathsf{T}}\mathbf v\qquad\text{subject to}\qquad\mathsf S_{\mathrm{int}}\mathbf v = 0,\qquad\mathbf l\le\mathbf v\le\mathbf u .
+\tag{14.7}\]</span></span> This is a linear program, solvable for networks of any size. FBA predicts growth rates and gene-knockout phenotypes remarkably well for microorganisms. It contains no thermodynamics, however, and its solutions can violate the second law in two ways.</p>
+</section>
+<section id="the-loop-law" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="the-loop-law"><span class="header-section-number">14.3.2</span> The loop law</h3>
+<p>Consider an internal cycle <span class="math inline">\(\mathbf u_C\)</span>, a set of reactions whose net effect leaves every metabolite unchanged. Adding any multiple of <span class="math inline">\(\mathbf u_C\)</span> to a flux vector preserves <span class="math inline">\(\mathsf S_{\mathrm{int}}\mathbf v = 0\)</span>, so FBA solutions can contain arbitrary flux around such cycles. We showed earlier in this chapter that the affinity of an internal cycle is identically zero: <span class="math inline">\(\mathcal A_C = \sum_\rho u_{C\rho}\mathcal A_\rho = 0\)</span> for any concentrations. The second law, applied reaction by reaction, requires <span class="math inline">\(v_\rho\mathcal A_\rho&gt;0\)</span> for every reaction that carries net flux (<a href="#eq-network-dissipation" class="quarto-xref">Equation&nbsp;<span>14.4</span></a>). If all reactions of a cycle carried flux in the direction of <span class="math inline">\(\mathbf u_C\)</span>, their affinities would all be positive and their sum could not vanish, a contradiction. Hence:</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Loop law
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A steady-state flux vector is thermodynamically feasible only if it contains no internal cycle all of whose active reactions run in the direction of the cycle. Equivalently <span class="citation" data-cites="Beard2002">(<a href="../references.html#ref-Beard2002" role="doc-biblioref">Beard et al. 2002</a>)</span>, there must exist chemical potentials <span class="math inline">\(\boldsymbol\mu\)</span> such that <span class="math inline">\(\mathcal A_\rho = -\sum_iS_{i\rho}\mu_i\)</span> has the same sign as <span class="math inline">\(v_\rho\)</span> for every reaction with <span class="math inline">\(v_\rho\ne0\)</span>.</p>
+</div>
+</div>
+<p>“Loopless” FBA enforces this condition; without it, predicted fluxes through parallel isozymes or transport cycles can be unbounded and meaningless.</p>
+</section>
+<section id="thermodynamics-based-flux-analysis" class="level3" data-number="14.3.3">
+<h3 data-number="14.3.3" class="anchored" data-anchor-id="thermodynamics-based-flux-analysis"><span class="header-section-number">14.3.3</span> Thermodynamics-based flux analysis</h3>
+<p>Standard transformed Gibbs energies (<a href="08-chemical-equilibrium.html#sec-biochem-standard" class="quarto-xref"><span>Section 8.7</span></a>) add quantitative information. For each reaction, <span class="math display">\[
+\Delta_{\mathrm{r}}G'_\rho = \Delta_{\mathrm{r}}G'^\circ_\rho + RT\sum_iS_{i\rho}\ln\frac{c_i}{c^\circ},
+\]</span> which is linear in the log-concentrations <span class="math inline">\(\ln c_i\)</span>. Physiological concentrations lie roughly between 1 μM and 10–20 mM. Imposing <span class="math display">\[
+v_\rho\,\Delta_{\mathrm{r}}G'_\rho&lt;0\quad(\text{if }v_\rho\ne0),\qquad \ln c_{\mathrm{min}}\le\ln c_i\le\ln c_{\mathrm{max}},
+\]</span> couples fluxes to concentrations <span class="citation" data-cites="Henry2007">(<a href="../references.html#ref-Henry2007" role="doc-biblioref">Henry et al. 2007</a>)</span>. The sign condition requires binary variables (each reaction is either forward or backward), turning the problem into a mixed-integer linear program. Its solutions exclude thermodynamically impossible flux directions and give, for every metabolite, the range of concentrations compatible with the observed fluxes. Reactions whose <span class="math inline">\(\Delta_{\mathrm{r}}G'\)</span> is negative for <em>all</em> feasible concentrations are thermodynamically irreversible in vivo. These are the candidates for regulated steps.</p>
+</section>
+<section id="driving-force-and-enzyme-cost-the-maxmin-driving-force" class="level3" data-number="14.3.4">
+<h3 data-number="14.3.4" class="anchored" data-anchor-id="driving-force-and-enzyme-cost-the-maxmin-driving-force"><span class="header-section-number">14.3.4</span> Driving force and enzyme cost: the max–min driving force</h3>
+<p>A reaction close to equilibrium needs much more enzyme to carry a given net flux, because its net rate is only a fraction <span class="math inline">\(1-e^{-\mathcal A/RT}\)</span> of its forward rate (<a href="20-enzymes.html#eq-enzyme-flux-force" class="quarto-xref">Equation&nbsp;<span>20.4</span></a>). A pathway is therefore “kinetically efficient” if <em>every</em> step has a comfortable driving force. This motivates the <strong>max–min driving force</strong> (MDF) <span class="citation" data-cites="Noor2014">(<a href="../references.html#ref-Noor2014" role="doc-biblioref">Noor et al. 2014</a>)</span>: choose metabolite concentrations within physiological bounds to maximize the smallest affinity in the pathway, <span class="math display">\[
+B^* = \max_{\ln\mathbf c}\ \min_\rho\ \mathcal A_\rho(\ln\mathbf c),\qquad \mathcal A_\rho = -\Delta_{\mathrm{r}}G'_\rho ,
+\]</span> which, introducing an auxiliary variable <span class="math inline">\(B\)</span> with <span class="math inline">\(\mathcal A_\rho\ge B\)</span> for all <span class="math inline">\(\rho\)</span>, is a linear program in <span class="math inline">\((\ln\mathbf c, B)\)</span>.</p>
+<p><strong>Worked case: a linear pathway.</strong> Consider <span class="math inline">\(X_0\to X_1\to\dots\to X_n\)</span> with <span class="math inline">\(c_0\)</span> and <span class="math inline">\(c_n\)</span> fixed and unbounded intermediates. The affinities sum to a constant, <span class="math display">\[
+\sum_{\rho=1}^n\mathcal A_\rho = -\sum_\rho\Delta_{\mathrm{r}}G'^\circ_\rho - RT\ln\frac{c_n}{c_0}\equiv\mathcal A_{\mathrm{tot}},
+\]</span> because each intermediate concentration appears once with each sign and cancels. The minimum of <span class="math inline">\(n\)</span> numbers with a fixed sum is at most their average, <span class="math inline">\(\min_\rho\mathcal A_\rho\le\mathcal A_{\mathrm{tot}}/n\)</span>, with equality only if all are equal. Equality is achievable: the <span class="math inline">\(n-1\)</span> intermediate concentrations are free, and they can be chosen to set <span class="math inline">\(n-1\)</span> affinities to <span class="math inline">\(\mathcal A_{\mathrm{tot}}/n\)</span>, the last then following from the sum. Hence <span class="math display">\[
+B^* = \frac{\mathcal A_{\mathrm{tot}}}{n}.
+\]</span> The optimum spreads the total driving force evenly. A pathway with a strongly endergonic step (<span class="math inline">\(\Delta_{\mathrm{r}}G'^\circ\gg0\)</span>) can still run, but only if the concentration bounds allow the substrate of that step to accumulate and its product to be depleted. When the bounds prevent it, that step becomes a thermodynamic bottleneck that no amount of enzyme can fully overcome. The aldolase and glyceraldehyde-3-phosphate dehydrogenase steps of glycolysis are known examples.</p>
+<div id="fig-ch14-mdf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-mdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch14-mdf.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-mdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: A toy four-step pathway with <span class="math inline">\(\Delta_{\mathrm{r}}G'^\circ = (+15, -10, +5, -30)\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> and both ends fixed at 1 mM. With all intermediates at 1 mM the first step runs uphill and cannot carry flux. Optimizing the intermediate concentrations within <span class="math inline">\([1\ \mu\text{M}, 10\ \text{mM}]\)</span> makes every step downhill. The best achievable minimum driving force is limited by the lower concentration bound on X<span class="math inline">\(_1\)</span>: step 1 is the thermodynamic bottleneck.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="what-dissipation-buys" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="what-dissipation-buys"><span class="header-section-number">14.4</span> What dissipation buys</h2>
+<p>At equilibrium, a system can do nothing interesting: no net fluxes, no memory, no persistent oscillations, and populations fixed by Boltzmann factors of free energies. Free-energy dissipation lifts these restrictions. Three biologically central examples:</p>
+<section id="phosphorylationdephosphorylation-cycles" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="phosphorylationdephosphorylation-cycles"><span class="header-section-number">14.4.1</span> Phosphorylation–dephosphorylation cycles</h3>
+<p>A protein <span class="math inline">\(E\)</span> is phosphorylated by a kinase using ATP and dephosphorylated by a phosphatase: <span class="math display">\[
+E + \mathrm{ATP}\xrightarrow{\text{kinase}}E\text{-}P + \mathrm{ADP},\qquad E\text{-}P + \mathrm H_2\mathrm O\xrightarrow{\text{phosphatase}}E + \mathrm P_{\mathrm{i}} .
+\]</span> Running once around the cycle hydrolyses one ATP; the cycle affinity is <span class="math inline">\(\Delta G_{\mathrm{ATP}}\approx50\)</span> kJ mol<span class="math inline">\(^{-1}\approx20RT\)</span> <span class="citation" data-cites="Qian2007">(<a href="../references.html#ref-Qian2007" role="doc-biblioref">Qian 2007</a>)</span>. If the cell’s ATP were at equilibrium with ADP and P<span class="math inline">\(_{\mathrm{i}}\)</span> (<span class="math inline">\(\mathcal A_C = 0\)</span>), the fraction of phosphorylated <span class="math inline">\(E\)</span> would be fixed by <span class="math inline">\(\mu^\circ_{E\text{-}P} - \mu^\circ_E\)</span> and the nucleotide concentrations, <em>independently of the enzymes</em>: kinases and phosphatases would be mere catalysts and could not regulate anything. Because <span class="math inline">\(\mathcal A_C\gg RT\)</span>, the phosphorylated fraction is set instead by the ratio of kinase to phosphatase activities, and can be switched on and off by signals acting on either enzyme. When both enzymes operate near saturation, the response is ultrasensitive (the Goldbeter–Koshland “zero-order” switch). The sharpness of this switch is bounded by the available free energy: it disappears as <span class="math inline">\(\mathcal A_C\to0\)</span>.</p>
+<div id="fig-ch14-phospho-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-phospho-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch14-phospho-cycle.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-phospho-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.5: A phosphorylation–dephosphorylation cycle. One turn hydrolyses one ATP. Because the cycle affinity is large, the phosphorylated fraction is set by the kinase and phosphatase activities rather than by equilibrium thermodynamics, which makes it regulatable.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="kinetic-proofreading" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="kinetic-proofreading"><span class="header-section-number">14.4.2</span> Kinetic proofreading</h3>
+<p>The ribosome must choose the correct aminoacyl-tRNA among many similar ones. If the cognate and a near-cognate tRNA differ in binding free energy by <span class="math inline">\(\Delta\Delta G\)</span>, an equilibrium discrimination step cannot do better than an error fraction <span class="math inline">\(f_0 = e^{-\Delta\Delta G/RT}\)</span>, typically <span class="math inline">\(10^{-2}\)</span>. Observed error rates are <span class="math inline">\(10^{-4}\)</span>. Hopfield <span class="citation" data-cites="Hopfield1974">(<a href="../references.html#ref-Hopfield1974" role="doc-biblioref">Hopfield 1974</a>)</span> showed that inserting an irreversible, energy-consuming step (GTP hydrolysis) between initial binding and final incorporation gives the system a second chance to reject the wrong substrate. The error rate can then approach <span class="math inline">\(f_0^2\)</span>. The improvement is paid for in dissipation: the proofreading cycle must be driven with a cycle affinity large compared with <span class="math inline">\(RT\)</span>, and some correct substrates are discarded too. Accuracy beyond the equilibrium limit is impossible without free-energy consumption, which is a general theme of nonequilibrium biophysics.</p>
+</section>
+<section id="dynamical-complexity" class="level3" data-number="14.4.3">
+<h3 data-number="14.4.3" class="anchored" data-anchor-id="dynamical-complexity"><span class="header-section-number">14.4.3</span> Dynamical complexity</h3>
+<p>The Lyapunov property of <span class="math inline">\(G\)</span> (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>) excludes multistability, oscillations and spatial patterns in closed systems. In open systems with sufficiently large cycle affinities and nonlinear (cooperative or autocatalytic) kinetics, these all become possible: bistable switches in cell-fate decisions, glycolytic and circadian oscillations, Turing patterns in development. Prigogine called them <strong>dissipative structures</strong>, ordered states maintained by continuous entropy production. Free energy is the necessary condition for such behaviour; the network topology and nonlinearity supply the sufficient ones.</p>
+<section id="a-worked-oscillator-selkovs-model-of-glycolysis" class="level4" data-number="14.4.3.1">
+<h4 data-number="14.4.3.1" class="anchored" data-anchor-id="a-worked-oscillator-selkovs-model-of-glycolysis"><span class="header-section-number">14.4.3.1</span> A worked oscillator: Sel’kov’s model of glycolysis</h4>
+<p>Glycolysis in yeast extracts oscillates with a period of minutes, driven by the allosteric activation of phosphofructokinase (PFK) by its own product, ADP. Sel’kov’s minimal model captures this autocatalysis. In dimensionless form, with <span class="math inline">\(x\)</span> the concentration of ADP and <span class="math inline">\(y\)</span> that of fructose 6-phosphate (F6P), <span id="eq-selkov"><span class="math display">\[
+\dot x = -x + ay + x^2y,\qquad \dot y = b - ay - x^2y .
+\tag{14.8}\]</span></span> F6P is supplied at the constant rate <span class="math inline">\(b\)</span> (from glucose) and converted to ADP-producing flux by PFK, with a basal rate <span class="math inline">\(ay\)</span> and an autocatalytic rate <span class="math inline">\(x^2y\)</span>. ADP is removed linearly (recycled to ATP downstream).</p>
+<p><strong>Fixed point and stability.</strong> Setting both derivatives to zero gives <span class="math inline">\(x^* = b\)</span>, <span class="math inline">\(y^* = b/(a+b^2)\)</span>. The Jacobian at the fixed point is <span class="math display">\[
+\mathsf J = \begin{pmatrix}-1 + 2x^*y^* &amp; a + x^{*2}\\ -2x^*y^* &amp; -(a + x^{*2})\end{pmatrix},\qquad
+\det\mathsf J = a + b^2&gt;0,\qquad
+\operatorname{tr}\mathsf J = -\frac{b^4 + (2a-1)b^2 + a + a^2}{a+b^2}.
+\]</span> Since the determinant is positive, the fixed point is a node or focus. It is unstable when the trace is positive, and the stability changes through a <strong>Hopf bifurcation</strong> at <span class="math display">\[
+b^2 = \frac{1 - 2a\pm\sqrt{1-8a}}{2}.
+\]</span> Between the two Hopf values (for <span class="math inline">\(a&lt;1/8\)</span>), the fixed point is an unstable focus. Trajectories are confined to a bounded trapping region of the positive quadrant, so by the Poincaré–Bendixson theorem they converge to a <strong>limit cycle</strong>: sustained, self-generated oscillations whose amplitude and period are independent of initial conditions <span class="citation" data-cites="Strogatz1994">(<a href="../references.html#ref-Strogatz1994" role="doc-biblioref">Strogatz 1994</a>)</span>. For <span class="math inline">\(a = 0.08\)</span> and <span class="math inline">\(b = 0.6\)</span> the trace is positive and the system oscillates.</p>
+<p><strong>The thermodynamic content.</strong> Every reaction in <a href="#eq-selkov" class="quarto-xref">Equation&nbsp;<span>14.8</span></a> is written as irreversible, i.e.&nbsp;with infinite affinity; the model is driven, implicitly, by the free energy of glucose. If we made each step reversible with finite rate constants obeying detailed balance and closed the system, <span class="math inline">\(G\)</span> would be a Lyapunov function (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>) and oscillations would be impossible. Oscillations require a sufficiently large free-energy throughput. In stochastic versions of such models, with finite molecule numbers, the oscillations become noisy: their phase diffuses and the correlation between successive periods decays. The number of coherent oscillations is bounded by the free energy dissipated per period <span class="citation" data-cites="Cao2015">(<a href="../references.html#ref-Cao2015" role="doc-biblioref">Cao et al. 2015</a>)</span>, so precise biochemical clocks, like precise sensors and accurate copying, cost free energy. This connects the deterministic picture of dissipative structures to the stochastic thermodynamics of <a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>.</p>
+<div id="fig-ch14-selkov" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-selkov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch14-selkov.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-selkov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.6: Sel’kov’s glycolytic oscillator (<a href="#eq-selkov" class="quarto-xref">Equation&nbsp;<span>14.8</span></a>) with <span class="math inline">\(a = 0.08\)</span>, <span class="math inline">\(b = 0.6\)</span>. Left: phase plane with nullclines (grey), the unstable fixed point (red) and a trajectory converging to the limit cycle. Right: sustained oscillations of ADP and F6P.
+</figcaption>
+</figure>
+</div>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Where is the free energy dissipated?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Take the pathway <span class="math inline">\(S\rightleftharpoons M\rightleftharpoons W\)</span> with <span class="math inline">\(k_1 = 10\)</span>, <span class="math inline">\(k_{-1} = 1\)</span>, <span class="math inline">\(k_2 = 1\)</span> and <span class="math inline">\(k_{-2} = 0.1\)</span> (s<span class="math inline">\(^{-1}\)</span>), and clamp <span class="math inline">\(c_S = c_W = 1\)</span> (in units of <span class="math inline">\(c^\circ\)</span>).</p>
+<ul>
+<li>Intermediate: <span class="math inline">\(\bar c_M = (k_1c_S + k_{-2}c_W)/(k_{-1}+k_2) = 10.1/2 = 5.05\)</span>.</li>
+<li>Flux: <span class="math inline">\(J = k_1c_S - k_{-1}\bar c_M = 4.95\)</span> s<span class="math inline">\(^{-1}\)</span>.</li>
+<li>Step affinities: <span class="math inline">\(\mathcal A_1/RT = \ln(k_1c_S/k_{-1}\bar c_M) = 0.68\)</span> and <span class="math inline">\(\mathcal A_2/RT = \ln(k_2\bar c_M/k_{-2}c_W) = 3.92\)</span>. Their sum, 4.61, equals <span class="math inline">\(\ln(k_1k_2c_S/k_{-1}k_{-2}c_W) = \ln100\)</span>, as it must.</li>
+</ul>
+<p>So 85 % of the free energy is dissipated in the second step, the slower one, and <span class="math inline">\(\mu_M\)</span> sits close to <span class="math inline">\(\mu_S\)</span>. Speeding up step 2 tenfold would increase <span class="math inline">\(J\)</span>, while speeding up step 1 would barely change it: the slow, far-from-equilibrium step controls the flux (compare the metabolic control analysis of <a href="20-enzymes.html" class="quarto-xref"><span>Chapter 20</span></a>).</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+</section>
+</section>
+<section id="summary" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">14.5</span> Summary</h2>
+<ul>
+<li>A NESS has constant concentrations but nonzero fluxes, unequal chemical potentials, and continuous free-energy dissipation balanced by input from reservoirs.</li>
+<li>For a pathway between clamped source and sink, the forward/backward flux ratio is <span class="math inline">\(e^{\Delta\mu/RT}\)</span> whatever the kinetics, and the dissipation <span class="math inline">\(J\Delta\mu\)</span> concentrates in the slowest step.</li>
+<li>In networks, entropy production decomposes over cycles: <span class="math inline">\(T\dot S_{\mathrm{i}} = V\sum_CJ_C\mathcal A_C\)</span>. Internal cycles have zero affinity; driven cycles have affinities set by the chemostats.</li>
+<li>A kinetic model is at equilibrium iff all cycles satisfy Wegscheider’s condition.</li>
+<li>Dissipation enables regulation by covalent modification, error correction beyond the equilibrium limit, and complex dynamics such as the limit-cycle oscillations of Sel’kov’s glycolysis model.</li>
+<li>Flux balance analysis constrains fluxes by stoichiometry; the loop law forbids flux around internal cycles; thermodynamics-based flux analysis and the max–min driving force use <span class="math inline">\(\Delta_{\mathrm{r}}G'^\circ\)</span> and concentration bounds to identify irreversible steps and thermodynamic bottlenecks.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">14.6</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Hill1977">Hill (<a href="../references.html#ref-Hill1977" role="doc-biblioref">1977</a>)</span>: cycle kinetics and free-energy transduction; the foundation of this chapter.</li>
+<li><span class="citation" data-cites="Schnakenberg1976">Schnakenberg (<a href="../references.html#ref-Schnakenberg1976" role="doc-biblioref">1976</a>)</span>: network theory of master equations and cycle decomposition.</li>
+<li><span class="citation" data-cites="Qian2007">Qian (<a href="../references.html#ref-Qian2007" role="doc-biblioref">2007</a>)</span>: open chemical systems and the energetics of cellular signalling.</li>
+<li><span class="citation" data-cites="Palsson2015">Palsson (<a href="../references.html#ref-Palsson2015" role="doc-biblioref">2015</a>)</span>: constraint-based analysis of metabolic networks.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">14.7</span> Exercises</h2>
+<ol type="1">
+<li>Verify <a href="#eq-ness-flux" class="quarto-xref">Equation&nbsp;<span>14.2</span></a> and show that <span class="math inline">\(\mu_W&lt;\mu_M&lt;\mu_S\)</span> when <span class="math inline">\(J&gt;0\)</span>. Show that, when <span class="math inline">\(k_2\gg k_{-1}\)</span>, almost all of <span class="math inline">\(\Delta\mu\)</span> is dissipated in the first step.</li>
+<li>For the pathway <span class="math inline">\(S\rightleftharpoons M\rightleftharpoons W\)</span>, compute the fraction <span class="math inline">\(\mathcal A_1/\Delta\mu\)</span> of the total dissipation that occurs in the first step as a function of <span class="math inline">\(k_2/k_{-1}\)</span> at fixed <span class="math inline">\(\Delta\mu\)</span>. Which step should a cell regulate to control the flux?</li>
+<li>Find the cycles of the network <span class="math inline">\(E+S\rightleftharpoons ES\rightleftharpoons E+P\)</span> with <span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span> chemostatted, and show that its cycle affinity is <span class="math inline">\(\mu_S - \mu_P\)</span>.</li>
+<li><strong>Futile cycle.</strong> Write the four-state (E, E·ATP, E-P, E-P·H<span class="math inline">\(_2\)</span>O) cycle with pseudo-first-order rate constants, apply <a href="#eq-cycle-affinity" class="quarto-xref">Equation&nbsp;<span>14.6</span></a> and show that <span class="math inline">\(\mathcal A_C = -\Delta_{\mathrm{r}}G_{\mathrm{ATP}}\)</span>.</li>
+<li>Using the matrix-tree theorem, compute the stationary probabilities and cycle flux of a three-state cycle with arbitrary rate constants.</li>
+<li><strong>Proofreading.</strong> In Hopfield’s scheme with one proofreading step, show that the error fraction is <span class="math inline">\(f_0^2\)</span> in the limit where the energy-driven step is irreversible and discard rates are much faster than forward incorporation for both substrates. What happens to <span class="math inline">\(f\)</span> if the cycle affinity tends to zero?</li>
+<li>Show that <a href="#eq-fba" class="quarto-xref">Equation&nbsp;<span>14.7</span></a> with a two-reaction internal cycle (<span class="math inline">\(A\rightleftharpoons B\)</span> catalysed by two different enzymes) admits unbounded cycle flux, and that the loop law eliminates it.</li>
+<li><strong>Max–min driving force.</strong> A three-step pathway has <span class="math inline">\(\Delta_{\mathrm{r}}G'^\circ = (+8, -25, -5)\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>, with substrate and product fixed at 1 mM. Compute <span class="math inline">\(B^*\)</span> with unbounded intermediates, and again with all intermediates restricted to <span class="math inline">\([1\ \mu\text{M}, 10\ \text{mM}]\)</span> (solve the LP numerically or by hand). Which step is the bottleneck?</li>
+<li><strong>Sel’kov model.</strong> Derive the Jacobian and the Hopf condition. For <span class="math inline">\(a = 0.08\)</span>, find the range of <span class="math inline">\(b\)</span> for which the system oscillates and integrate <a href="#eq-selkov" class="quarto-xref">Equation&nbsp;<span>14.8</span></a> numerically to find the period at <span class="math inline">\(b = 0.6\)</span>.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="14.7.1">
+<h3 data-number="14.7.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">14.7.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] Compute the steady state of a random 6-state Markov network both by solving <span class="math inline">\(\mathsf W\mathbf P = 0\)</span> and by the matrix-tree theorem, and decompose the entropy production into cycle contributions.</li>
+<li>Solve the max–min driving force problem for a linear pathway of five reactions by linear programming, with concentration bounds 1 µM–10 mM, and identify the bottleneck reactions.</li>
+<li>Integrate Sel’kov’s model and map the region of the parameter plane where sustained oscillations occur. Compare with the Hopf condition.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Beard2002" class="csl-entry" role="listitem">
+Beard, Daniel A., Shou-dan Liang, and Hong Qian. 2002. <span>“Energy Balance for Analysis of Complex Metabolic Networks.”</span> <em>Biophysical Journal</em> 83: 79–86.
+</div>
+<div id="ref-BeardQian2008" class="csl-entry" role="listitem">
+Beard, Daniel A., and Hong Qian. 2008. <em>Chemical Biophysics: Quantitative Analysis of Cellular Systems</em>. Cambridge University Press.
+</div>
+<div id="ref-Cao2015" class="csl-entry" role="listitem">
+Cao, Yuansheng, Hongli Wang, Qi Ouyang, and Yuhai Tu. 2015. <span>“The Free-Energy Cost of Accurate Biochemical Oscillations.”</span> <em>Nature Physics</em> 11: 772–78.
+</div>
+<div id="ref-Henry2007" class="csl-entry" role="listitem">
+Henry, Christopher S., Linda J. Broadbelt, and Vassily Hatzimanikatis. 2007. <span>“Thermodynamics-Based Metabolic Flux Analysis.”</span> <em>Biophysical Journal</em> 92: 1792–805.
+</div>
+<div id="ref-Hill1977" class="csl-entry" role="listitem">
+Hill, Terrell L. 1977. <em>Free Energy Transduction in Biology</em>. Academic Press.
+</div>
+<div id="ref-Hopfield1974" class="csl-entry" role="listitem">
+Hopfield, John J. 1974. <span>“Kinetic Proofreading: A New Mechanism for Reducing Errors in Biosynthetic Processes Requiring High Specificity.”</span> <em>Proceedings of the National Academy of Sciences USA</em> 71: 4135–39.
+</div>
+<div id="ref-Noor2014" class="csl-entry" role="listitem">
+Noor, Elad, Arren Bar-Even, Avi Flamholz, Ed Reznik, Wolfram Liebermeister, and Ron Milo. 2014. <span>“Pathway Thermodynamics Highlights Kinetic Obstacles in Central Metabolism.”</span> <em>PLoS Computational Biology</em> 10: e1003483.
+</div>
+<div id="ref-Palsson2015" class="csl-entry" role="listitem">
+Palsson, Bernhard Ø. 2015. <em>Systems Biology: Constraint-Based Reconstruction and Analysis</em>. Cambridge University Press.
+</div>
+<div id="ref-Qian2007" class="csl-entry" role="listitem">
+Qian, Hong. 2007. <span>“Phosphorylation Energy Hypothesis: Open Chemical Systems and Their Biological Functions.”</span> <em>Annual Review of Physical Chemistry</em> 58: 113–42.
+</div>
+<div id="ref-Santillan2014" class="csl-entry" role="listitem">
+Santillán, Moisés. 2014. <em>Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</em>. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer. <a href="https://doi.org/10.1007/978-3-319-06689-9">https://doi.org/10.1007/978-3-319-06689-9</a>.
+</div>
+<div id="ref-Schnakenberg1976" class="csl-entry" role="listitem">
+Schnakenberg, Jürgen. 1976. <span>“Network Theory of Microscopic and Macroscopic Behavior of Master Equation Systems.”</span> <em>Reviews of Modern Physics</em> 48: 571–85. <a href="https://doi.org/10.1103/RevModPhys.48.571">https://doi.org/10.1103/RevModPhys.48.571</a>.
+</div>
+<div id="ref-Strogatz1994" class="csl-entry" role="listitem">
+Strogatz, Steven H. 1994. <em>Nonlinear Dynamics and Chaos</em>. Perseus Books.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="pagination-link" aria-label="Linear irreversible thermodynamics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/15-markov-processes.html" class="pagination-link" aria-label="Markov processes and the master equation">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/14-nonequilibrium-steady-states.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Interacting systems and solutions – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-macromolecules.html" rel="next">
+<link href="../chapters/05-quantum-statistical-mechanics.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-classical-statistical-mechanics.html">Statistical physics</a></li><li class="breadcrumb-item"><a href="../chapters/06-interacting-systems-solutions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#configurational-partition-function" id="toc-configurational-partition-function" class="nav-link active" data-scroll-target="#configurational-partition-function"><span class="header-section-number">6.1</span> Configurational partition function</a>
+  <ul class="collapse">
+  <li><a href="#virial-expansion" id="toc-virial-expansion" class="nav-link" data-scroll-target="#virial-expansion"><span class="header-section-number">6.1.1</span> Virial expansion</a></li>
+  <li><a href="#solutes-in-a-solvent-mcmillanmayer-theory" id="toc-solutes-in-a-solvent-mcmillanmayer-theory" class="nav-link" data-scroll-target="#solutes-in-a-solvent-mcmillanmayer-theory"><span class="header-section-number">6.1.2</span> Solutes in a solvent: McMillan–Mayer theory</a></li>
+  </ul></li>
+  <li><a href="#potential-of-mean-force" id="toc-potential-of-mean-force" class="nav-link" data-scroll-target="#potential-of-mean-force"><span class="header-section-number">6.2</span> Potential of mean force</a></li>
+  <li><a href="#lattice-models-and-mean-field-theory" id="toc-lattice-models-and-mean-field-theory" class="nav-link" data-scroll-target="#lattice-models-and-mean-field-theory"><span class="header-section-number">6.3</span> Lattice models and mean-field theory</a>
+  <ul class="collapse">
+  <li><a href="#the-regular-solution-from-a-lattice" id="toc-the-regular-solution-from-a-lattice" class="nav-link" data-scroll-target="#the-regular-solution-from-a-lattice"><span class="header-section-number">6.3.1</span> The regular solution from a lattice</a></li>
+  <li><a href="#polymers-floryhuggins-theory" id="toc-polymers-floryhuggins-theory" class="nav-link" data-scroll-target="#polymers-floryhuggins-theory"><span class="header-section-number">6.3.2</span> Polymers: Flory–Huggins theory</a></li>
+  <li><a href="#mean-field-theory-in-general" id="toc-mean-field-theory-in-general" class="nav-link" data-scroll-target="#mean-field-theory-in-general"><span class="header-section-number">6.3.3</span> Mean field theory in general</a></li>
+  </ul></li>
+  <li><a href="#electrolytes-debyehückel-theory" id="toc-electrolytes-debyehückel-theory" class="nav-link" data-scroll-target="#electrolytes-debyehückel-theory"><span class="header-section-number">6.4</span> Electrolytes: Debye–Hückel theory</a>
+  <ul class="collapse">
+  <li><a href="#poissonboltzmann-equation" id="toc-poissonboltzmann-equation" class="nav-link" data-scroll-target="#poissonboltzmann-equation"><span class="header-section-number">6.4.1</span> Poisson–Boltzmann equation</a></li>
+  <li><a href="#activity-coefficients" id="toc-activity-coefficients" class="nav-link" data-scroll-target="#activity-coefficients"><span class="header-section-number">6.4.2</span> Activity coefficients</a></li>
+  </ul></li>
+  <li><a href="#solvation" id="toc-solvation" class="nav-link" data-scroll-target="#solvation"><span class="header-section-number">6.5</span> Solvation</a>
+  <ul class="collapse">
+  <li><a href="#thermodynamic-cycles" id="toc-thermodynamic-cycles" class="nav-link" data-scroll-target="#thermodynamic-cycles"><span class="header-section-number">6.5.1</span> Thermodynamic cycles</a></li>
+  <li><a href="#electrostatic-solvation-the-born-model" id="toc-electrostatic-solvation-the-born-model" class="nav-link" data-scroll-target="#electrostatic-solvation-the-born-model"><span class="header-section-number">6.5.2</span> Electrostatic solvation: the Born model</a></li>
+  <li><a href="#the-hydrophobic-effect" id="toc-the-hydrophobic-effect" class="nav-link" data-scroll-target="#the-hydrophobic-effect"><span class="header-section-number">6.5.3</span> The hydrophobic effect</a></li>
+  <li><a href="#macromolecular-crowding" id="toc-macromolecular-crowding" class="nav-link" data-scroll-target="#macromolecular-crowding"><span class="header-section-number">6.5.4</span> Macromolecular crowding</a></li>
+  </ul></li>
+  <li><a href="#sec-pka" id="toc-sec-pka" class="nav-link" data-scroll-target="#sec-pka"><span class="header-section-number">6.6</span> Electrostatics in proteins and p<span class="math inline">\(K_a\)</span> shifts</a>
+  <ul class="collapse">
+  <li><a href="#hendersonhasselbalch-and-the-isolated-site" id="toc-hendersonhasselbalch-and-the-isolated-site" class="nav-link" data-scroll-target="#hendersonhasselbalch-and-the-isolated-site"><span class="header-section-number">6.6.1</span> Henderson–Hasselbalch and the isolated site</a></li>
+  <li><a href="#why-pk_a-values-shift-in-proteins" id="toc-why-pk_a-values-shift-in-proteins" class="nav-link" data-scroll-target="#why-pk_a-values-shift-in-proteins"><span class="header-section-number">6.6.2</span> Why p<span class="math inline">\(K_a\)</span> values shift in proteins</a></li>
+  <li><a href="#interacting-sites-non-hendersonhasselbalch-titration" id="toc-interacting-sites-non-hendersonhasselbalch-titration" class="nav-link" data-scroll-target="#interacting-sites-non-hendersonhasselbalch-titration"><span class="header-section-number">6.6.3</span> Interacting sites: non-Henderson–Hasselbalch titration</a></li>
+  <li><a href="#proton-linkage" id="toc-proton-linkage" class="nav-link" data-scroll-target="#proton-linkage"><span class="header-section-number">6.6.4</span> Proton linkage</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.7</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">6.8</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.9</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">6.9.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/06-interacting-systems-solutions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-classical-statistical-mechanics.html">Statistical physics</a></li><li class="breadcrumb-item"><a href="../chapters/06-interacting-systems-solutions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-interacting" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>write the configurational partition function and define the potential of mean force;</li>
+<li>apply mean-field lattice theory to mixing and phase separation;</li>
+<li>derive the Debye–Hückel activity coefficient and its limits;</li>
+<li>describe solvation and the hydrophobic effect thermodynamically;</li>
+<li>estimate electrostatic p<span class="math inline">\(K_a\)</span> shifts in proteins and interpret titration curves of interacting sites.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>The ideal gas and the ideal-dilute solution are the starting points of chemical thermodynamics, but the cell is not ideal. Molecules attract and repel each other, ions screen each other, water reorganizes around solutes, and macromolecules occupy a third of the cytoplasmic volume. This chapter introduces the statistical mechanics of interacting systems at the level needed to understand activity coefficients, osmotic virial coefficients, electrostatic screening, solvation and the hydrophobic effect. The unifying concept is the <strong>potential of mean force</strong>: a free energy that plays the role of a potential energy once some degrees of freedom have been averaged out.</p>
+<section id="configurational-partition-function" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="configurational-partition-function"><span class="header-section-number">6.1</span> Configurational partition function</h2>
+<p>For <span class="math inline">\(n\)</span> classical particles with pair interactions <span class="math inline">\(u(r)\)</span>, the momentum integrals factorize as for the ideal gas, leaving <span class="math display">\[
+Z = \frac{1}{n!\Lambda^{3n}}\,Q_n,\qquad Q_n = \int_V e^{-\beta U(\mathbf r_1,\dots,\mathbf r_n)}\,\mathrm{d}^3r_1\cdots\mathrm{d}^3r_n,\qquad U = \sum_{i&lt;j}u(|\mathbf r_i-\mathbf r_j|).
+\]</span> All non-ideality is in the <strong>configurational integral</strong> <span class="math inline">\(Q_n\)</span>; for <span class="math inline">\(u=0\)</span>, <span class="math inline">\(Q_n = V^n\)</span>.</p>
+<section id="virial-expansion" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="virial-expansion"><span class="header-section-number">6.1.1</span> Virial expansion</h3>
+<p>At low density, deviations from ideality can be expanded in powers of the density <span class="math inline">\(\rho = n/V\)</span>: <span class="math display">\[
+\frac{P}{k_{\mathrm{B}}T} = \rho + B_2(T)\rho^2 + B_3(T)\rho^3 + \cdots
+\]</span> Statistical mechanics gives the <strong>second virial coefficient</strong> in terms of the pair potential via the Mayer function <span class="math inline">\(f(r) = e^{-\beta u(r)}-1\)</span>: <span id="eq-B2"><span class="math display">\[
+B_2(T) = -\frac12\int f(r)\,\mathrm{d}^3r = -2\pi\int_0^\infty\left(e^{-\beta u(r)}-1\right)r^2\,\mathrm{d}r .
+\tag{6.1}\]</span></span> For hard spheres of diameter <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(B_2 = 2\pi\sigma^3/3\)</span>, four times the molecular volume: repulsion increases the pressure. Attractive wells make <span class="math inline">\(B_2\)</span> negative at low temperature. Adding a weak attraction to the hard-sphere result and resumming leads to the van der Waals equation.</p>
+<p>In molar terms, <span class="math inline">\(P/RT = c + B_2^{(\mathrm{m})}c^2 + \dots\)</span> with <span class="math inline">\(B_2^{(\mathrm{m})} = N_{\mathrm{A}}B_2\)</span> (units L mol<span class="math inline">\(^{-1}\)</span>).</p>
+</section>
+<section id="solutes-in-a-solvent-mcmillanmayer-theory" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="solutes-in-a-solvent-mcmillanmayer-theory"><span class="header-section-number">6.1.2</span> Solutes in a solvent: McMillan–Mayer theory</h3>
+<p>The same expansion applies to the <strong>osmotic pressure</strong> of a solution (<a href="03-mixtures-solutions-phases.html" class="quarto-xref"><span>Chapter 3</span></a>), <span class="math display">\[
+\frac{\Pi}{RT} = c + B_2c^2 + \cdots,
+\]</span> provided <span class="math inline">\(u(r)\)</span> is replaced by the solvent-averaged interaction between two solute molecules, the potential of mean force <span class="math inline">\(w(r)\)</span> defined below. This is McMillan–Mayer theory. It explains why osmotic second virial coefficients are the standard measure of protein–protein interactions. Proteins with <span class="math inline">\(B_2\)</span> slightly negative crystallize readily; strongly negative <span class="math inline">\(B_2\)</span> predicts aggregation.</p>
+</section>
+</section>
+<section id="potential-of-mean-force" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="potential-of-mean-force"><span class="header-section-number">6.2</span> Potential of mean force</h2>
+<p>Let <span class="math inline">\(g(r)\)</span> be the <strong>radial distribution function</strong>: the probability density of finding a particle at distance <span class="math inline">\(r\)</span> from a given particle, relative to an ideal gas at the same density. Define <span id="eq-pmf"><span class="math display">\[
+w(r) = -k_{\mathrm{B}}T\ln g(r).
+\tag{6.2}\]</span></span> One can show that <span class="math inline">\(-\mathrm{d}w/\mathrm{d}r\)</span> is the mean force between two particles held at distance <span class="math inline">\(r\)</span>, averaged over all other particles. Hence <span class="math inline">\(w(r)\)</span> is the reversible work needed to bring two particles from infinity to distance <span class="math inline">\(r\)</span>: a <strong>free energy</strong>, not an energy. It contains entropic contributions from the reorganization of the surroundings and depends on temperature.</p>
+<p>The construction is general. Whenever we describe a system with a reduced set of coordinates <span class="math inline">\(\mathbf y\)</span> (the distance between two proteins, a reaction coordinate, the conformation of a protein in implicit water) and integrate out the rest, <span class="math inline">\(\mathbf x\)</span>, the effective energy of <span class="math inline">\(\mathbf y\)</span> is <span class="math display">\[
+W(\mathbf y) = -k_{\mathrm{B}}T\ln\int e^{-\beta U(\mathbf x,\mathbf y)}\,\mathrm{d}\mathbf x + \text{const}.
+\]</span> The <strong>energy landscapes</strong> of <span class="citation" data-cites="Santillan2014">Santillán (<a href="../references.html#ref-Santillan2014" role="doc-biblioref">2014</a>)</span> and of the following chapters, whose basins are molecular states and whose barriers determine rates, are landscapes of this kind: free-energy surfaces, not potential-energy surfaces.</p>
+</section>
+<section id="lattice-models-and-mean-field-theory" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="lattice-models-and-mean-field-theory"><span class="header-section-number">6.3</span> Lattice models and mean-field theory</h2>
+<section id="the-regular-solution-from-a-lattice" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="the-regular-solution-from-a-lattice"><span class="header-section-number">6.3.1</span> The regular solution from a lattice</h3>
+<p>Place <span class="math inline">\(N_1\)</span> molecules of type 1 and <span class="math inline">\(N_2\)</span> of type 2 (now counting molecules) on a lattice of <span class="math inline">\(N = N_1+N_2\)</span> sites with coordination number <span class="math inline">\(z\)</span>. Nearest neighbours interact with energies <span class="math inline">\(\epsilon_{11}\)</span>, <span class="math inline">\(\epsilon_{22}\)</span>, <span class="math inline">\(\epsilon_{12}\)</span>. In the <strong>mean-field (Bragg–Williams) approximation</strong> we assume random mixing: the probability that a neighbour of any site is of type 2 is <span class="math inline">\(x_2\)</span>. The number of 1–2 contacts is then <span class="math inline">\(zNx_1x_2\)</span>, and the energy of mixing is <span class="math display">\[
+\Delta_{\mathrm{mix}}U = zNx_1x_2\left[\epsilon_{12} - \tfrac12(\epsilon_{11}+\epsilon_{22})\right]\equiv Nk_{\mathrm{B}}T\chi\,x_1x_2 ,
+\]</span> which defines the <strong>Flory interaction parameter</strong> <span class="math display">\[
+\chi = \frac{z}{k_{\mathrm{B}}T}\left[\epsilon_{12}-\tfrac12(\epsilon_{11}+\epsilon_{22})\right].
+\]</span> Combining with the ideal entropy of random mixing gives the regular-solution free energy <a href="03-mixtures-solutions-phases.html#eq-regular-solution" class="quarto-xref">Equation&nbsp;<span>3.7</span></a> of <a href="03-mixtures-solutions-phases.html" class="quarto-xref"><span>Chapter 3</span></a>, now with a microscopic interpretation of <span class="math inline">\(\chi\)</span>. <span class="math inline">\(\chi&gt;0\)</span> means unlike contacts are unfavourable, and demixing occurs for <span class="math inline">\(\chi&gt;2\)</span>.</p>
+</section>
+<section id="polymers-floryhuggins-theory" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="polymers-floryhuggins-theory"><span class="header-section-number">6.3.2</span> Polymers: Flory–Huggins theory</h3>
+<p>If species 2 is a polymer of <span class="math inline">\(L\)</span> segments, each occupying one site, the number of ways of placing the chains is much smaller than for <span class="math inline">\(L\)</span> independent monomers. Flory and Huggins estimated it with a mean-field counting argument.</p>
+<p><strong>Counting chain placements.</strong> Place <span class="math inline">\(n_p\)</span> chains one after another on a lattice of <span class="math inline">\(N\)</span> sites with coordination number <span class="math inline">\(z\)</span>; the remaining <span class="math inline">\(n_s = N - Ln_p\)</span> sites hold solvent. Suppose <span class="math inline">\(j\)</span> chains are already placed, occupying <span class="math inline">\(jL\)</span> sites. The first segment of chain <span class="math inline">\(j+1\)</span> can go on any of the <span class="math inline">\(N - jL\)</span> empty sites. Each subsequent segment must go on one of the <span class="math inline">\(z-1\)</span> neighbours of the previous segment (excluding the one it came from), and in mean-field approximation each neighbour is empty with probability equal to the overall fraction of empty sites, <span class="math inline">\(1 - jL/N\)</span>. Hence <span class="math display">\[
+\nu_{j+1}\approx(N-jL)\,(z-1)^{L-1}\left(1-\frac{jL}{N}\right)^{L-1}.
+\]</span> Since the chains are indistinguishable, the number of configurations is <span class="math inline">\(W = \frac{1}{n_p!}\prod_{j=0}^{n_p-1}\nu_{j+1}\)</span>. Taking logarithms, replacing the sum by an integral and using Stirling’s formula, one finds after some algebra <span class="math display">\[
+\ln W = -n_s\ln\frac{n_s}{N} - n_p\ln\frac{Ln_p}{N} + n_p\left[(L-1)\ln\frac{z-1}{e} + \ln L\right].
+\]</span> The last bracket is <span class="math inline">\(\ln W\)</span> per chain for the pure, disordered polymer (the same counting with <span class="math inline">\(n_s = 0\)</span>). Subtracting it and the zero entropy of pure solvent gives the <strong>Flory–Huggins entropy of mixing</strong> <span class="math display">\[
+\frac{\Delta_{\mathrm{mix}}S}{k_{\mathrm{B}}} = -n_s\ln(1-\phi) - n_p\ln\phi,\qquad\phi = \frac{Ln_p}{N}.
+\]</span> Compare the ideal mixing entropy of <span class="math inline">\(n_s\)</span> solvent molecules and <span class="math inline">\(Ln_p\)</span> <em>unconnected</em> monomers, <span class="math inline">\(-n_s\ln(1-\phi) - Ln_p\ln\phi\)</span>: connecting the monomers into chains divides the polymer term by <span class="math inline">\(L\)</span>. The mixing energy is unchanged from the regular solution, <span class="math inline">\(k_{\mathrm{B}}T\chi N\phi(1-\phi)\)</span>, because mean-field contacts depend only on site fractions. Per lattice site, the mixing free energy is therefore <span class="math display">\[
+\frac{\Delta_{\mathrm{mix}}G}{N_{\mathrm{sites}}k_{\mathrm{B}}T} = (1-\phi)\ln(1-\phi) + \frac{\phi}{L}\ln\phi + \chi\phi(1-\phi),
+\]</span> where <span class="math inline">\(\phi\)</span> is the polymer volume fraction. The entropy of mixing per segment is reduced by <span class="math inline">\(1/L\)</span>, so the critical interaction drops to <span class="math inline">\(\chi_c = \frac12(1+1/\sqrt L)^2\to\frac12\)</span> for long chains, and the critical volume fraction to <span class="math inline">\(\phi_c\approx1/\sqrt L\)</span>. Long polymers phase-separate at very weak effective attraction. This is one reason why intrinsically disordered proteins and RNA, which are polymers with many weakly “sticky” segments, readily form biomolecular condensates.</p>
+<div id="fig-ch06-flory-huggins" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-flory-huggins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch06-flory-huggins.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-flory-huggins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Coexistence curves of the Flory–Huggins model for chains of <span class="math inline">\(L\)</span> segments. The <span class="math inline">\(\chi\)</span> axis is inverted so that low temperature (large <span class="math inline">\(\chi\)</span>) is at the bottom. Longer chains phase-separate at smaller <span class="math inline">\(\chi\)</span> and lower volume fractions, which is why weakly interacting biopolymers readily form condensates.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="mean-field-theory-in-general" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="mean-field-theory-in-general"><span class="header-section-number">6.3.3</span> Mean field theory in general</h3>
+<p>The mean-field approximation replaces the interactions of a particle with its neighbours by an interaction with their <em>average</em>. For the Ising model (<span class="math inline">\(s_i = \pm1\)</span>, coupling <span class="math inline">\(J\)</span>, field <span class="math inline">\(h\)</span>) it gives the self-consistency equation <span class="math display">\[
+m = \tanh\left[\beta(zJm + h)\right],
+\]</span> which predicts a spontaneous symmetry breaking below <span class="math inline">\(k_{\mathrm{B}}T_c = zJ\)</span>. Mean-field theory gets the qualitative picture right (a phase transition with a critical point) but the quantitative behaviour near <span class="math inline">\(T_c\)</span> wrong, because it neglects correlated fluctuations. In biology, mean-field arguments underlie models of receptor clustering, membrane domains and cooperative transitions in macromolecules (<a href="07-macromolecules.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
+</section>
+</section>
+<section id="electrolytes-debyehückel-theory" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="electrolytes-debyehückel-theory"><span class="header-section-number">6.4</span> Electrolytes: Debye–Hückel theory</h2>
+<p>Biological fluids are electrolyte solutions with ionic strength around 0.15 M. Coulomb interactions are long-ranged, so the virial expansion fails, but the problem has an elegant mean-field solution.</p>
+<section id="poissonboltzmann-equation" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="poissonboltzmann-equation"><span class="header-section-number">6.4.1</span> Poisson–Boltzmann equation</h3>
+<p>Fix an ion of charge <span class="math inline">\(z_ie\)</span> at the origin. The mean electrostatic potential <span class="math inline">\(\psi(r)\)</span> around it satisfies Poisson’s equation, <span class="math display">\[
+\nabla^2\psi = -\frac{\rho_{\mathrm{el}}}{\varepsilon_r\varepsilon_0},\qquad \rho_{\mathrm{el}}(r) = \sum_jz_jeN_{\mathrm{A}}c_j\,e^{-z_je\psi(r)/k_{\mathrm{B}}T},
+\]</span> where the mobile ions <span class="math inline">\(j\)</span> are distributed according to Boltzmann factors in the mean potential (bulk concentrations <span class="math inline">\(c_j\)</span> in mol per volume). This is the <strong>Poisson–Boltzmann equation</strong>. For <span class="math inline">\(|z_je\psi|\ll k_{\mathrm{B}}T\)</span>, linearize and use electroneutrality (<span class="math inline">\(\sum_jz_jc_j = 0\)</span>): <span id="eq-debye-kappa"><span class="math display">\[
+\nabla^2\psi = \kappa^2\psi,\qquad \kappa^2 = \frac{2N_{\mathrm{A}}e^2I}{\varepsilon_r\varepsilon_0k_{\mathrm{B}}T} = \frac{2F^2I}{\varepsilon_r\varepsilon_0RT},\qquad I = \frac12\sum_jz_j^2c_j .
+\tag{6.3}\]</span></span> Note how the molar form uses <span class="math inline">\(F\)</span> and <span class="math inline">\(R\)</span> where the molecular form uses <span class="math inline">\(e\)</span> and <span class="math inline">\(k_{\mathrm{B}}\)</span>. The spherically symmetric solution is a <strong>screened Coulomb potential</strong>, <span class="math display">\[
+\psi(r) = \frac{z_ie}{4\pi\varepsilon_r\varepsilon_0}\frac{e^{-\kappa(r-a)}}{r(1+\kappa a)}\qquad(r\ge a),
+\]</span> where <span class="math inline">\(a\)</span> is the distance of closest approach. The <strong>Debye length</strong> <span class="math inline">\(\kappa^{-1}\)</span> is the range beyond which charges are screened. In water at 25 °C, <span class="math inline">\(\kappa^{-1}\approx0.304/\sqrt{I/\mathrm M}\)</span> nm, about 0.8 nm at physiological ionic strength. Electrostatic interactions between biomolecules are therefore short-ranged in the cell: two proteins must come within a few ångströms for their charges to interact strongly.</p>
+<div id="fig-ch06-screening" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-screening-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch06-screening.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-screening-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Electrostatic potential of a unit charge in water at 298 K, unscreened and screened by electrolyte at three ionic strengths (point-charge Debye–Hückel form). At physiological ionic strength (≈0.15 M) interactions are cut off beyond about 1 nm.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="activity-coefficients" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="activity-coefficients"><span class="header-section-number">6.4.2</span> Activity coefficients</h3>
+<p>The excess chemical potential of ion <span class="math inline">\(i\)</span> is the reversible work of switching on its charge in the presence of its ionic atmosphere, minus the same work at infinite dilution (which is part of <span class="math inline">\(\mu_i^\circ\)</span>). We compute it in four steps.</p>
+<ol type="1">
+<li><strong>Potential of the atmosphere.</strong> Split the screened potential into the ion’s own Coulomb potential and the potential created by its atmosphere: <span class="math inline">\(\psi = \psi_{\mathrm{self}} + \psi_{\mathrm{atm}}\)</span>, with <span class="math inline">\(\psi_{\mathrm{self}} = z_ie/(4\pi\varepsilon_r\varepsilon_0r)\)</span>. At the ion’s surface, <span class="math inline">\(r=a\)</span>, <span class="math display">\[
+\psi_{\mathrm{atm}}(a) = \frac{z_ie}{4\pi\varepsilon_r\varepsilon_0}\left[\frac{1}{a(1+\kappa a)} - \frac1a\right] = -\frac{z_ie}{4\pi\varepsilon_r\varepsilon_0}\frac{\kappa}{1+\kappa a}.
+\]</span> The atmosphere carries the opposite charge and lowers the potential at the ion.</li>
+<li><strong>Charging process.</strong> Charge the central ion from <span class="math inline">\(0\)</span> to <span class="math inline">\(z_ie\)</span> in infinitesimal steps <span class="math inline">\(\mathrm dq\)</span>, keeping the rest of the solution (hence <span class="math inline">\(\kappa\)</span>) fixed. When the ion carries charge <span class="math inline">\(q\)</span>, its atmosphere potential is <span class="math inline">\(\psi_{\mathrm{atm}}(a;q) = -q\kappa/[4\pi\varepsilon_r\varepsilon_0(1+\kappa a)]\)</span>, proportional to <span class="math inline">\(q\)</span>. The work per ion is <span class="math display">\[
+w_{\mathrm{el}} = \int_0^{z_ie}\psi_{\mathrm{atm}}(a;q)\,\mathrm dq = -\frac{z_i^2e^2}{8\pi\varepsilon_r\varepsilon_0}\frac{\kappa}{1+\kappa a}.
+\]</span></li>
+<li><strong>Identification.</strong> Per molecule, <span class="math inline">\(k_{\mathrm{B}}T\ln\gamma_i = w_{\mathrm{el}}\)</span>. Multiplying by <span class="math inline">\(N_{\mathrm{A}}\)</span>, the molar statement is <span class="math inline">\(RT\ln\gamma_i = N_{\mathrm{A}}w_{\mathrm{el}}\)</span>. Using the Bjerrum length, <span id="eq-debye-huckel-extended"><span class="math display">\[
+\ln\gamma_i = -\frac{z_i^2\ell_{\mathrm{B}}}{2}\frac{\kappa}{1+\kappa a}.
+\tag{6.4}\]</span></span></li>
+<li><strong>Limit.</strong> Since <span class="math inline">\(\kappa\propto\sqrt I\)</span> (<a href="#eq-debye-kappa" class="quarto-xref">Equation&nbsp;<span>6.3</span></a>), <span class="math inline">\(\kappa a\ll1\)</span> at low ionic strength, and the denominator can be dropped.</li>
+</ol>
+<p>This gives the <strong>Debye–Hückel limiting law</strong>: <span id="eq-debye-huckel"><span class="math display">\[
+\ln\gamma_i = -\frac{z_i^2\ell_{\mathrm{B}}\kappa}{2} = -A\,z_i^2\sqrt{I},
+\tag{6.5}\]</span></span> where <span class="math inline">\(\ell_{\mathrm{B}} = e^2/(4\pi\varepsilon_r\varepsilon_0k_{\mathrm{B}}T)\approx0.71\)</span> nm is the <strong>Bjerrum length</strong> in water (the distance at which two unit charges interact with energy <span class="math inline">\(k_{\mathrm{B}}T\)</span>) and <span class="math inline">\(A\approx1.17\)</span> M<span class="math inline">\(^{-1/2}\)</span> at 25 °C. The extended form <span class="math inline">\(\ln\gamma_i = -Az_i^2\sqrt I/(1+Ba\sqrt I)\)</span>, with <span class="math inline">\(Ba\approx1.6\)</span> M<span class="math inline">\(^{-1/2}\)</span> as conventionally used in biochemical tables <span class="citation" data-cites="Alberty2003">(<a href="../references.html#ref-Alberty2003" role="doc-biblioref">Alberty 2003</a>)</span>, is used up to <span class="math inline">\(I\approx0.1\)</span>–0.3 M. It underlies the ionic-strength corrections of biochemical standard Gibbs energies (<a href="08-chemical-equilibrium.html" class="quarto-xref"><span>Chapter 8</span></a>). Because <span class="math inline">\(\ln\gamma\)</span> scales as <span class="math inline">\(z^2\)</span>, highly charged species are strongly affected: at <span class="math inline">\(I = 0.25\)</span> M the extended law gives <span class="math inline">\(\gamma\approx0.72\)</span> for a monovalent ion but <span class="math inline">\(\gamma\approx0.005\)</span> for ATP<span class="math inline">\(^{4-}\)</span>, which lowers its chemical potential by <span class="math inline">\(|RT\ln\gamma|\approx13\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>.</p>
+<div id="fig-ch06-activity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-activity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch06-activity.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-activity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Activity coefficients from the extended Debye–Hückel equation used in biochemical tables (<span class="math inline">\(A = 1.1758\)</span> M<span class="math inline">\(^{-1/2}\)</span>, <span class="math inline">\(Ba = 1.6\)</span> M<span class="math inline">\(^{-1/2}\)</span>, 298 K). Because <span class="math inline">\(\ln\gamma\propto z^2\)</span>, multiply charged species such as ATP<span class="math inline">\(^{4-}\)</span> deviate strongly from ideality.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="solvation" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="solvation"><span class="header-section-number">6.5</span> Solvation</h2>
+<section id="thermodynamic-cycles" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="thermodynamic-cycles"><span class="header-section-number">6.5.1</span> Thermodynamic cycles</h3>
+<p>The standard chemical potential of a solute (<a href="04-classical-statistical-mechanics.html#eq-mu-standard-statistical" class="quarto-xref">Equation&nbsp;<span>4.8</span></a>) contains its <strong>solvation free energy</strong> <span class="math inline">\(\Delta G_{\mathrm{solv}}\)</span>, the reversible work of transferring the molecule from a fixed point in the gas phase to a fixed point in the solvent. Solvation free energies can be measured (from vapour pressures or partition coefficients) and computed by free-energy simulations. They enter thermodynamic cycles that relate, for example, binding in water to binding in vacuum.</p>
+</section>
+<section id="electrostatic-solvation-the-born-model" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="electrostatic-solvation-the-born-model"><span class="header-section-number">6.5.2</span> Electrostatic solvation: the Born model</h3>
+<p>A sphere of radius <span class="math inline">\(a\)</span> and charge <span class="math inline">\(ze\)</span>, transferred from vacuum to a dielectric of relative permittivity <span class="math inline">\(\varepsilon_r\)</span>, gains the electrostatic free energy <span class="math display">\[
+\Delta G_{\mathrm{Born}} = -\frac{N_{\mathrm{A}}z^2e^2}{8\pi\varepsilon_0a}\left(1-\frac{1}{\varepsilon_r}\right).
+\]</span> For a monovalent ion with <span class="math inline">\(a\approx0.2\)</span> nm in water (<span class="math inline">\(\varepsilon_r\approx78\)</span>), <span class="math inline">\(\Delta G_{\mathrm{Born}}\approx-340\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>, more than 100 <span class="math inline">\(RT\)</span>. This is why ions do not spontaneously enter the hydrophobic core of a lipid bilayer (<span class="math inline">\(\varepsilon_r\approx2\)</span>), and why ion channels must provide a polar pathway (<a href="22-ion-channels-transport.html" class="quarto-xref"><span>Chapter 22</span></a>). It also explains why charged residues are rarely buried in proteins unless paired with a counter-charge.</p>
+</section>
+<section id="the-hydrophobic-effect" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="the-hydrophobic-effect"><span class="header-section-number">6.5.3</span> The hydrophobic effect</h3>
+<p>Nonpolar molecules dissolve poorly in water. For small nonpolar solutes at room temperature, the unfavourable transfer free energy is mostly <em>entropic</em> (<span class="math inline">\(\Delta S&lt;0\)</span>, <span class="math inline">\(\Delta H\approx0\)</span>), and it is accompanied by a large positive heat-capacity change. The interpretation: water molecules next to a small nonpolar solute cannot point hydrogen bonds toward it, so they reorganize to preserve their hydrogen-bond network, losing orientational entropy.</p>
+<p>For larger solutes (above ≈1 nm) the physics changes <span class="citation" data-cites="Chandler2005">(<a href="../references.html#ref-Chandler2005" role="doc-biblioref">Chandler 2005</a>)</span>. Water can no longer maintain its network around the solute and forms an interface, like a liquid–vapour interface. The free energy then scales with the surface area rather than the volume and is mostly enthalpic. The crossover length explains why the hydrophobic driving force for folding and assembly is roughly proportional to buried nonpolar surface area, with about 0.1 kJ mol<span class="math inline">\(^{-1}\)</span> Å<span class="math inline">\(^{-2}\)</span> commonly used in estimates.</p>
+<p>The hydrophobic effect provides the dominant driving force for protein folding, membrane formation and many binding interactions. Its thermodynamic signature, <span class="math inline">\(\Delta C_P&lt;0\)</span> upon burial of nonpolar surface, causes the stability of proteins to be maximal at an intermediate temperature and to decrease both on heating and on cooling (<strong>cold denaturation</strong>). See Exercise 6.</p>
+<div id="fig-ch06-cold-denaturation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-cold-denaturation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch06-cold-denaturation.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-cold-denaturation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Stability curve of a protein with a large heat-capacity change of unfolding (parameters of Exercise 6). Stability is maximal at an intermediate temperature and is lost both on heating and on cooling.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="macromolecular-crowding" class="level3" data-number="6.5.4">
+<h3 data-number="6.5.4" class="anchored" data-anchor-id="macromolecular-crowding"><span class="header-section-number">6.5.4</span> Macromolecular crowding</h3>
+<p>The cytoplasm of <em>E. coli</em> contains 300–400 g L<span class="math inline">\(^{-1}\)</span> of macromolecules. The volume excluded by these “crowders” reduces the configurational freedom of any other large solute and raises its activity coefficient. In the simplest picture (hard spheres, scaled-particle theory), <span class="math inline">\(\ln\gamma\)</span> can reach several units for a protein-sized solute. Crowding therefore favours compact states and associations that reduce the total excluded volume: folding, oligomerization and binding. It is a purely entropic effect, an osmotic consequence of the presence of the crowders.</p>
+</section>
+</section>
+<section id="sec-pka" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-pka"><span class="header-section-number">6.6</span> Electrostatics in proteins and p<span class="math inline">\(K_a\)</span> shifts</h2>
+<p>About a quarter of the residues of a typical protein are ionizable (Asp, Glu, His, Cys, Tyr, Lys, Arg, and the chain termini). Their protonation states determine charge, stability, binding and catalysis, and they depend on pH <em>and</em> on the electrostatic environment the protein provides. This section applies the electrostatics of this chapter, together with the binding polynomials of <a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a>, to proton binding.</p>
+<section id="hendersonhasselbalch-and-the-isolated-site" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="hendersonhasselbalch-and-the-isolated-site"><span class="header-section-number">6.6.1</span> Henderson–Hasselbalch and the isolated site</h3>
+<p>For an acid <span class="math inline">\(\mathrm{HA}\rightleftharpoons\mathrm A^- + \mathrm H^+\)</span> with dissociation constant <span class="math inline">\(K_a\)</span> (with activities, <span class="math inline">\(K_a = a_{\mathrm A^-}a_{\mathrm H^+}/a_{\mathrm{HA}}\)</span>), the fraction deprotonated is <span id="eq-henderson"><span class="math display">\[
+\alpha = \frac{1}{1 + 10^{\,\mathrm{p}K_a - \mathrm{pH}}},
+\tag{6.6}\]</span></span> the <strong>Henderson–Hasselbalch</strong> titration curve. It is the Langmuir isotherm of <a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a> written for protons on a logarithmic axis: it goes from 10 % to 90 % deprotonation over two pH units. In the language of binding polynomials, a single acid has <span class="math inline">\(\mathcal P = 1 + 10^{\mathrm{pH}-\mathrm pK_a}\)</span> (reference: protonated), and <span class="math inline">\(\alpha = \partial\ln\mathcal P/\partial\ln10^{\mathrm{pH}}\)</span>.</p>
+</section>
+<section id="why-pk_a-values-shift-in-proteins" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="why-pk_a-values-shift-in-proteins"><span class="header-section-number">6.6.2</span> Why p<span class="math inline">\(K_a\)</span> values shift in proteins</h3>
+<p>The <strong>model p<span class="math inline">\(K_a\)</span></strong> of a group is its value in a small, fully solvated model compound: about 4.0 for Asp, 4.4 for Glu, 6.5 for His, 10.4 for Lys. In a protein the group’s <strong>apparent p<span class="math inline">\(K_a\)</span></strong> differs, because deprotonation changes the charge of the group and the electrostatic free energy of that charge differs between the protein and water. Writing the deprotonation free energy as <span class="math inline">\(\Delta G_{\mathrm{deprot}} = RT\ln10\,\mathrm pK_a\)</span> and applying a thermodynamic cycle (transfer the group from water into the protein in each protonation state): <span id="eq-pka-shift"><span class="math display">\[
+\mathrm pK_a^{\mathrm{prot}} = \mathrm pK_a^{\mathrm{model}} + \frac{\Delta\Delta G_{\mathrm{el}}}{RT\ln10},\qquad
+\Delta\Delta G_{\mathrm{el}} = \Delta G_{\mathrm{el}}^{\mathrm{prot}}(\mathrm A^-\!\to\!\text{protein}) - \Delta G_{\mathrm{el}}^{\mathrm{prot}}(\mathrm{HA}\!\to\!\text{protein}),
+\tag{6.7}\]</span></span> the difference in the transfer free energies of the charged and neutral forms. At 298 K, <span class="math inline">\(RT\ln10 = 5.7\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> per p<span class="math inline">\(K\)</span> unit. Three contributions dominate:</p>
+<ol type="1">
+<li><strong>Desolvation.</strong> Burying a charge removes the high-dielectric water around it. A Born estimate (<a href="#sec-interacting" class="quarto-xref"><span>Chapter 6</span></a>) for full burial in a medium of <span class="math inline">\(\varepsilon_r\approx4\)</span> gives tens of kJ mol<span class="math inline">\(^{-1}\)</span>, i.e.&nbsp;a shift of more than ten p<span class="math inline">\(K\)</span> units. In practice, buried ionizable groups are either kept neutral (acids with raised p<span class="math inline">\(K_a\)</span>, bases with lowered p<span class="math inline">\(K_a\)</span>) or are stabilized by the next two effects.</li>
+<li><strong>Charge–charge interactions.</strong> A nearby charge <span class="math inline">\(z_je\)</span> at distance <span class="math inline">\(r\)</span> contributes <span class="math inline">\(N_{\mathrm{A}}z_iz_je^2e^{-\kappa r}/(4\pi\varepsilon_0\varepsilon_{\mathrm{eff}}r)\)</span>. Note that <span class="math inline">\(N_{\mathrm{A}}e^2/4\pi\varepsilon_0 = 138.9\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> nm. A salt bridge partner at 0.6 nm with an effective dielectric constant of 40 contributes about 6 kJ mol<span class="math inline">\(^{-1}\)</span>, or one p<span class="math inline">\(K\)</span> unit, lowering the p<span class="math inline">\(K_a\)</span> of an acid next to a positive charge. Because of screening (<a href="#eq-debye-kappa" class="quarto-xref">Equation&nbsp;<span>6.3</span></a>), such shifts decrease with ionic strength.</li>
+<li><strong>Hydrogen bonds and dipoles</strong>, including helix dipoles and backbone amides, which can stabilize either form.</li>
+</ol>
+<p>A classical example is Glu35 in the active site of hen egg-white lysozyme. Its partly nonpolar environment raises its p<span class="math inline">\(K_a\)</span> to about 6, so it remains protonated at the pH of maximal activity and can act as the general acid of catalysis. Computing p<span class="math inline">\(K_a\)</span> shifts requires solving the Poisson–Boltzmann equation for the actual protein geometry, with the protein as a low-dielectric body in high-dielectric water. This is done numerically, by finite-difference or boundary-element methods.</p>
+</section>
+<section id="interacting-sites-non-hendersonhasselbalch-titration" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="interacting-sites-non-hendersonhasselbalch-titration"><span class="header-section-number">6.6.3</span> Interacting sites: non-Henderson–Hasselbalch titration</h3>
+<p>When two ionizable groups are close, the charge on one shifts the p<span class="math inline">\(K_a\)</span> of the other, and the titration of each is no longer a simple sigmoid. Consider two acidic sites with intrinsic constants <span class="math inline">\(K_1\)</span>, <span class="math inline">\(K_2\)</span> and an electrostatic repulsion <span class="math inline">\(W&gt;0\)</span> between the two deprotonated (negative) forms. Taking the fully protonated state as reference and writing <span class="math inline">\(x = 10^{\mathrm{pH}}\)</span> (so that <span class="math inline">\(K_ix = 10^{\mathrm{pH}-\mathrm pK_i}\)</span>), the binding polynomial over protonation states is <span id="eq-two-site-pka"><span class="math display">\[
+\mathcal P = 1 + K_1x + K_2x + K_1K_2x^2e^{-W/RT},
+\tag{6.8}\]</span></span> exactly the cooperative binding polynomial of <a href="09-binding-cooperativity.html#eq-coop-polynomial" class="quarto-xref">Equation&nbsp;<span>9.4</span></a> with <span class="math inline">\(\omega = e^{-W/RT}&lt;1\)</span>: <strong>negative cooperativity</strong>. The mean number of deprotonated groups is <span class="math inline">\(\bar\nu = \partial\ln\mathcal P/\partial\ln x\)</span>. For equivalent sites with strong interaction, the titration splits into two steps separated by about <span class="math inline">\(W/(RT\ln10)\)</span> p<span class="math inline">\(K\)</span> units, and the titration curve of each individual site can be broad, biphasic or even non-monotonic. Many active-site histidines and carboxylate clusters behave this way, which is why “the p<span class="math inline">\(K_a\)</span>” of a residue in a protein is often an approximation.</p>
+<div id="fig-ch06-titration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch06-titration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch06-titration.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch06-titration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: Titration of carboxylic acids. An isolated group follows the Henderson–Hasselbalch curve <a href="#eq-henderson" class="quarto-xref">Equation&nbsp;<span>6.6</span></a>. Partial burial shifts its p<span class="math inline">\(K_a\)</span> upward. Two equivalent sites (intrinsic p<span class="math inline">\(K_a\)</span> 5.0) with an electrostatic repulsion <span class="math inline">\(W = 2RT\ln10\)</span> titrate in two separated steps (<a href="#eq-two-site-pka" class="quarto-xref">Equation&nbsp;<span>6.8</span></a>): negative cooperativity.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="proton-linkage" class="level3" data-number="6.6.4">
+<h3 data-number="6.6.4" class="anchored" data-anchor-id="proton-linkage"><span class="header-section-number">6.6.4</span> Proton linkage</h3>
+<p>Because protons bind differently to different conformations, conformational equilibria depend on pH. Applying <a href="08-chemical-equilibrium.html#eq-pH-dependence" class="quarto-xref">Equation&nbsp;<span>8.12</span></a> of <a href="08-chemical-equilibrium.html" class="quarto-xref"><span>Chapter 8</span></a> to a folding reaction <span class="math inline">\(\mathrm N\rightleftharpoons\mathrm U\)</span>, <span id="eq-proton-linkage"><span class="math display">\[
+\frac{\partial\Delta G_{\mathrm{unf}}}{\partial\,\mathrm{pH}} = RT\ln10\,\Delta\nu_{\mathrm{H}},\qquad\Delta\nu_{\mathrm{H}} = \bar\nu_{\mathrm{H}}^{\mathrm{U}} - \bar\nu_{\mathrm{H}}^{\mathrm{N}} ,
+\tag{6.9}\]</span></span> where <span class="math inline">\(\bar\nu_{\mathrm{H}}\)</span> is the mean number of bound protons. Stability changes with pH exactly where the native and unfolded states differ in protonation, that is, where groups with shifted p<span class="math inline">\(K_a\)</span> titrate. This is Wyman’s <strong>linkage</strong> principle. More generally, for any two ligands <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> binding to the same macromolecule, the mixed second derivatives of <span class="math inline">\(\ln\mathcal P\)</span> give <span class="math display">\[
+\left(\frac{\partial\bar\nu_X}{\partial\ln a_Y}\right)_{a_X} = \left(\frac{\partial\bar\nu_Y}{\partial\ln a_X}\right)_{a_Y}.
+\]</span> If binding of <span class="math inline">\(X\)</span> releases protons, then raising the proton activity lowers the binding of <span class="math inline">\(X\)</span>. Hemoglobin’s Bohr effect, in which protons and CO<span class="math inline">\(_2\)</span> promote O<span class="math inline">\(_2\)</span> release in the tissues, is the textbook case. Proton linkage also matters experimentally: it is the origin of the buffer-dependent enthalpies measured by calorimetry (<a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a>).</p>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Electrostatic screening in physiological saline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>At an ionic strength of 0.15 M (25 °C), the Debye length is <span class="math display">\[
+\kappa^{-1} = \frac{0.304\ \text{nm}}{\sqrt{I/\text{M}}} = \frac{0.304}{\sqrt{0.15}} = 0.78\ \text{nm}.
+\]</span> Electrostatic interactions between charged groups are therefore screened beyond a few ångströms. That is shorter than the diameter of a small protein, so only charges in direct or near contact interact strongly.</p>
+<p>For a monovalent ion, the Debye–Hückel limiting law gives <span class="math inline">\(\log_{10}\gamma = -0.509\sqrt{0.15}\)</span>, i.e.&nbsp;<span class="math inline">\(\gamma = 0.64\)</span>. The extended law, <span class="math inline">\(\log_{10}\gamma = -0.509\sqrt I/(1+\sqrt I)\)</span>, gives <span class="math inline">\(\gamma = 0.72\)</span>, close to the measured mean activity coefficient of NaCl (about 0.75). Using concentrations instead of activities in an equilibrium constant that involves two monovalent ions therefore introduces an error of roughly a factor <span class="math inline">\(\gamma^2\approx0.5\)</span>.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+</section>
+<section id="summary" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.7</span> Summary</h2>
+<ul>
+<li>Non-ideality resides in the configurational integral; at low density it is captured by virial coefficients, which for solutions measure the solvent-averaged interaction between solutes.</li>
+<li>The potential of mean force <span class="math inline">\(w = -k_{\mathrm{B}}T\ln g\)</span> is a free energy. Energy landscapes of macromolecules are free-energy landscapes of this kind.</li>
+<li>Lattice mean-field theory gives the Flory <span class="math inline">\(\chi\)</span> parameter and explains demixing, especially for polymers.</li>
+<li>Electrolytes are described by Poisson–Boltzmann and Debye–Hückel theory; the Debye length at physiological ionic strength is under 1 nm, and activity coefficients of multivalent ions are far from 1.</li>
+<li>Solvation free energies, the Born model and the hydrophobic effect determine where molecules go and how proteins fold; crowding raises activities in the cytoplasm.</li>
+<li>p<span class="math inline">\(K_a\)</span> values in proteins shift by desolvation, charge–charge interactions and hydrogen bonds; interacting sites titrate with negative cooperativity; proton linkage makes stability and binding pH-dependent.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">6.8</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Hill1960">Hill (<a href="../references.html#ref-Hill1960" role="doc-biblioref">1960</a>)</span>: lattice models and solution theory from a master of the subject.</li>
+<li><span class="citation" data-cites="Israelachvili2011">Israelachvili (<a href="../references.html#ref-Israelachvili2011" role="doc-biblioref">2011</a>)</span>: intermolecular forces, solvation and the hydrophobic effect.</li>
+<li><span class="citation" data-cites="Chandler2005">Chandler (<a href="../references.html#ref-Chandler2005" role="doc-biblioref">2005</a>)</span>: a short review of the length-scale dependence of hydrophobicity.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.9</span> Exercises</h2>
+<ol type="1">
+<li>Compute <span class="math inline">\(B_2(T)\)</span> for a square-well potential (hard core <span class="math inline">\(\sigma\)</span>, well depth <span class="math inline">\(\epsilon\)</span> out to <span class="math inline">\(\lambda\sigma\)</span>) and find the Boyle temperature.</li>
+<li>Show that <span class="math inline">\(-\mathrm{d}w/\mathrm{d}r\)</span> equals the mean force between two particles at distance <span class="math inline">\(r\)</span>, starting from the definition of <span class="math inline">\(g(r)\)</span> in the canonical ensemble.</li>
+<li>Show that the Flory–Huggins critical point is at <span class="math inline">\(\phi_c = 1/(1+\sqrt L)\)</span> and <span class="math inline">\(\chi_c = \frac12(1+1/\sqrt L)^2\)</span>.</li>
+<li>Compute the Debye length at 37 °C for 150 mM NaCl and for 2 mM MgCl<span class="math inline">\(_2\)</span> (take <span class="math inline">\(\varepsilon_r = 74\)</span>).</li>
+<li>Use the extended Debye–Hückel law to estimate <span class="math inline">\(\gamma\)</span> for H<span class="math inline">\(^+\)</span>, Mg<span class="math inline">\(^{2+}\)</span> and ATP<span class="math inline">\(^{4-}\)</span> at <span class="math inline">\(I = 0.25\)</span> M, and the resulting correction to <span class="math inline">\(\mu\)</span> of each.</li>
+<li><strong>Cold denaturation.</strong> Take <span class="math inline">\(\Delta G_{\mathrm{unf}}(T) = \Delta H_m(1-T/T_m) + \Delta C_P\left[T - T_m - T\ln(T/T_m)\right]\)</span>, with <span class="math inline">\(T_m = 333\)</span> K, <span class="math inline">\(\Delta H_m = 400\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>, <span class="math inline">\(\Delta C_P = 8\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>K<span class="math inline">\(^{-1}\)</span>. Find the temperature of maximal stability and the cold-denaturation temperature.</li>
+<li>Estimate the Born energy of transferring Na<span class="math inline">\(^+\)</span> (<span class="math inline">\(a = 0.18\)</span> nm) from water to the centre of a lipid bilayer (<span class="math inline">\(\varepsilon_r = 2\)</span>), and compare with <span class="math inline">\(RT\)</span>.</li>
+<li><strong>p<span class="math inline">\(K_a\)</span> shift.</strong> An Asp side chain (model p<span class="math inline">\(K_a\)</span> 4.0) is 0.5 nm from a Lys (<span class="math inline">\(+1\)</span>) in a region with <span class="math inline">\(\varepsilon_{\mathrm{eff}} = 30\)</span>. Estimate its p<span class="math inline">\(K_a\)</span> at low ionic strength and at <span class="math inline">\(I = 0.15\)</span> M, using a screened Coulomb interaction.</li>
+<li>Using <a href="#eq-two-site-pka" class="quarto-xref">Equation&nbsp;<span>6.8</span></a> with <span class="math inline">\(\mathrm pK_1 = \mathrm pK_2 = 5\)</span> and <span class="math inline">\(W = 2RT\ln10\)</span>, compute and plot <span class="math inline">\(\bar\nu(\mathrm{pH})\)</span>. Show that the curve has two inflection points about two p<span class="math inline">\(K\)</span> units apart.</li>
+<li>A protein’s unfolding free energy decreases by 6 kJ mol<span class="math inline">\(^{-1}\)</span> when the pH drops from 6 to 5 at 298 K. How many protons does unfolding take up on average in this range?</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="6.9.1">
+<h3 data-number="6.9.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">6.9.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>Compute the second virial coefficient of a Lennard-Jones fluid by numerical quadrature and find the Boyle temperature.</li>
+<li>[S] Compute the titration curve of two interacting acidic sites with intrinsic p<span class="math inline">\(K_a\)</span> 4.5 and 5.0 and interaction energies 0–6 kJ mol<span class="math inline">\(^{-1}\)</span>; plot the apparent Hill coefficient of the titration as a function of the interaction.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Alberty2003" class="csl-entry" role="listitem">
+Alberty, Robert A. 2003. <em>Thermodynamics of Biochemical Reactions</em>. Wiley-Interscience.
+</div>
+<div id="ref-Chandler2005" class="csl-entry" role="listitem">
+Chandler, David. 2005. <span>“Interfaces and the Driving Force of Hydrophobic Assembly.”</span> <em>Nature</em> 437: 640–47.
+</div>
+<div id="ref-Hill1960" class="csl-entry" role="listitem">
+Hill, Terrell L. 1960. <em>An Introduction to Statistical Thermodynamics</em>. Addison-Wesley.
+</div>
+<div id="ref-Israelachvili2011" class="csl-entry" role="listitem">
+Israelachvili, Jacob N. 2011. <em>Intermolecular and Surface Forces</em>. 3rd ed. Academic Press.
+</div>
+<div id="ref-Santillan2014" class="csl-entry" role="listitem">
+Santillán, Moisés. 2014. <em>Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</em>. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer. <a href="https://doi.org/10.1007/978-3-319-06689-9">https://doi.org/10.1007/978-3-319-06689-9</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/05-quantum-statistical-mechanics.html" class="pagination-link" aria-label="Quantum statistical mechanics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-macromolecules.html" class="pagination-link" aria-label="Statistical mechanics of macromolecules">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/06-interacting-systems-solutions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

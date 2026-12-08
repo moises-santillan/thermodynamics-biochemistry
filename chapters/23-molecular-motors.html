@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>23&nbsp; Molecular motors and free-energy transduction – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../chapters/22-ion-channels-transport.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/23-molecular-motors.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#life-at-low-reynolds-number" id="toc-life-at-low-reynolds-number" class="nav-link active" data-scroll-target="#life-at-low-reynolds-number"><span class="header-section-number">23.1</span> Life at low Reynolds number</a></li>
+  <li><a href="#a-minimal-chemomechanical-cycle" id="toc-a-minimal-chemomechanical-cycle" class="nav-link" data-scroll-target="#a-minimal-chemomechanical-cycle"><span class="header-section-number">23.2</span> A minimal chemomechanical cycle</a>
+  <ul class="collapse">
+  <li><a href="#stall-force" id="toc-stall-force" class="nav-link" data-scroll-target="#stall-force"><span class="header-section-number">23.2.1</span> Stall force</a></li>
+  <li><a href="#efficiency-and-power" id="toc-efficiency-and-power" class="nav-link" data-scroll-target="#efficiency-and-power"><span class="header-section-number">23.2.2</span> Efficiency and power</a></li>
+  <li><a href="#loose-coupling" id="toc-loose-coupling" class="nav-link" data-scroll-target="#loose-coupling"><span class="header-section-number">23.2.3</span> Loose coupling</a></li>
+  </ul></li>
+  <li><a href="#ratchets-rectifying-brownian-motion" id="toc-ratchets-rectifying-brownian-motion" class="nav-link" data-scroll-target="#ratchets-rectifying-brownian-motion"><span class="header-section-number">23.3</span> Ratchets: rectifying Brownian motion</a></li>
+  <li><a href="#fluctuations-of-motors" id="toc-fluctuations-of-motors" class="nav-link" data-scroll-target="#fluctuations-of-motors"><span class="header-section-number">23.4</span> Fluctuations of motors</a></li>
+  <li><a href="#atp-synthase-a-reversible-motor" id="toc-atp-synthase-a-reversible-motor" class="nav-link" data-scroll-target="#atp-synthase-a-reversible-motor"><span class="header-section-number">23.5</span> ATP synthase: a reversible motor</a></li>
+  <li><a href="#epilogue-the-four-viewpoints-once-more" id="toc-epilogue-the-four-viewpoints-once-more" class="nav-link" data-scroll-target="#epilogue-the-four-viewpoints-once-more"><span class="header-section-number">23.6</span> Epilogue: the four viewpoints, once more</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">23.7</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">23.8</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">23.9</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">23.9.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/23-molecular-motors.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/23-molecular-motors.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-motors" class="quarto-section-identifier"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>explain why motors operate at low Reynolds number and how this shapes their mechanics;</li>
+<li>analyse a chemomechanical cycle: velocity, stall force and efficiency;</li>
+<li>distinguish Brownian ratchets from power strokes;</li>
+<li>relate motor fluctuations to dissipation through the uncertainty relation;</li>
+<li>describe ATP synthase as a reversible free-energy converter.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Units.</strong> Motors are studied one molecule at a time, with forces in pN and steps in nm, so this chapter gives energies per molecule: <span class="math inline">\(\Delta\mu\)</span> is the free energy of hydrolysis of <em>one</em> ATP, in <span class="math inline">\(k_{\mathrm{B}}T\)</span> or pN nm. At 310 K, <span class="math inline">\(1\,k_{\mathrm{B}}T = 4.28\)</span> pN nm, and <span class="math inline">\(\Delta\mu\approx20\,k_{\mathrm{B}}T\approx85\)</span> pN nm corresponds to about 50 kJ mol<span class="math inline">\(^{-1}\)</span> (<a href="../appendices/A-units-and-conventions.html#tbl-energy-units" class="quarto-xref">Table&nbsp;<span>A.1</span></a>).</p>
+</div>
+</div>
+</div>
+<p>Kinesin carries vesicles along microtubules in 8 nm steps. Myosin pulls actin filaments in muscle. The F<span class="math inline">\(_1\)</span>-ATPase rotates in 120° steps, and ATP synthase runs the same rotary mechanism backwards to make ATP from a proton gradient. These <strong>molecular motors</strong> convert chemical free energy into mechanical work, at the scale of nanometres and piconewtons, in an environment where thermal fluctuations are as large as the forces they produce. They are the ideal systems on which to apply all the threads of this book: free-energy landscapes, stochastic kinetics with local detailed balance, nonequilibrium steady states, and the trade-offs between efficiency, speed and precision of stochastic thermodynamics <span class="citation" data-cites="Howard2001 Julicher1997">(<a href="../references.html#ref-Howard2001" role="doc-biblioref">Howard 2001</a>; <a href="../references.html#ref-Julicher1997" role="doc-biblioref">Jülicher et al. 1997</a>)</span>.</p>
+<p>As in <a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>, energies per molecule are natural here. Useful numbers at 300 K: <span class="math inline">\(k_{\mathrm{B}}T\approx4.1\)</span> pN nm, and <span class="math inline">\(\Delta\mu_{\mathrm{ATP}}\approx50\)</span>–60 kJ mol<span class="math inline">\(^{-1}\)</span> in vivo, i.e.&nbsp;<span class="math inline">\(20\)</span>–<span class="math inline">\(24\,k_{\mathrm{B}}T\approx85\)</span>–100 pN nm per molecule.</p>
+<section id="life-at-low-reynolds-number" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="life-at-low-reynolds-number"><span class="header-section-number">23.1</span> Life at low Reynolds number</h2>
+<p>For a motor protein moving through water, inertia is irrelevant (<a href="17-brownian-motion.html" class="quarto-xref"><span>Chapter 17</span></a>). If kinesin stopped hydrolysing ATP, it would coast for less than an ångström in less than a picosecond. Motion is overdamped: every step must be actively driven and is continuously opposed by viscous drag and buffeted by thermal noise. A motor does not “push” like a macroscopic engine. It <strong>rectifies</strong> thermal fluctuations, biasing a diffusive search using the free energy of ATP hydrolysis.</p>
+<p>Motors are also isothermal. Unlike heat engines, they do not use temperature differences, so the Carnot bound is irrelevant. Their efficiency bound is set by the free energy of the fuel: at best, all of <span class="math inline">\(\Delta\mu_{\mathrm{ATP}}\)</span> becomes work.</p>
+</section>
+<section id="a-minimal-chemomechanical-cycle" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="a-minimal-chemomechanical-cycle"><span class="header-section-number">23.2</span> A minimal chemomechanical cycle</h2>
+<p>Model a motor as a Markov process on a one-dimensional track with step size <span class="math inline">\(d\)</span>. In each mechanochemical cycle it hydrolyses one ATP and advances one step against an opposing load force <span class="math inline">\(f\)</span>. Let <span class="math inline">\(k_+\)</span> and <span class="math inline">\(k_-\)</span> be the propensities of completing a cycle forward or backward. Local detailed balance (<a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>) constrains their ratio by the free energy released per forward cycle: <span id="eq-motor-ldb"><span class="math display">\[
+\frac{k_+}{k_-} = e^{(\Delta\mu - fd)/k_{\mathrm{B}}T},
+\tag{23.1}\]</span></span> where <span class="math inline">\(\Delta\mu = \mu_{\mathrm{ATP}} - \mu_{\mathrm{ADP}} - \mu_{\mathrm{P_i}}\)</span> per molecule. The quantity <span class="math inline">\(\mathcal A = \Delta\mu - fd\)</span> is the <strong>cycle affinity</strong> (<a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>): the chemical drive minus the mechanical work done against the load. How the load affects each rate separately depends on where along the cycle the mechanical displacement occurs. A common parametrization is <span class="math display">\[
+k_+(f) = k_+^0e^{-\theta fd/k_{\mathrm{B}}T},\qquad k_-(f) = k_-^0e^{(1-\theta)fd/k_{\mathrm{B}}T},\qquad 0\le\theta\le1 .
+\]</span> The mean velocity and the rate of ATP consumption (tight coupling: one ATP per step) are <span class="math display">\[
+v = d\,(k_+ - k_-),\qquad r_{\mathrm{ATP}} = k_+ - k_- .
+\]</span></p>
+<div id="fig-ch23-landscape" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch23-landscape-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch23-landscape.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch23-landscape-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.1: Free-energy profile of a motor along its track. Each step releases the cycle affinity <span class="math inline">\(\Delta\mu - fd\)</span>. An opposing load (red) tilts the landscape back, reducing the drop per step and the ratio <span class="math inline">\(k_+/k_-\)</span>; at stall the landscape is flat on average.
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch23-kinesin-cartoon" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch23-kinesin-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch23-kinesin-cartoon.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch23-kinesin-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.2: Schematic of kinesin walking hand over hand along a microtubule protofilament (not to scale). The ATP-bound head is attached; the rear head, after releasing phosphate, detaches and swings 16 nm forward, so the cargo advances <span class="math inline">\(d = 8\)</span> nm per ATP hydrolysed. An opposing load <span class="math inline">\(f\)</span> does work <span class="math inline">\(fd\)</span> against each step, which enters the cycle affinity <a href="#eq-motor-ldb" class="quarto-xref">Equation&nbsp;<span>23.1</span></a>.
+</figcaption>
+</figure>
+</div>
+<section id="stall-force" class="level3" data-number="23.2.1">
+<h3 data-number="23.2.1" class="anchored" data-anchor-id="stall-force"><span class="header-section-number">23.2.1</span> Stall force</h3>
+<p>The motor stops (<span class="math inline">\(v = 0\)</span>) when <span class="math inline">\(k_+ = k_-\)</span>, i.e.&nbsp;when the cycle affinity vanishes: <span id="eq-stall-force"><span class="math display">\[
+f_{\mathrm{stall}} = \frac{\Delta\mu}{d}.
+\tag{23.2}\]</span></span> At stall, the motor is at <em>equilibrium</em> with respect to the coupled process: hydrolysis and stepping balance exactly, and the motor can be pushed backwards with the synthesis of ATP by applying <span class="math inline">\(f&gt;f_{\mathrm{stall}}\)</span>. For kinesin, <span class="math inline">\(d = 8\)</span> nm and <span class="math inline">\(\Delta\mu\approx90\)</span> pN nm give <span class="math inline">\(f_{\mathrm{stall}}\le11\)</span> pN. Measured stall forces are 6–7 pN, implying that kinesin is not perfectly tightly coupled, or that part of <span class="math inline">\(\Delta\mu\)</span> is dissipated in steps that are not load-dependent. For F<span class="math inline">\(_1\)</span>-ATPase, the torque at stall times the 120° step angle is close to <span class="math inline">\(\Delta\mu_{\mathrm{ATP}}\)</span>: rotary motors approach tight coupling.</p>
+</section>
+<section id="efficiency-and-power" class="level3" data-number="23.2.2">
+<h3 data-number="23.2.2" class="anchored" data-anchor-id="efficiency-and-power"><span class="header-section-number">23.2.2</span> Efficiency and power</h3>
+<p>The thermodynamic efficiency is the ratio of mechanical output to chemical input: <span class="math display">\[
+\eta = \frac{f\,v}{\Delta\mu\,r_{\mathrm{ATP}}} = \frac{fd}{\Delta\mu}\qquad(\text{tight coupling}).
+\]</span> It approaches 1 as <span class="math inline">\(f\to f_{\mathrm{stall}}\)</span>, but then the velocity, and hence the power <span class="math inline">\(P = fv\)</span>, goes to zero: <strong>maximal efficiency requires reversible, infinitely slow operation.</strong> At finite speed, the motor dissipates <span class="math display">\[
+T\dot S_{\mathrm{i}} = r_{\mathrm{ATP}}(\Delta\mu - fd) = r_{\mathrm{ATP}}\,\mathcal A\ \ge0 .
+\]</span> Maximizing the power over the load gives an efficiency at maximum power that depends on <span class="math inline">\(\theta\)</span> and on the kinetics. In the linear-response regime (<span class="math inline">\(\mathcal A\ll k_{\mathrm{B}}T\)</span>) it is exactly <span class="math inline">\(1/2\)</span>, in agreement with the general linear result of <a href="13-linear-irreversible-thermodynamics.html" class="quarto-xref"><span>Chapter 13</span></a> (<a href="13-linear-irreversible-thermodynamics.html#eq-eta-max" class="quarto-xref">Equation&nbsp;<span>13.9</span></a> with <span class="math inline">\(q=1\)</span>, operated at maximum power). Far from equilibrium it can be larger or smaller. Real motors operate far from equilibrium (<span class="math inline">\(\Delta\mu\approx20k_{\mathrm{B}}T\)</span>), and different motors appear to be optimized for different objectives: speed (myosin in fast muscle), processivity (kinesin), or efficiency (F<span class="math inline">\(_1\)</span>).</p>
+<div id="fig-ch23-force-velocity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch23-force-velocity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch23-force-velocity.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch23-force-velocity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.3: Force–velocity, power and efficiency of the minimal tightly coupled motor model (<span class="math inline">\(\Delta\mu = 20k_{\mathrm{B}}T\)</span>, <span class="math inline">\(\theta = \frac12\)</span>). Velocity falls with load and vanishes at the stall force <span class="math inline">\(\Delta\mu/d\)</span>; efficiency rises linearly to 1 at stall, where the power is zero.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="loose-coupling" class="level3" data-number="23.2.3">
+<h3 data-number="23.2.3" class="anchored" data-anchor-id="loose-coupling"><span class="header-section-number">23.2.3</span> Loose coupling</h3>
+<p>If the motor can sometimes hydrolyse ATP without stepping, or step without hydrolysing (a “slip”), the cycle network has more than one cycle (<a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>): a productive cycle with affinity <span class="math inline">\(\Delta\mu - fd\)</span>, a futile cycle with affinity <span class="math inline">\(\Delta\mu\)</span>, and possibly a purely mechanical cycle with affinity <span class="math inline">\(-fd\)</span>. The degree of coupling <span class="math inline">\(q&lt;1\)</span> (<a href="13-linear-irreversible-thermodynamics.html" class="quarto-xref"><span>Chapter 13</span></a>) then limits the maximal efficiency below 1 even at stall, according to <a href="13-linear-irreversible-thermodynamics.html#eq-eta-max" class="quarto-xref">Equation&nbsp;<span>13.9</span></a>.</p>
+</section>
+</section>
+<section id="ratchets-rectifying-brownian-motion" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="ratchets-rectifying-brownian-motion"><span class="header-section-number">23.3</span> Ratchets: rectifying Brownian motion</h2>
+<p>How can a mechanism that merely changes the shape of a free-energy landscape produce directed motion? Consider a Brownian particle (<a href="17-brownian-motion.html" class="quarto-xref"><span>Chapter 17</span></a>) on a periodic, asymmetric (sawtooth) potential.</p>
+<p><strong>No motion at equilibrium.</strong> If the potential is static, the stationary state is the Boltzmann distribution with zero current, however asymmetric the sawtooth. Rectifying thermal noise without a free-energy source is forbidden by the second law. This is the point of Feynman’s ratchet-and-pawl analysis: a ratchet at uniform temperature does not turn.</p>
+<p><strong>Flashing ratchet.</strong> If the potential is switched on and off stochastically, with switching driven by a chemical reaction that does <em>not</em> satisfy detailed balance with the particle’s position, a net current appears. While the potential is off, the particle diffuses symmetrically. When it is switched back on, the asymmetry of the sawtooth makes it more likely to be captured in the next well forward than backward. ATP binding, hydrolysis and product release play the role of the switch, changing the motor’s affinity for its track. The free energy of hydrolysis is what breaks detailed balance. In the language of <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>, the joint process (position × chemical state) has driven cycles whose affinity is <span class="math inline">\(\Delta\mu - fd\)</span>.</p>
+<p>Ratchet models and discrete-state kinetic models are two descriptions of the same physics, at different levels of coarse-graining (<a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a>). The landscape picture explains the mechanism; the discrete model fits the data.</p>
+<div id="fig-ch23-ratchet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch23-ratchet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch23-ratchet.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch23-ratchet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.4: Flashing ratchet. With the asymmetric sawtooth on (top), particles sit in the minima. When it is switched off (bottom), they diffuse symmetrically (shaded). On switching back on, particles that have diffused past the nearby maximum on the steep side (grey dotted, to the left) fall into the neighbouring well, whereas reaching the well on the other side requires passing the distant maximum (red dotted). The net drift is therefore toward the steep side of the teeth. Switching driven by ATP hydrolysis breaks detailed balance and produces net motion.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="fluctuations-of-motors" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="fluctuations-of-motors"><span class="header-section-number">23.4</span> Fluctuations of motors</h2>
+<p>Single-molecule experiments record individual trajectories of motors: staircases of forward and occasional backward steps with random dwell times. Two statistics are particularly informative.</p>
+<p><strong>Randomness parameter.</strong> For displacement <span class="math inline">\(x(t)\)</span> measured over long times, <span class="math display">\[
+r = \lim_{t\to\infty}\frac{\operatorname{Var}(x(t))}{d\,\langle x(t)\rangle}.
+\]</span> A single rate-limiting step per cycle gives <span class="math inline">\(r = 1\)</span> (Poisson stepping). <span class="math inline">\(n\)</span> equal sequential irreversible steps give <span class="math inline">\(r = 1/n\)</span>. Measurements of <span class="math inline">\(r\approx0.5\)</span> for kinesin at saturating ATP showed that each 8 nm step involves at least two rate-limiting transitions.</p>
+<p><strong>Thermodynamic uncertainty relation.</strong> By <a href="19-stochastic-thermodynamics.html#eq-tur" class="quarto-xref">Equation&nbsp;<span>19.8</span></a>, applied to the displacement, <span class="math display">\[
+\frac{\operatorname{Var}(x(t))}{\langle x(t)\rangle^2}\ge\frac{2k_{\mathrm{B}}}{\dot S_{\mathrm{i}}t} = \frac{2k_{\mathrm{B}}T}{r_{\mathrm{ATP}}\,\mathcal A\,t},
+\]</span> which with <span class="math inline">\(\langle x\rangle = d\,r_{\mathrm{ATP}}t\)</span> gives <span class="math inline">\(r\ge2k_{\mathrm{B}}T/\mathcal A\)</span>. With <span class="math inline">\(\mathcal A\approx20k_{\mathrm{B}}T\)</span> at zero load, <span class="math inline">\(r\ge0.1\)</span>: the measured <span class="math inline">\(r\approx0.5\)</span> is consistent with the bound and shows that kinesin is about five times less precise than thermodynamics would allow. As the load approaches stall, <span class="math inline">\(\mathcal A\to0\)</span>, and stepping necessarily becomes very irregular. The TUR also works in reverse: from measured velocity and variance, a lower bound on the dissipation of an uncharacterized motor can be inferred.</p>
+<div id="fig-ch23-stepping" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch23-stepping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch23-stepping.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch23-stepping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.5: Simulated stepping trajectories of a motor with 8 nm steps. Near stall (red, smaller <span class="math inline">\(k_+/k_-\)</span>) backward steps are frequent and the motion is irregular. Far from stall (blue) stepping is almost unidirectional. The thermodynamic uncertainty relation bounds this irregularity by the dissipation.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="atp-synthase-a-reversible-motor" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="atp-synthase-a-reversible-motor"><span class="header-section-number">23.5</span> ATP synthase: a reversible motor</h2>
+<p>ATP synthase couples two rotary motors on a common shaft. F<span class="math inline">\(_{\mathrm{o}}\)</span>, in the membrane, is driven by protons flowing down the proton-motive force. F<span class="math inline">\(_1\)</span>, in the matrix, synthesizes ATP from ADP and P<span class="math inline">\(_{\mathrm{i}}\)</span> in three catalytic sites that change conformation as the shaft rotates. One full turn translocates <span class="math inline">\(n_c\)</span> protons (the number of c-subunits, 8–15 depending on the organism) and makes 3 ATP. The overall cycle affinity per turn is <span class="math display">\[
+\mathcal A_{\mathrm{turn}} = n_c\,|\Delta\tilde\mu_{\mathrm H^+}| - 3\,\Delta G_{\mathrm{synth}}.
+\]</span> With mammalian values (<span class="math inline">\(n_c = 8\)</span>, <span class="math inline">\(|\Delta\tilde\mu_{\mathrm H^+}|\approx20\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>, <span class="math inline">\(\Delta G_{\mathrm{synth}}\approx52\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>), <span class="math inline">\(\mathcal A_{\mathrm{turn}}\approx160 - 156 = 4\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> per mole of turns, just above zero. Only the protons passing through the rotor are counted here; the additional proton used to import phosphate (included in the overall budget of <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>) belongs to a separate transport step. Depending on conditions the synthase runs either way: it synthesizes ATP when the proton-motive force is high and hydrolyses ATP to pump protons when it is low, as in anaerobic bacteria. It is the clearest biological illustration of the principle that <strong>energy converters near equilibrium are reversible, and their direction is set by the sign of the cycle affinity.</strong> That the cell operates it so close to stall suggests it is selected for efficiency rather than for speed, with the cycle affinity tuned by the c-ring stoichiometry to the organism’s proton-motive force.</p>
+</section>
+<section id="epilogue-the-four-viewpoints-once-more" class="level2" data-number="23.6">
+<h2 data-number="23.6" class="anchored" data-anchor-id="epilogue-the-four-viewpoints-once-more"><span class="header-section-number">23.6</span> Epilogue: the four viewpoints, once more</h2>
+<p>Molecular motors bring together every viewpoint of this book:</p>
+<ul>
+<li><strong>Thermodynamics</strong> fixes the stall force, the maximal efficiency and the direction of operation through the cycle affinity <span class="math inline">\(\Delta\mu - fd\)</span>.</li>
+<li><strong>Deterministic kinetics</strong> gives force–velocity relations from load-dependent rate constants.</li>
+<li><strong>Stochastic kinetics</strong> describes the stepping trajectories, dwell times, back steps and randomness parameter.</li>
+<li><strong>The energy landscape</strong>, through Kramers’ theory and ratchet models, explains how a chemical reaction changing a landscape produces directed motion, and why local detailed balance ties rates to free energies.</li>
+</ul>
+<p>None of these viewpoints is complete on its own, and together they are consistent. The same is true of the enzymes, genes, channels and pumps of the preceding chapters. That consistency between kinetics, fluctuations, energy landscapes and thermodynamics is what this book has tried to make visible.</p>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: The torque of F<span class="math inline">\(_1\)</span>-ATPase
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>F<span class="math inline">\(_1\)</span>-ATPase rotates its central shaft in 120° steps, one per ATP hydrolysed. Under conditions where <span class="math inline">\(\Delta\mu_{\mathrm{ATP}}\approx90\)</span> pN nm per molecule (about 54 kJ mol<span class="math inline">\(^{-1}\)</span>), perfect conversion of chemical free energy into rotation would give a stall torque <span class="math display">\[
+\tau_{\mathrm{stall}} = \frac{\Delta\mu}{2\pi/3} = \frac{90}{2.09} = 43\ \text{pN nm}.
+\]</span> Single-molecule measurements with attached actin filaments or beads give torques of about 40 pN nm, so F<span class="math inline">\(_1\)</span> converts the free energy of ATP into mechanical work with nearly 100 % efficiency at stall. For comparison, kinesin stalls at about half of its maximal possible force (Exercise 3). This difference reflects the tight coupling of the rotary mechanism, and is the reason ATP synthase can run backwards and make ATP when driven by the proton flow through F<span class="math inline">\(_o\)</span>.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="23.7">
+<h2 data-number="23.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">23.7</span> Summary</h2>
+<ul>
+<li>Molecular motors are isothermal, overdamped energy converters that rectify thermal motion with chemical free energy.</li>
+<li>Local detailed balance gives <span class="math inline">\(k_+/k_- = e^{(\Delta\mu - fd)/k_{\mathrm{B}}T}\)</span>; stall occurs at <span class="math inline">\(f_{\mathrm{stall}} = \Delta\mu/d\)</span> for tight coupling.</li>
+<li>Efficiency approaches 1 only at stall (zero power); loose coupling lowers the maximal efficiency.</li>
+<li>Ratchets move only when detailed balance is broken by a free-energy source.</li>
+<li>The randomness parameter counts rate-limiting steps; the TUR bounds precision by dissipation, <span class="math inline">\(r\ge2k_{\mathrm{B}}T/\mathcal A\)</span>.</li>
+<li>ATP synthase operates close to stall and is reversible, its direction set by the sign of <span class="math inline">\(n_c|\Delta\tilde\mu_{\mathrm H^+}| - 3\Delta G_{\mathrm{synth}}\)</span>.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="23.8">
+<h2 data-number="23.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">23.8</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Howard2001">Howard (<a href="../references.html#ref-Howard2001" role="doc-biblioref">2001</a>)</span>: mechanics and biochemistry of motor proteins.</li>
+<li><span class="citation" data-cites="Julicher1997">Jülicher et al. (<a href="../references.html#ref-Julicher1997" role="doc-biblioref">1997</a>)</span>: a review of motor models, including ratchets.</li>
+<li><span class="citation" data-cites="KolomeiskyFisher2007">Kolomeisky and Fisher (<a href="../references.html#ref-KolomeiskyFisher2007" role="doc-biblioref">2007</a>)</span>: discrete stochastic models of motors and their fluctuations.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="23.9">
+<h2 data-number="23.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">23.9</span> Exercises</h2>
+<ol type="1">
+<li>For the minimal motor model with <span class="math inline">\(\theta = 1/2\)</span>, compute the force–velocity curve and the power <span class="math inline">\(P(f)\)</span>. Find the efficiency at maximum power for <span class="math inline">\(\Delta\mu = 20k_{\mathrm{B}}T\)</span> and compare with the linear-response value <span class="math inline">\(1/2\)</span>.</li>
+<li>Show that in the linear-response regime the efficiency at maximum power of a tightly coupled motor is exactly <span class="math inline">\(1/2\)</span>.</li>
+<li>Kinesin has <span class="math inline">\(d = 8\)</span> nm and stalls at 6.5 pN in 1 mM ATP, 10 μM ADP, 1 mM P<span class="math inline">\(_{\mathrm{i}}\)</span>. Taking <span class="math inline">\(\Delta G'^\circ_{\mathrm{ATP}} = -30.5\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>, compute <span class="math inline">\(\Delta\mu\)</span> and the efficiency at stall.</li>
+<li>Model a motor with a productive cycle and a futile cycle (hydrolysis without stepping, rate <span class="math inline">\(k_{\mathrm{f}}\)</span>). Compute the velocity, ATP consumption and efficiency as functions of load, and identify the degree of coupling.</li>
+<li>Derive the randomness parameter for a motor whose cycle consists of two sequential irreversible steps with rates <span class="math inline">\(k_1\)</span> and <span class="math inline">\(k_2\)</span>, and show that <span class="math inline">\(1/2\le r\le1\)</span>.</li>
+<li>Show that a Brownian particle in a static asymmetric periodic potential has zero stationary current. Then argue qualitatively why switching the potential on and off at random generates a current, and which quantity plays the role of the cycle affinity.</li>
+<li>For ATP synthase with <span class="math inline">\(n_c = 10\)</span> (yeast) and <span class="math inline">\(n_c = 15\)</span> (some cyanobacteria), compute the minimal <span class="math inline">\(|\Delta\tilde\mu_{\mathrm H^+}|\)</span> that allows ATP synthesis at <span class="math inline">\(\Delta G_{\mathrm{synth}} = 50\)</span> kJ mol<span class="math inline">\(^{-1}\)</span>.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="23.9.1">
+<h3 data-number="23.9.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">23.9.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] Simulate the minimal two-state motor under load, measure velocity and diffusion coefficient, and compare the TUR bound with the observed precision as the load approaches stall.</li>
+<li>Simulate a flashing ratchet with a sawtooth potential and find the switching rate that maximizes the drift velocity.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Howard2001" class="csl-entry" role="listitem">
+Howard, Jonathon. 2001. <em>Mechanics of Motor Proteins and the Cytoskeleton</em>. Sinauer.
+</div>
+<div id="ref-Julicher1997" class="csl-entry" role="listitem">
+Jülicher, Frank, Armand Ajdari, and Jacques Prost. 1997. <span>“Modeling Molecular Motors.”</span> <em>Reviews of Modern Physics</em> 69: 1269–81. <a href="https://doi.org/10.1103/RevModPhys.69.1269">https://doi.org/10.1103/RevModPhys.69.1269</a>.
+</div>
+<div id="ref-KolomeiskyFisher2007" class="csl-entry" role="listitem">
+Kolomeisky, Anatoly B., and Michael E. Fisher. 2007. <span>“Molecular Motors: A Theorist’s Perspective.”</span> <em>Annual Review of Physical Chemistry</em> 58: 675–95.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/22-ion-channels-transport.html" class="pagination-link" aria-label="Ion channels and membrane transport">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/23-molecular-motors.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Mixtures, solutions and phase equilibria – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-classical-statistical-mechanics.html" rel="next">
+<link href="../chapters/02-formal-structure.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-concepts-and-laws.html">Equilibrium thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/03-mixtures-solutions-phases.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#partial-molar-quantities" id="toc-partial-molar-quantities" class="nav-link active" data-scroll-target="#partial-molar-quantities"><span class="header-section-number">3.1</span> Partial molar quantities</a></li>
+  <li><a href="#the-ideal-gas-and-the-logarithm" id="toc-the-ideal-gas-and-the-logarithm" class="nav-link" data-scroll-target="#the-ideal-gas-and-the-logarithm"><span class="header-section-number">3.2</span> The ideal gas and the logarithm</a></li>
+  <li><a href="#ideal-solutions" id="toc-ideal-solutions" class="nav-link" data-scroll-target="#ideal-solutions"><span class="header-section-number">3.3</span> Ideal solutions</a></li>
+  <li><a href="#ideal-dilute-solutions-and-standard-states" id="toc-ideal-dilute-solutions-and-standard-states" class="nav-link" data-scroll-target="#ideal-dilute-solutions-and-standard-states"><span class="header-section-number">3.4</span> Ideal-dilute solutions and standard states</a></li>
+  <li><a href="#activities-and-activity-coefficients" id="toc-activities-and-activity-coefficients" class="nav-link" data-scroll-target="#activities-and-activity-coefficients"><span class="header-section-number">3.5</span> Activities and activity coefficients</a>
+  <ul class="collapse">
+  <li><a href="#excess-functions-and-regular-solutions" id="toc-excess-functions-and-regular-solutions" class="nav-link" data-scroll-target="#excess-functions-and-regular-solutions"><span class="header-section-number">3.5.1</span> Excess functions and regular solutions</a></li>
+  </ul></li>
+  <li><a href="#phase-equilibria" id="toc-phase-equilibria" class="nav-link" data-scroll-target="#phase-equilibria"><span class="header-section-number">3.6</span> Phase equilibria</a>
+  <ul class="collapse">
+  <li><a href="#conditions-of-equilibrium-between-phases" id="toc-conditions-of-equilibrium-between-phases" class="nav-link" data-scroll-target="#conditions-of-equilibrium-between-phases"><span class="header-section-number">3.6.1</span> Conditions of equilibrium between phases</a></li>
+  <li><a href="#the-gibbs-phase-rule" id="toc-the-gibbs-phase-rule" class="nav-link" data-scroll-target="#the-gibbs-phase-rule"><span class="header-section-number">3.6.2</span> The Gibbs phase rule</a></li>
+  <li><a href="#clapeyron-equation" id="toc-clapeyron-equation" class="nav-link" data-scroll-target="#clapeyron-equation"><span class="header-section-number">3.6.3</span> Clapeyron equation</a></li>
+  <li><a href="#phase-separation-in-solutions" id="toc-phase-separation-in-solutions" class="nav-link" data-scroll-target="#phase-separation-in-solutions"><span class="header-section-number">3.6.4</span> Phase separation in solutions</a></li>
+  </ul></li>
+  <li><a href="#colligative-properties" id="toc-colligative-properties" class="nav-link" data-scroll-target="#colligative-properties"><span class="header-section-number">3.7</span> Colligative properties</a>
+  <ul class="collapse">
+  <li><a href="#freezing-point-depression-and-boiling-point-elevation" id="toc-freezing-point-depression-and-boiling-point-elevation" class="nav-link" data-scroll-target="#freezing-point-depression-and-boiling-point-elevation"><span class="header-section-number">3.7.1</span> Freezing-point depression and boiling-point elevation</a></li>
+  <li><a href="#osmotic-pressure" id="toc-osmotic-pressure" class="nav-link" data-scroll-target="#osmotic-pressure"><span class="header-section-number">3.7.2</span> Osmotic pressure</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">3.8</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">3.9</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3.10</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">3.10.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/03-mixtures-solutions-phases.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-concepts-and-laws.html">Equilibrium thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/03-mixtures-solutions-phases.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mixtures" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>define partial molar quantities and use the Gibbs–Duhem relation;</li>
+<li>explain the origin of the <span class="math inline">\(RT\ln c\)</span> term and the meaning of a standard chemical potential;</li>
+<li>use activities to describe non-ideal solutions;</li>
+<li>derive phase-equilibrium conditions and colligative properties;</li>
+<li>calculate osmotic pressure and Donnan equilibria.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Biochemistry happens in aqueous solution. Before we can write the chemical potential of ATP, a protein or a proton, we must understand how the chemical potential of a substance depends on the composition of the mixture it is in. This chapter develops the thermodynamics of mixtures: partial molar quantities, ideal and ideal-dilute solutions, standard states and activities, phase equilibria and the colligative properties, of which osmotic pressure is the most important for cells.</p>
+<section id="partial-molar-quantities" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="partial-molar-quantities"><span class="header-section-number">3.1</span> Partial molar quantities</h2>
+<p>Let <span class="math inline">\(X\)</span> be any extensive property of a mixture (volume, enthalpy, entropy, Gibbs energy) at given <span class="math inline">\(T\)</span> and <span class="math inline">\(P\)</span>. The <strong>partial molar quantity</strong> of component <span class="math inline">\(i\)</span> is <span class="math display">\[
+\bar X_i = \left(\frac{\partial X}{\partial N_i}\right)_{T,P,N_{j\ne i}} .
+\]</span> Because <span class="math inline">\(X\)</span> is homogeneous of degree one in the <span class="math inline">\(N_i\)</span> at fixed <span class="math inline">\(T\)</span> and <span class="math inline">\(P\)</span>, Euler’s theorem gives <span id="eq-partial-molar"><span class="math display">\[
+X = \sum_i N_i\bar X_i ,\qquad \sum_iN_i\,\mathrm{d}\bar X_i = 0 \quad (T,P \text{ fixed}).
+\tag{3.1}\]</span></span> The chemical potential is the partial molar Gibbs energy, <span class="math inline">\(\mu_i = \bar G_i\)</span>, and <span class="math inline">\(G = \sum_iN_i\mu_i\)</span>. Partial molar quantities can be negative: adding MgSO<span class="math inline">\(_4\)</span> to a large amount of water decreases the volume, because the ions order and compress nearby water (electrostriction).</p>
+<p>From <span class="math inline">\(\mu_i = \bar H_i - T\bar S_i\)</span> and the Maxwell relations of <a href="02-formal-structure.html" class="quarto-xref"><span>Chapter 2</span></a>, <span class="math display">\[
+\left(\frac{\partial\mu_i}{\partial T}\right)_{P,N} = -\bar S_i,\qquad \left(\frac{\partial\mu_i}{\partial P}\right)_{T,N} = \bar V_i,\qquad
+\left(\frac{\partial(\mu_i/T)}{\partial T}\right)_{P,N} = -\frac{\bar H_i}{T^2}.
+\]</span></p>
+</section>
+<section id="the-ideal-gas-and-the-logarithm" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="the-ideal-gas-and-the-logarithm"><span class="header-section-number">3.2</span> The ideal gas and the logarithm</h2>
+<p>For a pure ideal gas, <span class="math inline">\(v = RT/P\)</span> and <span class="math inline">\((\partial\mu/\partial P)_T = v\)</span>. Integrating from a standard pressure <span class="math inline">\(P^\circ\)</span> (1 bar): <span id="eq-mu-ideal-gas"><span class="math display">\[
+\mu(T,P) = \mu^\circ(T) + RT\ln\frac{P}{P^\circ}.
+\tag{3.2}\]</span></span> In a mixture of ideal gases each component behaves as if alone, with its partial pressure <span class="math inline">\(P_i = x_iP\)</span>: <span class="math display">\[
+\mu_i = \mu_i^\circ(T) + RT\ln\frac{P_i}{P^\circ} = \mu_i^\circ(T) + RT\ln\frac{P}{P^\circ} + RT\ln x_i .
+\]</span> The logarithm of a concentration-like variable is the signature of entropy of dilution. Its origin is statistical: it counts the ways of placing molecules in space (<a href="04-classical-statistical-mechanics.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
+</section>
+<section id="ideal-solutions" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="ideal-solutions"><span class="header-section-number">3.3</span> Ideal solutions</h2>
+<p>A liquid mixture is <strong>ideal</strong> if, for all compositions, <span id="eq-ideal-solution"><span class="math display">\[
+\mu_i(T,P,x) = \mu_i^*(T,P) + RT\ln x_i ,
+\tag{3.3}\]</span></span> where <span class="math inline">\(\mu_i^*\)</span> is the chemical potential of pure liquid <span class="math inline">\(i\)</span>. Equilibrium with the vapour, <span class="math inline">\(\mu_i^{\mathrm{liq}} = \mu_i^{\mathrm{gas}}\)</span>, then gives <strong>Raoult’s law</strong>: <span class="math inline">\(P_i = x_iP_i^*\)</span>, with <span class="math inline">\(P_i^*\)</span> the vapour pressure of pure <span class="math inline">\(i\)</span>.</p>
+<p>The Gibbs energy of mixing, <span class="math inline">\(\Delta_{\mathrm{mix}}G = G - \sum_iN_i\mu_i^*\)</span>, of an ideal solution is <span class="math display">\[
+\Delta_{\mathrm{mix}}G = RT\sum_iN_i\ln x_i,\qquad \Delta_{\mathrm{mix}}S = -R\sum_iN_i\ln x_i,\qquad \Delta_{\mathrm{mix}}H = \Delta_{\mathrm{mix}}V = 0 .
+\]</span> Mixing is driven purely by entropy, with the same expression found for ideal gases in <a href="01-concepts-and-laws.html" class="quarto-xref"><span>Chapter 1</span></a>. Ideal solutions occur when the components are similar in size and interactions (benzene–toluene). Aqueous solutions of biomolecules are not ideal in this sense, but they are often <strong>ideal-dilute</strong>.</p>
+</section>
+<section id="ideal-dilute-solutions-and-standard-states" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="ideal-dilute-solutions-and-standard-states"><span class="header-section-number">3.4</span> Ideal-dilute solutions and standard states</h2>
+<p>In a dilute solution of solutes in a solvent (index 0), each solute molecule is surrounded only by solvent. Its environment does not change as more solute is added, as long as solute molecules rarely meet. Its chemical potential then depends on concentration only through the entropy of dilution: <span id="eq-mu-dilute"><span class="math display">\[
+\mu_i = \mu_i^\circ(T,P) + RT\ln\frac{c_i}{c^\circ}\qquad(\text{solute, dilute}),
+\tag{3.4}\]</span></span> with standard concentration <span class="math inline">\(c^\circ = 1\)</span> mol L<span class="math inline">\(^{-1}\)</span>. Equivalently, using mole fractions or molalities <span class="math inline">\(m_i\)</span> (mol kg<span class="math inline">\(^{-1}\)</span> of solvent), with different values of the standard chemical potential. In dilute aqueous solution, <span class="math inline">\(m_i\approx c_i\)</span> numerically to within about 0.3 % at 25 °C.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The meaning of <span class="math inline">\(\mu^\circ\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The standard chemical potential <span class="math inline">\(\mu_i^\circ\)</span> of a solute is the chemical potential it <em>would have</em> at <span class="math inline">\(c_i = c^\circ\)</span> if the solution remained ideal-dilute up to that concentration. It is a hypothetical state, not the pure solute. It contains the solute’s internal free energy <em>and</em> its interaction with the solvent. In statistical terms (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>), <span class="math inline">\(\mu_i^\circ\)</span> is the solvation free energy plus the internal free energy of the molecule, expressed per mole at the reference concentration.</p>
+</div>
+</div>
+<p>Applying Gibbs–Duhem to <a href="#eq-mu-dilute" class="quarto-xref">Equation&nbsp;<span>3.4</span></a> shows that the solvent obeys Raoult’s law in the same limit: <span id="eq-solvent-mu"><span class="math display">\[
+\mu_0 = \mu_0^* + RT\ln x_0 \approx \mu_0^* - RT\sum_{i\ne0}x_i \approx \mu_0^* - RT\,\bar V_0\sum_{i\ne0}c_i .
+\tag{3.5}\]</span></span> The solvent’s chemical potential is lowered in proportion to the <em>total</em> solute concentration, regardless of the solutes’ chemical nature. This is the origin of all colligative properties.</p>
+<p>The vapour pressure of a dilute solute is proportional to its mole fraction, <span class="math inline">\(P_i = k_{\mathrm H,i}x_i\)</span> (<strong>Henry’s law</strong>), with a constant <span class="math inline">\(k_{\mathrm H,i}\)</span> that differs from <span class="math inline">\(P_i^*\)</span> because the solute’s environment in solution is the solvent, not other solute molecules.</p>
+</section>
+<section id="activities-and-activity-coefficients" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="activities-and-activity-coefficients"><span class="header-section-number">3.5</span> Activities and activity coefficients</h2>
+<p>Real solutions deviate from <a href="#eq-mu-dilute" class="quarto-xref">Equation&nbsp;<span>3.4</span></a>. We keep its form by defining the <strong>activity</strong> <span class="math inline">\(a_i\)</span> and <strong>activity coefficient</strong> <span class="math inline">\(\gamma_i\)</span>: <span id="eq-activity"><span class="math display">\[
+\mu_i = \mu_i^\circ + RT\ln a_i,\qquad a_i = \gamma_i\frac{c_i}{c^\circ},\qquad \gamma_i\to1 \text{ as } c\to0 .
+\tag{3.6}\]</span></span> The activity is a dimensionless “effective concentration”. All non-ideality is in <span class="math inline">\(\gamma_i\)</span>, which depends on temperature, pressure and the full composition. Two causes of non-ideality dominate in biochemistry:</p>
+<ul>
+<li><strong>Electrostatic interactions</strong> between ions, which make <span class="math inline">\(\gamma_i&lt;1\)</span> even at millimolar ionic strengths. The Debye–Hückel theory (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>) gives <span class="math inline">\(\ln\gamma_i\approx-\alpha z_i^2\sqrt{I}\)</span>, where <span class="math inline">\(I = \frac12\sum_jz_j^2c_j\)</span> is the ionic strength.</li>
+<li><strong>Excluded volume (macromolecular crowding)</strong>: the cytoplasm contains 200–400 g L<span class="math inline">\(^{-1}\)</span> of macromolecules, which can raise the activity coefficients of large solutes by orders of magnitude.</li>
+</ul>
+<p>Biochemical standard Gibbs energies (<a href="08-chemical-equilibrium.html" class="quarto-xref"><span>Chapter 8</span></a>) are tabulated at a specified ionic strength (usually 0.25 M) precisely so that activity coefficients can be absorbed into the standard values.</p>
+<section id="excess-functions-and-regular-solutions" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="excess-functions-and-regular-solutions"><span class="header-section-number">3.5.1</span> Excess functions and regular solutions</h3>
+<p>The <strong>excess Gibbs energy</strong> measures non-ideality: <span class="math inline">\(G^{\mathrm{E}} = G - G^{\mathrm{ideal}} = RT\sum_iN_i\ln\gamma_i\)</span>. The simplest model is the <strong>regular solution</strong>, in which mixing is random (ideal entropy) but has an enthalpy <span class="math display">\[
+\Delta_{\mathrm{mix}}H = N\,\chi RT\,x_1x_2 ,
+\]</span> where <span class="math inline">\(\chi\)</span> is a dimensionless interaction parameter (a lattice-model derivation is given in <a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>). The molar Gibbs energy of mixing of a binary regular solution is <span id="eq-regular-solution"><span class="math display">\[
+\frac{\Delta_{\mathrm{mix}}G}{NRT} = x\ln x + (1-x)\ln(1-x) + \chi x(1-x),
+\tag{3.7}\]</span></span> with <span class="math inline">\(x = x_2\)</span>, and the activity coefficients are <span class="math inline">\(\ln\gamma_1 = \chi x_2^2\)</span>, <span class="math inline">\(\ln\gamma_2 = \chi x_1^2\)</span>.</p>
+<div id="fig-ch03-regular-solution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch03-regular-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch03-regular-solution.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch03-regular-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Gibbs energy of mixing of a binary regular solution (<a href="#eq-regular-solution" class="quarto-xref">Equation&nbsp;<span>3.7</span></a>). For <span class="math inline">\(\chi&lt;2\)</span> the curve is convex and the solution is homogeneous at all compositions. For <span class="math inline">\(\chi&gt;2\)</span> a central region becomes non-convex and the mixture separates into two phases.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="phase-equilibria" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="phase-equilibria"><span class="header-section-number">3.6</span> Phase equilibria</h2>
+<section id="conditions-of-equilibrium-between-phases" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="conditions-of-equilibrium-between-phases"><span class="header-section-number">3.6.1</span> Conditions of equilibrium between phases</h3>
+<p>Two phases <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> in contact through a wall permeable to energy, volume and matter reach equilibrium when (maximum-entropy principle, <a href="02-formal-structure.html" class="quarto-xref"><span>Chapter 2</span></a>) <span id="eq-phase-equilibrium"><span class="math display">\[
+T^\alpha = T^\beta,\qquad P^\alpha = P^\beta,\qquad \mu_i^\alpha = \mu_i^\beta\ \text{for every species able to cross.}
+\tag{3.8}\]</span></span> If a species cannot cross (a semipermeable membrane), its chemical potential need not be equal, and the pressure condition may also fail. This is the case of osmotic equilibrium below.</p>
+</section>
+<section id="the-gibbs-phase-rule" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="the-gibbs-phase-rule"><span class="header-section-number">3.6.2</span> The Gibbs phase rule</h3>
+<p>A system of <span class="math inline">\(c\)</span> components distributed among <span class="math inline">\(p\)</span> phases has, in each phase, <span class="math inline">\(c+1\)</span> independent intensive variables (because of Gibbs–Duhem): <span class="math inline">\(p(c+1)\)</span> variables in total. The equilibrium conditions <a href="#eq-phase-equilibrium" class="quarto-xref">Equation&nbsp;<span>3.8</span></a> impose <span class="math inline">\((p-1)(c+2)\)</span> equations. The number of intensive variables that can be varied independently is <span class="math display">\[
+f = c - p + 2 .
+\]</span> Pure water (<span class="math inline">\(c=1\)</span>) has <span class="math inline">\(f=2\)</span> in one phase, <span class="math inline">\(f=1\)</span> along a coexistence line (the boiling temperature fixes the pressure), and <span class="math inline">\(f=0\)</span> at the triple point. With chemical reactions, <span class="math inline">\(c\)</span> is replaced by the number of independent components (species minus independent reactions).</p>
+</section>
+<section id="clapeyron-equation" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="clapeyron-equation"><span class="header-section-number">3.6.3</span> Clapeyron equation</h3>
+<p>Along a coexistence line between phases <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> of a pure substance, <span class="math inline">\(\mu^\alpha(T,P) = \mu^\beta(T,P)\)</span>. Differentiating along the line, <span class="math inline">\(-s^\alpha\mathrm{d}T + v^\alpha\mathrm{d}P = -s^\beta\mathrm{d}T + v^\beta\mathrm{d}P\)</span>, so <span id="eq-clapeyron"><span class="math display">\[
+\frac{\mathrm{d}P}{\mathrm{d}T} = \frac{\Delta s}{\Delta v} = \frac{\Delta h}{T\Delta v} .
+\tag{3.9}\]</span></span> For liquid–vapour equilibrium, neglecting the liquid volume and treating the vapour as ideal, this becomes the Clausius–Clapeyron equation <span class="math inline">\(\mathrm{d}\ln P/\mathrm{d}T = \Delta_{\mathrm{vap}}h/RT^2\)</span>.</p>
+</section>
+<section id="phase-separation-in-solutions" class="level3" data-number="3.6.4">
+<h3 data-number="3.6.4" class="anchored" data-anchor-id="phase-separation-in-solutions"><span class="header-section-number">3.6.4</span> Phase separation in solutions</h3>
+<p>When the mixing free energy <a href="#eq-regular-solution" class="quarto-xref">Equation&nbsp;<span>3.7</span></a> is not convex in <span class="math inline">\(x\)</span>, the homogeneous mixture is unstable (the stability condition <span class="math inline">\(\partial\mu_2/\partial N_2&gt;0\)</span> of <a href="02-formal-structure.html#sec-stability" class="quarto-xref"><span>Section 2.10</span></a> fails) and the solution separates into two phases. Coexisting compositions are found by the <strong>common-tangent construction</strong>: equal chemical potentials of both components in both phases. The limit of local stability, the <strong>spinodal</strong>, is where <span class="math inline">\(\partial^2\Delta_{\mathrm{mix}}G/\partial x^2 = 0\)</span>: <span class="math display">\[
+\frac{1}{x(1-x)} = 2\chi .
+\]</span> The <strong>critical point</strong> is at <span class="math inline">\(x_c=\frac12\)</span>, <span class="math inline">\(\chi_c = 2\)</span>. Above <span class="math inline">\(\chi_c\)</span> (strong unfavourable interactions, or low temperature if <span class="math inline">\(\chi\propto1/T\)</span>) two phases coexist. Liquid–liquid phase separation of proteins and RNA into “membraneless organelles” (biomolecular condensates) is a modern biological instance of this classical physics. Polymers phase-separate much more easily: in the Flory–Huggins theory the entropy of mixing per lattice site is reduced by a factor equal to the chain length (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>).</p>
+<div id="fig-ch03-phase-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch03-phase-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch03-phase-diagram.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch03-phase-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Phase diagram of the regular solution. Inside the binodal (solid) two phases coexist. Between binodal and spinodal (dashed) the homogeneous mixture is metastable; inside the spinodal it is unstable. The curves meet at the critical point <span class="math inline">\(x=\frac12\)</span>, <span class="math inline">\(\chi=2\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="colligative-properties" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="colligative-properties"><span class="header-section-number">3.7</span> Colligative properties</h2>
+<p>Because the solvent chemical potential is lowered by the total solute concentration (<a href="#eq-solvent-mu" class="quarto-xref">Equation&nbsp;<span>3.5</span></a>), properties that depend on <span class="math inline">\(\mu_0\)</span> change in a way that depends only on the number of solute particles.</p>
+<section id="freezing-point-depression-and-boiling-point-elevation" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="freezing-point-depression-and-boiling-point-elevation"><span class="header-section-number">3.7.1</span> Freezing-point depression and boiling-point elevation</h3>
+<p>At the normal freezing point of the solution, pure solid solvent coexists with the solution: <span class="math inline">\(\mu_0^{\mathrm{solid}}(T) = \mu_0^*(T) + RT\ln x_0\)</span>. Expanding around the pure solvent’s freezing point <span class="math inline">\(T_{\mathrm{f}}^*\)</span> with Gibbs–Helmholtz gives, for dilute solutions, <span class="math display">\[
+\Delta T_{\mathrm{f}} = -\frac{R\,T_{\mathrm{f}}^{*2}M_0}{\Delta_{\mathrm{fus}}h}\,m_{\mathrm{tot}} \equiv -K_{\mathrm{f}}\,m_{\mathrm{tot}},
+\]</span> where <span class="math inline">\(M_0\)</span> is the solvent molar mass and <span class="math inline">\(m_{\mathrm{tot}}\)</span> the total solute molality. For water, <span class="math inline">\(K_{\mathrm{f}} = 1.86\)</span> K kg mol<span class="math inline">\(^{-1}\)</span>. Freezing-point osmometry is still the standard clinical method to measure plasma osmolality.</p>
+</section>
+<section id="osmotic-pressure" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="osmotic-pressure"><span class="header-section-number">3.7.2</span> Osmotic pressure</h3>
+<p>Separate a solution from pure solvent by a membrane permeable only to solvent. At equilibrium the solvent chemical potential must be equal on both sides. Since solutes lower <span class="math inline">\(\mu_0\)</span> in the solution, equality requires a higher pressure <span class="math inline">\(P+\Pi\)</span> on the solution side: <span class="math display">\[
+\mu_0^*(T,P) = \mu_0^*(T,P+\Pi) + RT\ln x_0 \approx \mu_0^*(T,P) + \bar V_0\Pi + RT\ln x_0 .
+\]</span> For dilute solutions, <span class="math inline">\(-RT\ln x_0\approx RT\bar V_0\sum_ic_i\)</span>, giving <strong>van ’t Hoff’s law</strong>: <span id="eq-vant-hoff"><span class="math display">\[
+\Pi = RT\sum_{i\ne0}c_i = RT\,c_{\mathrm{osm}} .
+\tag{3.10}\]</span></span> Osmotic pressure is large. A 0.3 osmol L<span class="math inline">\(^{-1}\)</span> solution (roughly the osmolarity of cytoplasm and blood plasma) at 310 K has <span class="math inline">\(\Pi = 8.314\times310\times300\)</span> Pa <span class="math inline">\(\approx 7.7\times10^5\)</span> Pa, almost 8 atmospheres. Animal cells, which lack walls, must therefore keep their internal and external osmolarities matched. They do so at the cost of continuously pumping ions (Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase, <a href="22-ion-channels-transport.html" class="quarto-xref"><span>Chapter 22</span></a>). Plant and bacterial cells withstand a positive internal osmotic pressure (turgor) thanks to their walls.</p>
+<p>Non-ideality is included through the <strong>osmotic coefficient</strong> <span class="math inline">\(\phi\)</span>: <span class="math inline">\(\Pi = \phi RTc_{\mathrm{osm}}\)</span>. A virial expansion in concentration, <span class="math inline">\(\Pi/RT = c + B_2c^2 + \dots\)</span>, is the standard way to measure protein–protein interactions in solution: <span class="math inline">\(B_2&gt;0\)</span> indicates net repulsion, <span class="math inline">\(B_2&lt;0\)</span> net attraction and a tendency to aggregate or crystallize.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Osmotic equilibrium and Donnan equilibrium
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If the membrane is permeable to small ions but not to a charged macromolecule, the small ions distribute unequally, creating both an osmotic pressure difference and an electrical potential difference across the membrane: the Donnan equilibrium, treated in <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>.</p>
+</div>
+</div>
+<div id="fig-ch03-osmotic-virial" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch03-osmotic-virial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch03-osmotic-virial.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch03-osmotic-virial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Osmotic pressure of a protein solution at 298 K. Deviations from van ’t Hoff’s law, <span class="math inline">\(\Pi/RT = c + B_2c^2 + \cdots\)</span>, measure the net protein–protein interaction: repulsive (<span class="math inline">\(B_2&gt;0\)</span>) or attractive (<span class="math inline">\(B_2&lt;0\)</span>). The values of <span class="math inline">\(B_2\)</span> (±200 L mol<span class="math inline">\(^{-1}\)</span>) are illustrative.
+</figcaption>
+</figure>
+</div>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Osmotic pressure of the cytoplasm
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The cytoplasm of a mammalian cell has an osmolarity of about 300 mOsm L<span class="math inline">\(^{-1}\)</span>. If a red blood cell is placed in pure water, what pressure would be needed to stop water entering it? By van ’t Hoff’s law, at 37 °C, <span class="math display">\[
+\Pi = cRT = (300\ \text{mol m}^{-3})(8.314)(310.15) = 7.7\times10^5\ \text{Pa}\approx7.6\ \text{atm}.
+\]</span> A lipid bilayer ruptures at an area expansion of a few per cent, far below the swelling this pressure would cause (<a href="10-self-assembly-membranes.html" class="quarto-xref"><span>Chapter 10</span></a>), so the cell lyses. This is why intravenous fluids are isotonic (0.9 % NaCl, about 308 mOsm L<span class="math inline">\(^{-1}\)</span>), and why walled cells (plants and bacteria) can live in fresh water: the wall sustains turgor pressures of several atmospheres.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+</section>
+<section id="summary" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.8</span> Summary</h2>
+<ul>
+<li>The chemical potential of a component is its partial molar Gibbs energy; <span class="math inline">\(G = \sum_iN_i\mu_i\)</span>.</li>
+<li>In ideal-dilute solutions, <span class="math inline">\(\mu_i = \mu_i^\circ + RT\ln(c_i/c^\circ)\)</span>. The standard state is hypothetical and <span class="math inline">\(\mu_i^\circ\)</span> includes solvation.</li>
+<li>Non-ideality is absorbed into activity coefficients; electrostatics and crowding are the main sources in biochemistry.</li>
+<li>Phase coexistence requires equal <span class="math inline">\(T\)</span>, <span class="math inline">\(P\)</span> and <span class="math inline">\(\mu_i\)</span>; the phase rule counts degrees of freedom; non-convex mixing free energies cause phase separation.</li>
+<li>Solutes lower the solvent chemical potential in proportion to their total concentration, causing colligative effects, of which osmotic pressure, <span class="math inline">\(\Pi = RTc_{\mathrm{osm}}\)</span>, is biologically the most important.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">3.9</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="DillBromberg2011">Dill and Bromberg (<a href="../references.html#ref-DillBromberg2011" role="doc-biblioref">2011</a>)</span>: solutions, colligative properties and osmosis with molecular intuition.</li>
+<li><span class="citation" data-cites="Alberty2003">Alberty (<a href="../references.html#ref-Alberty2003" role="doc-biblioref">2003</a>)</span>: the authoritative treatment of chemical potentials in biochemical solutions.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.10</span> Exercises</h2>
+<ol type="1">
+<li>Show that for a binary mixture at fixed <span class="math inline">\(T,P\)</span>: <span class="math inline">\(\bar V_1 = v + x_2\,\mathrm{d}v/\mathrm{d}x_1\)</span>, where <span class="math inline">\(v = V/N\)</span> is the molar volume (method of intercepts).</li>
+<li>Using Gibbs–Duhem, show that if the solute obeys Henry’s law over a range of compositions, the solvent obeys Raoult’s law over the same range.</li>
+<li>For the regular solution <a href="#eq-regular-solution" class="quarto-xref">Equation&nbsp;<span>3.7</span></a>, find the coexistence curve for <span class="math inline">\(\chi = 2.5\)</span> numerically, and sketch the phase diagram in the <span class="math inline">\((x,1/\chi)\)</span> plane.</li>
+<li>Derive the boiling-point elevation constant of water (<span class="math inline">\(\Delta_{\mathrm{vap}}h = 40.7\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> at 373 K) and compare with the tabulated value 0.51 K kg mol<span class="math inline">\(^{-1}\)</span>.</li>
+<li>A red blood cell (volume 90 fL, osmolarity 0.29 osmol L<span class="math inline">\(^{-1}\)</span>, of which 30 % of the volume is osmotically inactive) is placed in 0.15 osmol L<span class="math inline">\(^{-1}\)</span> medium. Assuming the cell behaves as a perfect osmometer, compute its new volume.</li>
+<li>A protein solution of 10 g L<span class="math inline">\(^{-1}\)</span> exhibits <span class="math inline">\(\Pi = 365\)</span> Pa at 298 K. Estimate the protein’s molar mass, neglecting non-ideality. How would a positive <span class="math inline">\(B_2\)</span> bias your estimate?</li>
+<li>Show that the phase rule for a system with <span class="math inline">\(r\)</span> independent chemical reactions among <span class="math inline">\(s\)</span> species is <span class="math inline">\(f = s - r - p + 2\)</span>.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">3.10.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] For the regular solution, compute the binodal and spinodal curves for <span class="math inline">\(2&lt;\chi&lt;4\)</span> by solving the common-tangent conditions, and reproduce <a href="#fig-ch03-phase-diagram" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>.</li>
+<li>Solve the Donnan equilibrium for a cell containing impermeant anions as a function of external salt (10–300 mM) and plot the Donnan potential and the excess osmotic pressure.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Alberty2003" class="csl-entry" role="listitem">
+Alberty, Robert A. 2003. <em>Thermodynamics of Biochemical Reactions</em>. Wiley-Interscience.
+</div>
+<div id="ref-DillBromberg2011" class="csl-entry" role="listitem">
+Dill, Ken A., and Sarina Bromberg. 2011. <em>Molecular Driving Forces</em>. 2nd ed. Garland Science.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/02-formal-structure.html" class="pagination-link" aria-label="The formal structure of thermodynamics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/04-classical-statistical-mechanics.html" class="pagination-link" aria-label="Classical statistical mechanics">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/03-mixtures-solutions-phases.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Binding, cooperativity and allostery – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/10-self-assembly-membranes.html" rel="next">
+<link href="../chapters/08-chemical-equilibrium.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-chemical-equilibrium.html">Thermodynamics of chemical and biochemical processes</a></li><li class="breadcrumb-item"><a href="../chapters/09-binding-cooperativity.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#one-site-one-ligand" id="toc-one-site-one-ligand" class="nav-link active" data-scroll-target="#one-site-one-ligand"><span class="header-section-number">9.1</span> One site, one ligand</a>
+  <ul class="collapse">
+  <li><a href="#thermodynamics" id="toc-thermodynamics" class="nav-link" data-scroll-target="#thermodynamics"><span class="header-section-number">9.1.1</span> Thermodynamics</a></li>
+  <li><a href="#statistical-mechanics-the-binding-polynomial" id="toc-statistical-mechanics-the-binding-polynomial" class="nav-link" data-scroll-target="#statistical-mechanics-the-binding-polynomial"><span class="header-section-number">9.1.2</span> Statistical mechanics: the binding polynomial</a></li>
+  <li><a href="#stochastic-kinetics" id="toc-stochastic-kinetics" class="nav-link" data-scroll-target="#stochastic-kinetics"><span class="header-section-number">9.1.3</span> Stochastic kinetics</a></li>
+  <li><a href="#energy-landscape" id="toc-energy-landscape" class="nav-link" data-scroll-target="#energy-landscape"><span class="header-section-number">9.1.4</span> Energy landscape</a></li>
+  </ul></li>
+  <li><a href="#two-independent-sites" id="toc-two-independent-sites" class="nav-link" data-scroll-target="#two-independent-sites"><span class="header-section-number">9.2</span> Two independent sites</a></li>
+  <li><a href="#cooperativity" id="toc-cooperativity" class="nav-link" data-scroll-target="#cooperativity"><span class="header-section-number">9.3</span> Cooperativity</a>
+  <ul class="collapse">
+  <li><a href="#two-different-ligands" id="toc-two-different-ligands" class="nav-link" data-scroll-target="#two-different-ligands"><span class="header-section-number">9.3.1</span> Two different ligands</a></li>
+  <li><a href="#two-identical-sites-the-hill-equation" id="toc-two-identical-sites-the-hill-equation" class="nav-link" data-scroll-target="#two-identical-sites-the-hill-equation"><span class="header-section-number">9.3.2</span> Two identical sites: the Hill equation</a></li>
+  </ul></li>
+  <li><a href="#allostery-the-mwc-model" id="toc-allostery-the-mwc-model" class="nav-link" data-scroll-target="#allostery-the-mwc-model"><span class="header-section-number">9.4</span> Allostery: the MWC model</a></li>
+  <li><a href="#measuring-binding-thermodynamics-isothermal-titration-calorimetry" id="toc-measuring-binding-thermodynamics-isothermal-titration-calorimetry" class="nav-link" data-scroll-target="#measuring-binding-thermodynamics-isothermal-titration-calorimetry"><span class="header-section-number">9.5</span> Measuring binding thermodynamics: isothermal titration calorimetry</a>
+  <ul class="collapse">
+  <li><a href="#ligand-depletion-and-the-exact-binding-equation" id="toc-ligand-depletion-and-the-exact-binding-equation" class="nav-link" data-scroll-target="#ligand-depletion-and-the-exact-binding-equation"><span class="header-section-number">9.5.1</span> Ligand depletion and the exact binding equation</a></li>
+  <li><a href="#the-itc-isotherm" id="toc-the-itc-isotherm" class="nav-link" data-scroll-target="#the-itc-isotherm"><span class="header-section-number">9.5.2</span> The ITC isotherm</a></li>
+  <li><a href="#proton-linkage-and-buffer-ionization" id="toc-proton-linkage-and-buffer-ionization" class="nav-link" data-scroll-target="#proton-linkage-and-buffer-ionization"><span class="header-section-number">9.5.3</span> Proton linkage and buffer ionization</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.6</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">9.7</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.8</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">9.8.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/09-binding-cooperativity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-chemical-equilibrium.html">Thermodynamics of chemical and biochemical processes</a></li><li class="breadcrumb-item"><a href="../chapters/09-binding-cooperativity.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-binding" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>derive binding isotherms from thermodynamics, the binding polynomial and stochastic kinetics;</li>
+<li>show that independent sites imply additive binding free energies;</li>
+<li>quantify cooperativity and compute Hill coefficients;</li>
+<li>apply the MWC model of allostery;</li>
+<li>analyse isothermal titration calorimetry data, including ligand depletion and buffer ionization.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Almost every biological function begins with binding: a substrate to an enzyme, a hormone to a receptor, a transcription factor to DNA, oxygen to hemoglobin. Binding is also where the thermodynamic, kinetic, stochastic and energy-landscape descriptions of this book can be compared most cleanly. In this chapter we treat a receptor with one or more binding sites from all four viewpoints, introduce the <strong>binding polynomial</strong> as the organizing object, and use it to understand cooperativity and allostery.</p>
+<p>Throughout, ligand concentrations are assumed to be held constant (the ligand is in large excess, or buffered), so that binding does not deplete free ligand.</p>
+<section id="one-site-one-ligand" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="one-site-one-ligand"><span class="header-section-number">9.1</span> One site, one ligand</h2>
+<section id="thermodynamics" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="thermodynamics"><span class="header-section-number">9.1.1</span> Thermodynamics</h3>
+<p>Consider <span class="math inline">\(R + X\rightleftharpoons RX\)</span> with dissociation constant <span class="math inline">\(K_X\)</span> (units of concentration): <span class="math display">\[
+K_X = \frac{\bar c_R\,c_X}{\bar c_{RX}} = c^\circ e^{\Delta G_X^\circ/RT},\qquad \Delta G_X^\circ = \mu_{RX}^\circ - \mu_R^\circ - \mu_X^\circ&lt;0 .
+\]</span> <span class="math inline">\(\Delta G^\circ_X\)</span> is the standard <strong>binding free energy</strong>. The fractional saturation is <span id="eq-langmuir"><span class="math display">\[
+\theta = \frac{\bar c_{RX}}{\bar c_R + \bar c_{RX}} = \frac{c_X/K_X}{1 + c_X/K_X} = \frac{c_X}{K_X + c_X}.
+\tag{9.1}\]</span></span> This is the <strong>Langmuir isotherm</strong> (hyperbolic binding curve), formally identical to the Michaelis–Menten equation (<a href="20-enzymes.html" class="quarto-xref"><span>Chapter 20</span></a>). Half saturation occurs at <span class="math inline">\(c_X = K_X\)</span>. Going from 10 % to 90 % saturation requires an 81-fold increase in ligand concentration.</p>
+</section>
+<section id="statistical-mechanics-the-binding-polynomial" class="level3" data-number="9.1.2">
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="statistical-mechanics-the-binding-polynomial"><span class="header-section-number">9.1.2</span> Statistical mechanics: the binding polynomial</h3>
+<p>Treat a single receptor as a small open system in contact with a ligand reservoir at chemical potential <span class="math inline">\(\mu_X = \mu_X^\circ + RT\ln(c_X/c^\circ)\)</span>. In the grand canonical ensemble (<a href="05-quantum-statistical-mechanics.html" class="quarto-xref"><span>Chapter 5</span></a>), the receptor has two states, empty and bound. The bound state has molar free energy <span class="math inline">\(G_{RX}^\circ - G_R^\circ\)</span> relative to empty and is weighted by <span class="math inline">\(e^{\mu_X/RT}\)</span> for the ligand taken from the reservoir. The grand partition function, normalized to the empty state, is the <strong>binding polynomial</strong> <span class="math display">\[
+\mathcal P = 1 + e^{-(\Delta G_X^\circ - RT\ln(c_X/c^\circ))/RT} = 1 + \frac{c_X}{K_X},
+\]</span> and the probabilities of the states are its terms divided by the whole. Mean occupancy follows from the general grand-canonical relation <span class="math inline">\(\bar n = \partial\ln\mathcal P/\partial\ln c_X\)</span>. For any receptor, however complex, <span id="eq-binding-polynomial"><span class="math display">\[
+\bar\nu = \frac{\partial\ln\mathcal P}{\partial\ln c_X},\qquad \operatorname{Var}(\nu) = \frac{\partial\bar\nu}{\partial\ln c_X}.
+\tag{9.2}\]</span></span> The slope of a binding curve on a logarithmic concentration axis equals the variance of the number of bound ligands. Steep binding curves are curves with large occupancy fluctuations.</p>
+</section>
+<section id="stochastic-kinetics" class="level3" data-number="9.1.3">
+<h3 data-number="9.1.3" class="anchored" data-anchor-id="stochastic-kinetics"><span class="header-section-number">9.1.3</span> Stochastic kinetics</h3>
+<p>At the level of a single receptor molecule, binding and unbinding are random events. With <span class="math inline">\(c_X\)</span> constant, the receptor flips between <span class="math inline">\(R\)</span> and <span class="math inline">\(RX\)</span> with propensities <span class="math inline">\(k_+c_X\)</span> (binding) and <span class="math inline">\(k_-\)</span> (unbinding). This is the <strong>two-state (telegraph) process</strong> of <a href="15-markov-processes.html" class="quarto-xref"><span>Chapter 15</span></a>. The probability of being bound obeys <span class="math display">\[
+\frac{\mathrm{d}P_{RX}}{\mathrm{d}t} = k_+c_X(1-P_{RX}) - k_-P_{RX},
+\]</span> with solution relaxing exponentially at rate <span class="math inline">\(k_+c_X + k_-\)</span> toward <span class="math inline">\(P_{RX}^\infty = c_X/(K_X + c_X)\)</span>, where <span class="math inline">\(K_X = k_-/k_+\)</span>. The dwell times in each state are exponentially distributed with means <span class="math inline">\(1/k_+c_X\)</span> (empty) and <span class="math inline">\(1/k_-\)</span> (bound).</p>
+<p>For <span class="math inline">\(n_T\)</span> independent receptors, the number bound at stationarity is <strong>binomial</strong> with parameters <span class="math inline">\(n_T\)</span> and <span class="math inline">\(\theta\)</span>. Its mean is <span class="math inline">\(n_T\theta\)</span>, recovering the deterministic result, and its coefficient of variation is <span class="math inline">\(\sqrt{(1-\theta)/(n_T\theta)}\)</span>. A promoter present in one or two copies per cell is never “70 % bound”: it is either bound or not, and the deterministic description gives only the time-averaged fraction.</p>
+</section>
+<section id="energy-landscape" class="level3" data-number="9.1.4">
+<h3 data-number="9.1.4" class="anchored" data-anchor-id="energy-landscape"><span class="header-section-number">9.1.4</span> Energy landscape</h3>
+<p>The landscape has two minima, <span class="math inline">\(R+X\)</span> (height <span class="math inline">\(\mu_R^\circ+\mu_X^\circ\)</span>) and <span class="math inline">\(RX\)</span> (height <span class="math inline">\(\mu_{RX}^\circ\)</span>), separated by a barrier whose height sets <span class="math inline">\(k_+\)</span> and <span class="math inline">\(k_-\)</span>. Their ratio obeys detailed balance, <span class="math inline">\(k_+/k_- = e^{-\Delta G_X^\circ/RT}/c^\circ\)</span>. Equilibrium is reached when <span class="math inline">\(\mu_R + \mu_X = \mu_{RX}\)</span>. All four descriptions agree, and each adds something: thermodynamics gives the equilibrium curve, the binding polynomial its fluctuations, stochastic kinetics the time scales and single-molecule statistics, and the landscape the physical meaning of the parameters.</p>
+</section>
+</section>
+<section id="two-independent-sites" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="two-independent-sites"><span class="header-section-number">9.2</span> Two independent sites</h2>
+<p>Let receptor <span class="math inline">\(R\)</span> have one site for ligand <span class="math inline">\(X\)</span> and another for ligand <span class="math inline">\(Y\)</span>, and suppose binding at one site does not affect the other. The four states are <span class="math inline">\(R\)</span>, <span class="math inline">\(RX\)</span>, <span class="math inline">\(RY\)</span>, <span class="math inline">\(RXY\)</span>. Independence means the binding polynomial factorizes: <span class="math display">\[
+\mathcal P = \left(1 + \frac{c_X}{K_X}\right)\left(1 + \frac{c_Y}{K_Y}\right) = 1 + \frac{c_X}{K_X} + \frac{c_Y}{K_Y} + \frac{c_Xc_Y}{K_XK_Y}.
+\]</span> State probabilities are the four terms divided by <span class="math inline">\(\mathcal P\)</span>, e.g.&nbsp;<span class="math inline">\(P_{RXY} = (c_Xc_Y/K_XK_Y)/\mathcal P\)</span>. The same factorization holds dynamically. Because the two sites are statistically independent, the four-state master equation of one receptor is the tensor product of two two-state processes, <span class="math inline">\(P_{ij}(t) = P_i^X(t)P_j^Y(t)\)</span>, and for <span class="math inline">\(n_T\)</span> receptors the occupancies are multinomial. A general property of independent subsystems follows: the relaxation rates of the composite system are all the sums of one rate from each part, here <span class="math inline">\(0\)</span>, <span class="math inline">\(r_X = k_X^+c_X + k_X^-\)</span>, <span class="math inline">\(r_Y = k_Y^+c_Y+k_Y^-\)</span> and <span class="math inline">\(r_X+r_Y\)</span>. The doubly bound state therefore approaches its stationary value with a mixture of the two single-site time scales plus a faster combined mode, and the overall approach is limited by the slower site. Any additional, distinct relaxation rate in a measured binding transient is evidence that the sites are not independent.</p>
+<p><strong>Energetic additivity.</strong> In the landscape picture, the four states <span class="math inline">\(R+X+Y\)</span>, <span class="math inline">\(RX+Y\)</span>, <span class="math inline">\(RY+X\)</span> and <span class="math inline">\(RXY\)</span> form a square, with two paths from free to doubly bound. Detailed balance around this cycle requires <span class="math display">\[
+\Delta G_{XY}^\circ = \Delta G_X^\circ + \Delta G_Y^\circ ,
+\]</span> i.e.&nbsp;<span class="math inline">\(\mu^\circ_{RXY} = \mu^\circ_{RX} + \mu^\circ_{RY} - \mu^\circ_R\)</span>. <strong>Independence of sites is equivalent to additivity of binding free energies.</strong> Cooperativity is precisely the failure of this additivity.</p>
+</section>
+<section id="cooperativity" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="cooperativity"><span class="header-section-number">9.3</span> Cooperativity</h2>
+<section id="two-different-ligands" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="two-different-ligands"><span class="header-section-number">9.3.1</span> Two different ligands</h3>
+<p>Suppose the binding of <span class="math inline">\(X\)</span> stabilizes the binding of <span class="math inline">\(Y\)</span> and vice versa, for instance because the two ligands contact each other in the complex. In the simplest model the on-rates are unchanged, but each off-rate from the doubly bound state is divided by a factor <span class="math inline">\(\omega\)</span>. Detailed balance around the cycle then gives <span id="eq-coop-energy"><span class="math display">\[
+\Delta G_{XY}^\circ = \Delta G_X^\circ + \Delta G_Y^\circ + \Delta G_{\mathrm{coop}},\qquad \Delta G_{\mathrm{coop}} = -RT\ln\omega ,
+\tag{9.3}\]</span></span> and the binding polynomial becomes <span id="eq-coop-polynomial"><span class="math display">\[
+\mathcal P = 1 + \frac{c_X}{K_X} + \frac{c_Y}{K_Y} + \omega\frac{c_Xc_Y}{K_XK_Y}.
+\tag{9.4}\]</span></span> <span class="math inline">\(\omega&gt;1\)</span> (<span class="math inline">\(\Delta G_{\mathrm{coop}}&lt;0\)</span>) is <strong>positive cooperativity</strong>, <span class="math inline">\(\omega&lt;1\)</span> <strong>negative cooperativity</strong>. The doubly bound state is enriched or depleted by the factor <span class="math inline">\(\omega\)</span> relative to independent binding. Note that <span class="math inline">\(\omega\)</span> is a thermodynamic quantity: it would be the same if cooperativity acted through on-rates instead of off-rates, because detailed balance constrains only the products of rate ratios around cycles.</p>
+<p>In gene regulation this is how two transcription factors bound side by side activate a promoter synergistically. The interaction free energy, often a few kJ mol<span class="math inline">\(^{-1}\)</span>, multiplies the probability of the doubly bound state by <span class="math inline">\(\omega = e^{-\Delta G_{\mathrm{coop}}/RT}\)</span> <span class="citation" data-cites="Ackers1982 Bintu2005">(<a href="../references.html#ref-Ackers1982" role="doc-biblioref">Ackers et al. 1982</a>; <a href="../references.html#ref-Bintu2005" role="doc-biblioref">Bintu et al. 2005</a>)</span>.</p>
+<div id="fig-ch09-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch09-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch09-cycle.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch09-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: Thermodynamic cycle for a receptor with two binding sites. Detailed balance around the square requires the product of dissociation constants to be path-independent. Cooperativity appears as an interaction free energy <span class="math inline">\(-RT\ln\omega\)</span> that makes the doubly bound state more (<span class="math inline">\(\omega&gt;1\)</span>) or less (<span class="math inline">\(\omega&lt;1\)</span>) stable than additivity predicts.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="two-identical-sites-the-hill-equation" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="two-identical-sites-the-hill-equation"><span class="header-section-number">9.3.2</span> Two identical sites: the Hill equation</h3>
+<p>For a receptor with two equivalent sites for the same ligand <span class="math inline">\(X\)</span>, with microscopic dissociation constant <span class="math inline">\(K\)</span> and interaction factor <span class="math inline">\(\omega\)</span>, the binding polynomial is <span class="math display">\[
+\mathcal P = 1 + 2\frac{c}{K} + \omega\left(\frac{c}{K}\right)^2 ,
+\]</span> where the factor 2 counts the two ways to occupy one site. The mean number bound, <span class="math inline">\(\bar\nu = \partial\ln\mathcal P/\partial\ln c\)</span>, is <span class="math display">\[
+\bar\nu = \frac{2c/K + 2\omega(c/K)^2}{1 + 2c/K + \omega(c/K)^2}.
+\]</span> The interaction factor <span class="math inline">\(\omega\)</span> interpolates continuously between two opposite kinds of behaviour. It is instructive to follow the half-saturation concentration and the shape of <span class="math inline">\(\bar\nu(c)\)</span> as <span class="math inline">\(\omega\)</span> is varied. At <span class="math inline">\(\omega = 1\)</span> the polynomial is a perfect square, <span class="math inline">\((1+c/K)^2\)</span>, and binding is hyperbolic. Decreasing <span class="math inline">\(\omega\)</span> makes the second binding progressively harder: the binding curve develops a plateau at <span class="math inline">\(\bar\nu = 1\)</span> and, at the extreme of strong negative cooperativity, the receptor binds a single ligand with apparent dissociation constant <span class="math inline">\(K/2\)</span> (two sites to choose from). Increasing <span class="math inline">\(\omega\)</span> has the opposite effect. Intermediate states become rare, and when <span class="math inline">\(\omega(c/K)^2\)</span> dominates <span class="math inline">\(2c/K\)</span> near half saturation, which requires <span class="math inline">\(\omega\gg1\)</span>, the fraction of fully occupied receptors is <span class="math display">\[
+\frac{(c/K_{1/2})^2}{1+(c/K_{1/2})^2},\qquad K_{1/2} = K/\sqrt\omega ,
+\]</span> the <strong>Hill equation</strong> with Hill coefficient 2: all-or-none binding.</p>
+<p>For <span class="math inline">\(n\)</span> sites with all-or-none binding, <span class="math inline">\(\theta = c^n/(K_{1/2}^n + c^n)\)</span>. The <strong>Hill coefficient</strong> is defined in general as the slope of <span class="math inline">\(\ln[\theta/(1-\theta)]\)</span> versus <span class="math inline">\(\ln c\)</span> at half saturation. Using <a href="#eq-binding-polynomial" class="quarto-xref">Equation&nbsp;<span>9.2</span></a>, it is a normalized variance of occupancy: <span class="math display">\[
+n_{\mathrm{H}} = \frac{\operatorname{Var}(\nu)}{\bar\nu(1-\bar\nu/n)}\Big|_{\theta=1/2},
+\]</span> always between 1 and <span class="math inline">\(n\)</span> for positive cooperativity. Hemoglobin, with four sites, has <span class="math inline">\(n_{\mathrm{H}}\approx2.8\)</span>.</p>
+<p>Cooperativity is not only a matter of equilibrium curves. When it acts through off-rates, as assumed here, positive cooperativity lengthens the lifetime of the doubly bound state and thus slows the slowest relaxation mode, while negative cooperativity shortens it (Exercise 5). The equilibrium data cannot distinguish this mechanism from one acting through on-rates, but kinetic data can.</p>
+<div id="fig-ch09-hill" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch09-hill-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch09-hill.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch09-hill-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: Hyperbolic (non-cooperative) and cooperative binding curves on linear (left) and logarithmic (right) concentration axes. On the log axis the slope at half saturation equals the variance of occupancy (<a href="#eq-binding-polynomial" class="quarto-xref">Equation&nbsp;<span>9.2</span></a>), which cooperativity enhances.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="allostery-the-mwc-model" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="allostery-the-mwc-model"><span class="header-section-number">9.4</span> Allostery: the MWC model</h2>
+<p>Cooperativity between identical sites need not involve direct ligand–ligand contacts. In the <strong>Monod–Wyman–Changeux (MWC)</strong> model <span class="citation" data-cites="MWC1965">(<a href="../references.html#ref-MWC1965" role="doc-biblioref">Monod et al. 1965</a>)</span>, a protein of <span class="math inline">\(n\)</span> identical subunits exists in two global conformations, T (tense, low affinity, dissociation constant <span class="math inline">\(K_T\)</span>) and R (relaxed, high affinity, <span class="math inline">\(K_R&lt;K_T\)</span>), with <span class="math inline">\(L = [\mathrm T_0]/[\mathrm R_0]\)</span> the equilibrium ratio in the absence of ligand. Within each conformation, sites are independent. The binding polynomial is a sum over conformations: <span id="eq-mwc"><span class="math display">\[
+\mathcal P = \left(1 + \frac{c}{K_R}\right)^n + L\left(1 + \frac{c}{K_T}\right)^n .
+\tag{9.5}\]</span></span> Ligand binding shifts the conformational equilibrium toward R. Each bound ligand makes R more probable and hence makes further binding easier: cooperativity emerges from a <strong>conformational selection</strong> of the high-affinity state. The model has only three parameters (<span class="math inline">\(L\)</span>, <span class="math inline">\(K_R/K_T\)</span>, <span class="math inline">\(n\)</span>) yet describes hemoglobin, aspartate transcarbamoylase, ligand-gated ion channels and bacterial chemoreceptor arrays remarkably well. Heterotropic regulators (activators and inhibitors binding elsewhere) act by changing <span class="math inline">\(L\)</span>.</p>
+<p>The alternative <strong>sequential (KNF)</strong> model <span class="citation" data-cites="KNF1966">(<a href="../references.html#ref-KNF1966" role="doc-biblioref">Koshland et al. 1966</a>)</span> assumes that each subunit changes conformation individually upon binding and interacts with its neighbours; it can produce negative cooperativity, which MWC cannot. In the language of this chapter both are just different binding polynomials. The landscape view is useful here: MWC corresponds to a landscape with two “super-basins”, T and R, each subdivided by ligation state.</p>
+<div id="fig-ch09-mwc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch09-mwc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch09-mwc.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch09-mwc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: Monod–Wyman–Changeux model with four sites (<span class="math inline">\(L = 10^4\)</span>, <span class="math inline">\(K_R = 1\ \mu\)</span>M, <span class="math inline">\(K_T = 100\ \mu\)</span>M). Binding pulls the protein from the low-affinity T state into the high-affinity R state (dashed). The resulting saturation curve (solid) switches from the pure-T to the pure-R hyperbola over a narrow range, producing cooperativity.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="measuring-binding-thermodynamics-isothermal-titration-calorimetry" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="measuring-binding-thermodynamics-isothermal-titration-calorimetry"><span class="header-section-number">9.5</span> Measuring binding thermodynamics: isothermal titration calorimetry</h2>
+<p>Most binding constants are measured by following a signal (fluorescence, absorbance, radioactivity) that is proportional to occupancy. <strong>Isothermal titration calorimetry (ITC)</strong> instead measures the heat released or absorbed as binding occurs, and so gives the affinity, the enthalpy and the stoichiometry in a single experiment.</p>
+<section id="ligand-depletion-and-the-exact-binding-equation" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="ligand-depletion-and-the-exact-binding-equation"><span class="header-section-number">9.5.1</span> Ligand depletion and the exact binding equation</h3>
+<p>So far we have assumed the free ligand concentration to be constant. In ITC, as in many binding experiments, the receptor (macromolecule <span class="math inline">\(M\)</span>, with <span class="math inline">\(n\)</span> equivalent independent sites) is at a concentration comparable to <span class="math inline">\(K_d\)</span>, and binding depletes the ligand. Let <span class="math inline">\(M_t\)</span> and <span class="math inline">\(L_t\)</span> be the total concentrations of macromolecule and ligand, and <span class="math inline">\([C]\)</span> the concentration of occupied sites. Mass conservation, <span class="math inline">\([L] = L_t - [C]\)</span> and <span class="math inline">\([\text{free sites}] = nM_t - [C]\)</span>, combined with <span class="math inline">\(K_d = [\text{free sites}][L]/[C]\)</span>, gives a quadratic equation whose physical root is <span id="eq-quadratic-binding"><span class="math display">\[
+[C] = \frac{nM_t + L_t + K_d - \sqrt{\left(nM_t + L_t + K_d\right)^2 - 4nM_tL_t}}{2}.
+\tag{9.6}\]</span></span> When <span class="math inline">\(L_t\gg nM_t\)</span> this reduces to the Langmuir isotherm with <span class="math inline">\([L]\approx L_t\)</span>; when <span class="math inline">\(K_d\ll nM_t\)</span> it describes stoichiometric titration, in which every added ligand binds until the sites are full.</p>
+</section>
+<section id="the-itc-isotherm" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="the-itc-isotherm"><span class="header-section-number">9.5.2</span> The ITC isotherm</h3>
+<p>The calorimeter cell (volume <span class="math inline">\(V_0\)</span>) contains the macromolecule; ligand is injected in small aliquots. The heat of injection <span class="math inline">\(i\)</span> is <span class="math display">\[
+q_i = V_0\,\Delta H\left([C]_i - [C]_{i-1}\right),
+\]</span> with small corrections for the volume displaced at each injection. Differentiating <a href="#eq-quadratic-binding" class="quarto-xref">Equation&nbsp;<span>9.6</span></a> with respect to <span class="math inline">\(L_t\)</span> gives the heat per mole of injected ligand (Wiseman’s isotherm): <span id="eq-wiseman"><span class="math display">\[
+\frac{1}{V_0}\frac{\mathrm dQ}{\mathrm dL_t} = \Delta H\left[\frac12 + \frac{1 - X_R - r}{2\sqrt{\left(1+X_R+r\right)^2 - 4X_R}}\right],\qquad X_R = \frac{L_t}{nM_t},\quad r = \frac1c,\quad c = \frac{nM_t}{K_d}.
+\tag{9.7}\]</span></span> The shape of the titration depends on the single dimensionless <strong>Wiseman parameter</strong> <span class="math inline">\(c\)</span>. The isotherm is a sigmoid in the molar ratio <span class="math inline">\(X_R\)</span> whose:</p>
+<ul>
+<li><strong>plateau</strong> at low <span class="math inline">\(X_R\)</span> gives <span class="math inline">\(\Delta H\)</span> (every injected ligand binds);</li>
+<li><strong>midpoint</strong> gives the stoichiometry <span class="math inline">\(n\)</span>; and</li>
+<li><strong>steepness</strong> gives <span class="math inline">\(c\)</span>, and hence <span class="math inline">\(K_d\)</span>.</li>
+</ul>
+<p>For <span class="math inline">\(c\gtrsim1000\)</span> the transition is a step and only a lower bound on the affinity can be obtained; for <span class="math inline">\(c\lesssim1\)</span> the curve is too shallow to define <span class="math inline">\(n\)</span> and <span class="math inline">\(\Delta H\)</span> independently. In practice, experiments are designed with <span class="math inline">\(10\lesssim c\lesssim500\)</span> by choosing <span class="math inline">\(M_t\)</span>. Very tight binders (<span class="math inline">\(K_d&lt;1\)</span> nM) are measured by displacement of a weaker competing ligand.</p>
+<p>From one ITC experiment, <span class="math inline">\(\Delta G^\circ = RT\ln(K_d/c^\circ)\)</span>, <span class="math inline">\(\Delta H\)</span>, and <span class="math inline">\(T\Delta S^\circ = \Delta H - \Delta G^\circ\)</span> follow. Repeating the titration at several temperatures gives the binding heat capacity <span class="math inline">\(\Delta C_P = \mathrm d\Delta H/\mathrm dT\)</span>, which, as for folding, is negative when nonpolar surface is buried on binding.</p>
+<div id="fig-ch09-itc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch09-itc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch09-itc.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch09-itc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: Isothermal titration calorimetry isotherms (<a href="#eq-wiseman" class="quarto-xref">Equation&nbsp;<span>9.7</span></a>) for an exothermic reaction at different Wiseman parameters <span class="math inline">\(c = nM_t/K_d\)</span>. Large <span class="math inline">\(c\)</span> gives a sharp step at the stoichiometric point (affinity poorly determined); small <span class="math inline">\(c\)</span> gives a shallow curve (stoichiometry and enthalpy poorly determined).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="proton-linkage-and-buffer-ionization" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="proton-linkage-and-buffer-ionization"><span class="header-section-number">9.5.3</span> Proton linkage and buffer ionization</h3>
+<p>If binding is linked to proton uptake or release (<a href="06-interacting-systems-solutions.html#sec-pka" class="quarto-xref"><span>Section 6.6</span></a>), the buffer must supply or absorb the protons, and the heat of buffer ionization adds to the measured heat: <span id="eq-itc-buffer"><span class="math display">\[
+\Delta H_{\mathrm{obs}} = \Delta H_{\mathrm{bind}} + \Delta\nu_{\mathrm{H}}\,\Delta H_{\mathrm{ion}}^{\mathrm{buffer}},
+\tag{9.8}\]</span></span> where <span class="math inline">\(\Delta\nu_{\mathrm{H}}\)</span> is the number of protons taken up per binding event. Buffers differ greatly in ionization enthalpy: phosphate ≈4 kJ mol<span class="math inline">\(^{-1}\)</span>, HEPES ≈21 kJ mol<span class="math inline">\(^{-1}\)</span>, Tris ≈47 kJ mol<span class="math inline">\(^{-1}\)</span>. Titrating in two or more buffers and plotting <span class="math inline">\(\Delta H_{\mathrm{obs}}\)</span> against <span class="math inline">\(\Delta H_{\mathrm{ion}}\)</span> gives both <span class="math inline">\(\Delta\nu_{\mathrm{H}}\)</span> (slope) and the intrinsic <span class="math inline">\(\Delta H_{\mathrm{bind}}\)</span> (intercept). Ignoring this correction is a common source of misinterpreted binding enthalpies.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Enthalpy–entropy compensation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Series of related ligands often show large, opposite changes in <span class="math inline">\(\Delta H\)</span> and <span class="math inline">\(T\Delta S\)</span> with much smaller changes in <span class="math inline">\(\Delta G\)</span>. Part of this “compensation” is physical (water reorganization contributes to both terms). But because <span class="math inline">\(T\Delta S\)</span> is computed as <span class="math inline">\(\Delta H - \Delta G\)</span>, errors in <span class="math inline">\(\Delta H\)</span> appear with opposite sign in <span class="math inline">\(T\Delta S\)</span> and create an apparent correlation. A compensation plot should therefore be interpreted only with error bars, and only over a wide range of <span class="math inline">\(\Delta G\)</span>.</p>
+</div>
+</div>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Ligand depletion
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A receptor at 50 nM is mixed with 50 nM of a ligand with <span class="math inline">\(K_d = 10\)</span> nM. The naive estimate of occupancy uses the <em>total</em> ligand concentration: <span class="math inline">\(\theta = 50/(10+50) = 0.83\)</span>. But the receptor binds a large share of the ligand, so the free concentration is much lower than the total. The exact bound concentration solves <span class="math inline">\(x^2 - (R_t + L_t + K_d)x + R_tL_t = 0\)</span>: <span class="math display">\[
+x = \frac{110 - \sqrt{110^2 - 4\times50\times50}}{2} = \frac{110 - 45.8}{2} = 32.1\ \text{nM},
+\]</span> so <span class="math inline">\(\theta = 0.64\)</span> and the free ligand is only 17.9 nM. A <span class="math inline">\(K_d\)</span> fitted with the naive formula would be wrong by a factor of about three. The rule of thumb: the simple hyperbola is safe only if the receptor concentration is well below <span class="math inline">\(K_d\)</span>, which is the regime of low <span class="math inline">\(c\)</span> in ITC (<a href="#fig-ch09-itc" class="quarto-xref">Figure&nbsp;<span>9.4</span></a>).</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+</section>
+<section id="summary" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.6</span> Summary</h2>
+<ul>
+<li>A receptor in contact with a ligand reservoir is a small grand-canonical system. Its binding polynomial <span class="math inline">\(\mathcal P\)</span> generates mean occupancy and its fluctuations.</li>
+<li>Single-site binding is hyperbolic; stochastically it is a telegraph process; many receptors give binomial or multinomial statistics.</li>
+<li>Independence of sites ⇔ factorization of <span class="math inline">\(\mathcal P\)</span> ⇔ additivity of binding free energies.</li>
+<li>Cooperativity is an interaction free energy <span class="math inline">\(\Delta G_{\mathrm{coop}} = -RT\ln\omega\)</span>. It sharpens binding curves (Hill coefficient &gt; 1) and slows relaxation.</li>
+<li>Allostery (MWC) generates cooperativity through ligand-driven conformational selection between global states.</li>
+<li>With ligand depletion, binding follows the quadratic <a href="#eq-quadratic-binding" class="quarto-xref">Equation&nbsp;<span>9.6</span></a>; isothermal titration calorimetry measures <span class="math inline">\(K_d\)</span>, <span class="math inline">\(\Delta H\)</span> and <span class="math inline">\(n\)</span> in one experiment, with a shape set by the Wiseman parameter <span class="math inline">\(c\)</span>; buffer ionization must be corrected for when binding is proton-linked.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">9.7</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="WymanGill1990">Wyman and Gill (<a href="../references.html#ref-WymanGill1990" role="doc-biblioref">1990</a>)</span>: the definitive treatment of binding polynomials and linkage.</li>
+<li><span class="citation" data-cites="Phillips2013">Phillips et al. (<a href="../references.html#ref-Phillips2013" role="doc-biblioref">2013</a>)</span>: binding, allostery and gene regulation in statistical-mechanical language.</li>
+<li><span class="citation" data-cites="MWC1965">Monod et al. (<a href="../references.html#ref-MWC1965" role="doc-biblioref">1965</a>)</span>: the original allosteric model, still worth reading.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.8</span> Exercises</h2>
+<ol type="1">
+<li>Show that for the Langmuir isotherm the ratio of concentrations giving 90 % and 10 % saturation is 81, and that for a Hill function with coefficient <span class="math inline">\(n\)</span> it is <span class="math inline">\(81^{1/n}\)</span>.</li>
+<li>Derive <a href="#eq-binding-polynomial" class="quarto-xref">Equation&nbsp;<span>9.2</span></a> from the grand canonical ensemble and verify that <span class="math inline">\(\operatorname{Var}(\nu) = \theta(1-\theta)\)</span> for a single site.</li>
+<li>For two independent sites, write the four-state master equation and verify that <span class="math inline">\(P_{ij}(t) = P^X_i(t)P^Y_j(t)\)</span> solves it.</li>
+<li>Show that detailed balance around the cycle <span class="math inline">\(R\to RX\to RXY\to RY\to R\)</span> implies <a href="#eq-coop-energy" class="quarto-xref">Equation&nbsp;<span>9.3</span></a> regardless of whether cooperativity affects on- or off-rates.</li>
+<li>For two identical sites, write the linear rate equations for the mean numbers of <span class="math inline">\(R\)</span>, <span class="math inline">\(RX\)</span>, <span class="math inline">\(RXX\)</span> and compute the relaxation eigenvalues numerically for <span class="math inline">\(\omega = 0.01, 1, 100\)</span> (same <span class="math inline">\(K\)</span>, same <span class="math inline">\(k_+\)</span>). Discuss the effect of cooperativity on relaxation time.</li>
+<li><strong>MWC.</strong> For <span class="math inline">\(n=4\)</span>, <span class="math inline">\(L = 10^4\)</span>, <span class="math inline">\(K_R = 1\ \mu\)</span>M, <span class="math inline">\(K_T = 100\ \mu\)</span>M, compute <span class="math inline">\(\theta(c)\)</span> and the Hill coefficient at half saturation.</li>
+<li>Express the Hill coefficient at half saturation for two identical sites as a function of <span class="math inline">\(\omega\)</span> and show that it tends to 2 as <span class="math inline">\(\omega\to\infty\)</span>.</li>
+<li>Derive <a href="#eq-quadratic-binding" class="quarto-xref">Equation&nbsp;<span>9.6</span></a> and show that it reduces to the Langmuir isotherm when <span class="math inline">\(L_t\gg nM_t\)</span>.</li>
+<li>Differentiate <a href="#eq-quadratic-binding" class="quarto-xref">Equation&nbsp;<span>9.6</span></a> to obtain <a href="#eq-wiseman" class="quarto-xref">Equation&nbsp;<span>9.7</span></a>. Plot the isotherm for <span class="math inline">\(c = 1, 10, 100, 1000\)</span> and explain why both very small and very large <span class="math inline">\(c\)</span> are uninformative.</li>
+<li>A ligand binds with <span class="math inline">\(\Delta H_{\mathrm{obs}} = -40\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> in phosphate and <span class="math inline">\(-20\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> in Tris. Estimate <span class="math inline">\(\Delta\nu_{\mathrm{H}}\)</span> and the intrinsic binding enthalpy.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="9.8.1">
+<h3 data-number="9.8.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">9.8.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] Generate synthetic ITC data for <span class="math inline">\(c = 1\)</span>, 10, 100 and 1000 with 1 % noise and fit them for <span class="math inline">\(K\)</span>, <span class="math inline">\(\Delta H\)</span> and <span class="math inline">\(n\)</span>. Show how the uncertainty of <span class="math inline">\(K\)</span> depends on <span class="math inline">\(c\)</span>.</li>
+<li>Fit the MWC model and the Hill equation to the same synthetic hemoglobin-like saturation curve and compare the fitted parameters and residuals.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Ackers1982" class="csl-entry" role="listitem">
+Ackers, Gary K., Alexander D. Johnson, and Madeline A. Shea. 1982. <span>“Quantitative Model for Gene Regulation by <span class="math inline">\(\lambda\)</span> Phage Repressor.”</span> <em>Proceedings of the National Academy of Sciences USA</em> 79: 1129–33.
+</div>
+<div id="ref-Bintu2005" class="csl-entry" role="listitem">
+Bintu, Lacramioara, Nicolas E. Buchler, Hernan G. Garcia, et al. 2005. <span>“Transcriptional Regulation by the Numbers: Models.”</span> <em>Current Opinion in Genetics &amp; Development</em> 15: 116–24.
+</div>
+<div id="ref-KNF1966" class="csl-entry" role="listitem">
+Koshland, Daniel E., George Némethy, and David Filmer. 1966. <span>“Comparison of Experimental Binding Data and Theoretical Models in Proteins Containing Subunits.”</span> <em>Biochemistry</em> 5: 365–85.
+</div>
+<div id="ref-MWC1965" class="csl-entry" role="listitem">
+Monod, Jacques, Jeffries Wyman, and Jean-Pierre Changeux. 1965. <span>“On the Nature of Allosteric Transitions: A Plausible Model.”</span> <em>Journal of Molecular Biology</em> 12: 88–118.
+</div>
+<div id="ref-Phillips2013" class="csl-entry" role="listitem">
+Phillips, Rob, Jane Kondev, Julie Theriot, and Hernan G. Garcia. 2013. <em>Physical Biology of the Cell</em>. 2nd ed. Garland Science.
+</div>
+<div id="ref-WymanGill1990" class="csl-entry" role="listitem">
+Wyman, Jeffries, and Stanley J. Gill. 1990. <em>Binding and Linkage: Functional Chemistry of Biological Macromolecules</em>. University Science Books.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/08-chemical-equilibrium.html" class="pagination-link" aria-label="Chemical equilibrium and biochemical thermodynamics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/10-self-assembly-membranes.html" class="pagination-link" aria-label="Self-assembly and biological membranes">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/09-binding-cooperativity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

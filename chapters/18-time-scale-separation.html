@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Time-scale separation and coarse-graining – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/19-stochastic-thermodynamics.html" rel="next">
+<link href="../chapters/17-brownian-motion.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-markov-processes.html">Stochastic processes and thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/18-time-scale-separation.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#fast-and-slow-variables" id="toc-fast-and-slow-variables" class="nav-link active" data-scroll-target="#fast-and-slow-variables"><span class="header-section-number">18.1</span> Fast and slow variables</a></li>
+  <li><a href="#enzymatic-synthesis-and-linear-degradation" id="toc-enzymatic-synthesis-and-linear-degradation" class="nav-link" data-scroll-target="#enzymatic-synthesis-and-linear-degradation"><span class="header-section-number">18.2</span> Enzymatic synthesis and linear degradation</a>
+  <ul class="collapse">
+  <li><a href="#validity-in-the-deterministic-setting" id="toc-validity-in-the-deterministic-setting" class="nav-link" data-scroll-target="#validity-in-the-deterministic-setting"><span class="header-section-number">18.2.1</span> Validity in the deterministic setting</a></li>
+  </ul></li>
+  <li><a href="#regulated-processes-averaging-over-a-fast-regulator" id="toc-regulated-processes-averaging-over-a-fast-regulator" class="nav-link" data-scroll-target="#regulated-processes-averaging-over-a-fast-regulator"><span class="header-section-number">18.3</span> Regulated processes: averaging over a fast regulator</a></li>
+  <li><a href="#thermodynamics-of-coarse-graining" id="toc-thermodynamics-of-coarse-graining" class="nav-link" data-scroll-target="#thermodynamics-of-coarse-graining"><span class="header-section-number">18.4</span> Thermodynamics of coarse-graining</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">18.5</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">18.6</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.7</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">18.7.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/18-time-scale-separation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-markov-processes.html">Stochastic processes and thermodynamics</a></li><li class="breadcrumb-item"><a href="../chapters/18-time-scale-separation.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-timescales" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>eliminate fast variables from a master equation by the quasi-stationary approximation;</li>
+<li>derive Michaelis–Menten kinetics as a stochastic coarse-graining;</li>
+<li>average fast regulatory binding into effective rates;</li>
+<li>show that coarse-graining can only underestimate entropy production.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Biochemical networks combine processes on very different time scales. Ligand binding equilibrates in microseconds, enzymes turn over in milliseconds, proteins are synthesized and degraded over minutes to hours. A complete description is usually both intractable and unnecessary. This chapter develops a systematic way to eliminate fast variables from a stochastic model, the <strong>quasi-stationary approximation</strong> for master equations <span class="citation" data-cites="Santillan2014 SantillanQian2011">(<a href="../references.html#ref-Santillan2014" role="doc-biblioref">Santillán 2014</a>, Ch. 5; <a href="../references.html#ref-SantillanQian2011" role="doc-biblioref">Santillán and Qian 2011</a>)</span>. It shows how familiar effective rate laws, Michaelis–Menten above all, emerge from it, and examines what coarse-graining does to the thermodynamic accounting.</p>
+<section id="fast-and-slow-variables" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="fast-and-slow-variables"><span class="header-section-number">18.1</span> Fast and slow variables</h2>
+<p>Consider a Markov process whose states are labelled by a pair <span class="math inline">\((x,y)\)</span>, chosen so that transitions that change <span class="math inline">\(y\)</span> but not <span class="math inline">\(x\)</span> are much faster than all others. We call <span class="math inline">\(y\)</span> the <strong>fast</strong> variable and <span class="math inline">\(x\)</span> the <strong>slow</strong> variable. The master equation is <span id="eq-me-fast-slow"><span class="math display">\[
+\frac{\mathrm dP(x,y,t)}{\mathrm dt} = \sum_{x',y'}\left[W(x,y\leftarrow x',y')P(x',y',t) - W(x',y'\leftarrow x,y)P(x,y,t)\right].
+\tag{18.1}\]</span></span></p>
+<p>Write <span class="math inline">\(P(x,y,t) = P(x,t)P(y\mid x,t)\)</span>. Summing <a href="#eq-me-fast-slow" class="quarto-xref">Equation&nbsp;<span>18.1</span></a> over <span class="math inline">\(y\)</span>, the purely fast transitions (<span class="math inline">\(x' = x\)</span>) cancel because they conserve probability within each <span class="math inline">\(x\)</span>, and we obtain an exact equation for the slow marginal: <span class="math display">\[
+\frac{\mathrm dP(x,t)}{\mathrm dt} = \sum_{x'\ne x}\left[\Lambda(x\leftarrow x',t)P(x',t) - \Lambda(x'\leftarrow x,t)P(x,t)\right],
+\]</span> with <strong>effective propensities</strong> <span id="eq-effective-propensity"><span class="math display">\[
+\Lambda(x'\leftarrow x,t) = \sum_{y,y'}W(x',y'\leftarrow x,y)\,P(y\mid x,t).
+\tag{18.2}\]</span></span> This is exact but not closed, because it requires the conditional distribution <span class="math inline">\(P(y\mid x,t)\)</span>. Its evolution is dominated by the fast transitions. Neglecting the slow ones, <span class="math display">\[
+\frac{\mathrm dP(y\mid x,t)}{\mathrm dt}\approx\sum_{y'}\left[W(x,y\leftarrow x,y')P(y'\mid x,t) - W(x,y'\leftarrow x,y)P(y\mid x,t)\right].
+\]</span></p>
+<p><strong>Quasi-stationary approximation (QSA).</strong> Because the fast dynamics relaxes much faster than <span class="math inline">\(x\)</span> changes, assume that <span class="math inline">\(P(y\mid x,t)\)</span> is always at the stationary distribution <span class="math inline">\(P_s(y\mid x)\)</span> of the fast dynamics conditioned on the current <span class="math inline">\(x\)</span>: <span id="eq-qsa-fast"><span class="math display">\[
+\sum_{y'}\left[W(x,y\leftarrow x,y')P_s(y'\mid x) - W(x,y'\leftarrow x,y)P_s(y\mid x)\right] = 0 .
+\tag{18.3}\]</span></span> The slow variable then obeys a closed master equation with time-independent effective propensities <span id="eq-qsa-slow"><span class="math display">\[
+\Lambda(x'\leftarrow x) = \sum_{y,y'}W(x',y'\leftarrow x,y)\,P_s(y\mid x).
+\tag{18.4}\]</span></span> The fast variable has disappeared; its influence survives as an average of the slow transition rates over its conditional stationary distribution. The approximation becomes exact in the limit of infinite separation of time scales. In practice it is reliable when the slowest fast relaxation rate exceeds the fastest slow rate by an order of magnitude or more.</p>
+<div id="fig-ch18-fast-slow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch18-fast-slow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch18-fast-slow.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch18-fast-slow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.1: States labelled by a slow variable <span class="math inline">\(x\)</span> (columns) and a fast variable <span class="math inline">\(y\)</span> (rows). Fast transitions (red) equilibrate each column before any slow transition (blue) occurs. The reduced model keeps only the columns, with effective rates averaged over the conditional stationary distribution within each column.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="enzymatic-synthesis-and-linear-degradation" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="enzymatic-synthesis-and-linear-degradation"><span class="header-section-number">18.2</span> Enzymatic synthesis and linear degradation</h2>
+<p>Consider a product <span class="math inline">\(P\)</span> synthesized by an enzyme from a substrate <span class="math inline">\(S\)</span> held at constant concentration, and degraded linearly: <span class="math display">\[
+E + S\ \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}\ ES\ \xrightarrow{k_{\mathrm{cat}}}\ E + P,\qquad P\xrightarrow{\gamma}\varnothing .
+\]</span> There are <span class="math inline">\(n_T\)</span> enzyme molecules in total. The state is <span class="math inline">\((n_P, n_{ES})\)</span> with <span class="math inline">\(n_E = n_T - n_{ES}\)</span>. With <span class="math inline">\(c_S\)</span> constant, the binding propensity per free enzyme is <span class="math inline">\(k_1c_S\)</span> (pseudo-first order).</p>
+<p><strong>Fast subsystem.</strong> Enzyme state changes (binding, unbinding and catalysis, each of which changes <span class="math inline">\(n_{ES}\)</span>) occur on the enzyme’s turnover time scale, which we assume is short compared with the lifetime <span class="math inline">\(1/\gamma\)</span> of <span class="math inline">\(P\)</span>. Conditioned on <span class="math inline">\(n_P\)</span>, each enzyme flips between <span class="math inline">\(E\)</span> and <span class="math inline">\(ES\)</span> with propensities <span class="math inline">\(k_1c_S\)</span> (<span class="math inline">\(E\to ES\)</span>) and <span class="math inline">\(k_{-1}+k_{\mathrm{cat}}\)</span> (<span class="math inline">\(ES\to E\)</span>). This is the two-state process of <a href="15-markov-processes.html" class="quarto-xref"><span>Chapter 15</span></a>. <span class="math inline">\(P_s(n_{ES}\mid n_P)\)</span> is binomial with parameters <span class="math inline">\(n_T\)</span> and <span class="math display">\[
+p = \frac{k_1c_S}{k_1c_S + k_{-1}+k_{\mathrm{cat}}} = \frac{c_S}{K_M + c_S},\qquad K_M = \frac{k_{-1}+k_{\mathrm{cat}}}{k_1}.
+\]</span></p>
+<p><strong>Slow subsystem.</strong> The synthesis transition <span class="math inline">\(n_P\to n_P+1\)</span> has propensity <span class="math inline">\(k_{\mathrm{cat}}n_{ES}\)</span>. Averaging over <span class="math inline">\(P_s\)</span> with <a href="#eq-qsa-slow" class="quarto-xref">Equation&nbsp;<span>18.4</span></a>, <span class="math display">\[
+\Lambda(n_P+1\leftarrow n_P) = k_{\mathrm{cat}}\langle n_{ES}\rangle = k_{\mathrm{cat}}n_T\frac{c_S}{K_M + c_S}\equiv\lambda_{\mathrm{eff}},\qquad \Lambda(n_P-1\leftarrow n_P) = \gamma n_P .
+\]</span> The reduced process is the <strong>birth–death process</strong> of <a href="16-chemical-master-equation.html" class="quarto-xref"><span>Chapter 16</span></a> with constant synthesis propensity <span class="math inline">\(\lambda_{\mathrm{eff}}\)</span>. Its stationary distribution is Poisson with mean <span class="math inline">\(\lambda_{\mathrm{eff}}/\gamma\)</span>, and its mean obeys <span id="eq-mm-derived"><span class="math display">\[
+\frac{\mathrm d\langle c_P\rangle}{\mathrm dt} = \frac{V_{\mathrm{max}}c_S}{K_M + c_S} - \gamma\langle c_P\rangle,\qquad V_{\mathrm{max}} = k_{\mathrm{cat}}e_T,
+\tag{18.5}\]</span></span> where <span class="math inline">\(e_T = n_T/\Omega\)</span> is the total enzyme concentration. The first term is the <strong>Michaelis–Menten</strong> rate law <span class="citation" data-cites="MichaelisMenten1913 BriggsHaldane1925">(<a href="../references.html#ref-MichaelisMenten1913" role="doc-biblioref">Michaelis and Menten 1913</a>; <a href="../references.html#ref-BriggsHaldane1925" role="doc-biblioref">Briggs and Haldane 1925</a>)</span>, derived here as the quasi-stationary limit of a stochastic process. The derivation clarifies its range of validity: the enzyme must equilibrate within its own fast subsystem before <span class="math inline">\(P\)</span> changes appreciably. It also gives its stochastic content: the synthesis of <span class="math inline">\(P\)</span> is, to this order, a Poisson process.</p>
+<p>Two limits deserve names:</p>
+<ul>
+<li><strong>Rapid equilibrium</strong> (Michaelis and Menten’s original assumption): <span class="math inline">\(k_{\mathrm{cat}}\ll k_{-1}\)</span>, so <span class="math inline">\(K_M\approx K_S = k_{-1}/k_1\)</span>, the dissociation constant of the complex. Binding is at true equilibrium.</li>
+<li><strong>Quasi-steady state</strong> (Briggs and Haldane): <span class="math inline">\(k_{\mathrm{cat}}\)</span> comparable to <span class="math inline">\(k_{-1}\)</span>. The complex is at steady state, not equilibrium, and <span class="math inline">\(K_M&gt;K_S\)</span>.</li>
+</ul>
+<p>When catalysis is reversible (<span class="math inline">\(ES\rightleftharpoons E+P\)</span>, with second-order rate constant <span class="math inline">\(k_{-2}\)</span> for product rebinding), the reduced process acquires an additional effective degradation channel for <span class="math inline">\(P\)</span>, with propensity <span class="math inline">\((k_{-2}/\Omega)\,n_P\langle n_E\rangle\)</span> proportional to the free-enzyme fraction. The reduced mean equation then contains product inhibition, and its stationary state approaches equilibrium, rather than a flux-carrying steady state, when degradation of <span class="math inline">\(P\)</span> is switched off (Exercise 7).</p>
+<div id="fig-ch18-qsa-check" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch18-qsa-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch18-qsa-check.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch18-qsa-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.2: Testing the quasi-stationary approximation. Simulation of the full enzyme model (<span class="math inline">\(n_T = 4\)</span> enzymes, fast binding and catalysis, slow product degradation) compared with the Poisson distribution predicted by the reduced birth–death model with <span class="math inline">\(\lambda_{\mathrm{eff}} = k_{\mathrm{cat}}n_Tc_S/(K_M+c_S)\)</span>.
+</figcaption>
+</figure>
+</div>
+<section id="validity-in-the-deterministic-setting" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="validity-in-the-deterministic-setting"><span class="header-section-number">18.2.1</span> Validity in the deterministic setting</h3>
+<p>The same reduction for rate equations gives the classical QSSA: set <span class="math inline">\(\mathrm dc_{ES}/\mathrm dt\approx0\)</span>. A sufficient condition for its validity is <span class="math inline">\(e_T\ll c_S + K_M\)</span>: the enzyme must be scarce compared with the substrate, so that binding does not significantly deplete substrate. In the cell this condition can fail, for example for signalling enzymes acting on substrates of similar abundance. In such cases the “total QSSA” or a full model is needed. Stochastically, a QSA that is accurate for the mean can still misrepresent fluctuations when fast-variable noise feeds strongly into slow transitions <span class="citation" data-cites="RaoArkin2003">(<a href="../references.html#ref-RaoArkin2003" role="doc-biblioref">Rao and Arkin 2003</a>)</span>. The effective propensity uses the full conditional <em>distribution</em> <span class="math inline">\(P_s(y\mid x)\)</span>, not just its mean. For linear dependence on <span class="math inline">\(y\)</span> these coincide; for nonlinear dependence they do not.</p>
+<div id="fig-ch18-mm" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch18-mm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch18-mm.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch18-mm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.3: Michaelis–Menten rate laws derived by time-scale separation. When catalysis is fast compared with unbinding (<span class="math inline">\(k_{\mathrm{cat}}\sim k_{-1}\)</span>), the half-saturation constant <span class="math inline">\(K_M = (k_{-1}+k_{\mathrm{cat}})/k_1\)</span> exceeds the dissociation constant <span class="math inline">\(K_S\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="regulated-processes-averaging-over-a-fast-regulator" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="regulated-processes-averaging-over-a-fast-regulator"><span class="header-section-number">18.3</span> Regulated processes: averaging over a fast regulator</h2>
+<p>The QSA also explains how fast regulatory binding modulates slow processes. Consider a channel (or promoter) that switches slowly between closed (<span class="math inline">\(C\)</span>) and open (<span class="math inline">\(O\)</span>), and a regulator that binds and unbinds it rapidly. If the regulator increases the closed-to-open propensity by a factor <span class="math inline">\(\kappa\)</span> when bound, then with fast binding of dissociation constant <span class="math inline">\(K_L\)</span> and ligand concentration <span class="math inline">\(c_L\)</span>, <span class="math display">\[
+\Lambda(O\leftarrow C) = k_{co}\left[\kappa\frac{c_L}{c_L+K_L} + \frac{K_L}{c_L+K_L}\right].
+\]</span> The effective rate is a hyperbolic interpolation between <span class="math inline">\(k_{co}\)</span> and <span class="math inline">\(\kappa k_{co}\)</span> controlled by the ligand. This is the basis of ligand-gated channel regulation in <a href="22-ion-channels-transport.html" class="quarto-xref"><span>Chapter 22</span></a> and of fast transcription-factor regulation of promoters in <a href="21-gene-expression.html" class="quarto-xref"><span>Chapter 21</span></a>. If, on the contrary, the regulator binds <em>slowly</em> compared with the regulated process, no averaging occurs. The regulated process then switches between distinct regimes (bursting), with very different noise properties but the same mean (<a href="21-gene-expression.html" class="quarto-xref"><span>Chapter 21</span></a>).</p>
+</section>
+<section id="thermodynamics-of-coarse-graining" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="thermodynamics-of-coarse-graining"><span class="header-section-number">18.4</span> Thermodynamics of coarse-graining</h2>
+<p>What happens to free energies and entropy production when fast variables are eliminated?</p>
+<p><strong>Fast subsystems at equilibrium.</strong> In the enzyme example, under rapid equilibrium the fast subsystem <span class="math inline">\(E + S\rightleftharpoons ES\)</span> obeys detailed balance, so its stationary distribution satisfies <span class="math inline">\(\mu_E + \mu_S = \mu_{ES}\)</span>. It neither dissipates nor stores free energy on the slow time scale. The entire dissipation occurs in the slow subsystem: the synthesis <span class="math inline">\(ES\to E+P\)</span> and the degradation <span class="math inline">\(P\to\varnothing\)</span>. At steady state, with flux <span class="math inline">\(J = V_{\mathrm{max}}c_S/(K_M+c_S)\)</span> per unit volume, <span class="math display">\[
+T\sigma = J\left(\mu_S - \mu_W\right),
+\]</span> where <span class="math inline">\(W\)</span> denotes the degradation products. Increasing the amount of enzyme or of substrate speeds up the reaction but also increases the rate of dissipation. <strong>Enzymes accelerate reactions without changing their thermodynamics</strong>: they cannot alter <span class="math inline">\(\mu_S - \mu_W\)</span>, only <span class="math inline">\(J\)</span>. The only way to make an enzymatic reaction thermodynamically reversible (zero dissipation) is to make its net rate vanish.</p>
+<p><strong>Hidden dissipation.</strong> If the fast subsystem does <em>not</em> satisfy detailed balance (for example, if the enzyme undergoes a driven conformational cycle on the fast time scale), its dissipation is invisible at the coarse-grained level. We now show that coarse-graining can only <em>lower</em> the apparent entropy production. (See <span class="citation" data-cites="SantillanQian2011">Santillán and Qian (<a href="../references.html#ref-SantillanQian2011" role="doc-biblioref">2011</a>)</span> for a related analysis of irreversible thermodynamics in multiscale stochastic systems.)</p>
+<p>Assume that every transition has a reverse with nonzero rate (local detailed balance, <a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>) and use Schnakenberg’s expression for the entropy production rate of the full process (<a href="19-stochastic-thermodynamics.html#eq-schnakenberg" class="quarto-xref">Equation&nbsp;<span>19.5</span></a>): <span class="math display">\[
+\dot S_{\mathrm{i}}^{\mathrm{total}} = \frac{k_{\mathrm{B}}}{2}\sum_{(x,y)\ne(x',y')}\left(a - b\right)\ln\frac ab,\qquad a = W(x,y\leftarrow x',y')P(x',y'),\ \ b = W(x',y'\leftarrow x,y)P(x,y).
+\]</span> Under the quasi-stationary approximation, <span class="math inline">\(P(x,y) = P(x)P_s(y\mid x)\)</span>. Split the sum into transitions with <span class="math inline">\(x = x'\)</span> (fast) and <span class="math inline">\(x\ne x'\)</span> (slow).</p>
+<p><em>Fast transitions.</em> <span class="math inline">\(P(x)\)</span> cancels inside the logarithm, and the fast contribution is <span class="math display">\[
+\dot S_{\mathrm{i}}^{\mathrm{fast}} = \sum_xP(x)\,\sigma_{\mathrm{fast}}(x),\qquad
+\sigma_{\mathrm{fast}}(x) = \frac{k_{\mathrm{B}}}{2}\sum_{y\ne y'}\left(a_{yy'} - a_{y'y}\right)\ln\frac{a_{yy'}}{a_{y'y}}\ge0 ,
+\]</span> with <span class="math inline">\(a_{yy'} = W(x,y\leftarrow x,y')P_s(y'\mid x)\)</span>. Each <span class="math inline">\(\sigma_{\mathrm{fast}}(x)\)</span> is the entropy production of the fast dynamics at frozen <span class="math inline">\(x\)</span>. It vanishes if and only if the fast dynamics obeys detailed balance.</p>
+<p><em>Slow transitions.</em> For a fixed pair <span class="math inline">\(x\ne x'\)</span>, the sum over <span class="math inline">\(y,y'\)</span> has the form <span class="math inline">\(\sum(a-b)\ln(a/b)\)</span>. By the <strong>log-sum inequality</strong>, <span class="math inline">\(\sum_ja_j\ln(a_j/b_j)\ge A\ln(A/B)\)</span> with <span class="math inline">\(A = \sum_ja_j\)</span>, <span class="math inline">\(B = \sum_jb_j\)</span>. Applying it to <span class="math inline">\(\sum a\ln(a/b)\)</span> and to <span class="math inline">\(\sum b\ln(b/a)\)</span> and adding, <span class="math display">\[
+\sum_{y,y'}(a-b)\ln\frac ab\ \ge\ (A-B)\ln\frac AB,
+\]</span> where, by <a href="#eq-qsa-slow" class="quarto-xref">Equation&nbsp;<span>18.4</span></a>, <span class="math inline">\(A = \Lambda(x\leftarrow x')P(x')\)</span> and <span class="math inline">\(B = \Lambda(x'\leftarrow x)P(x)\)</span>. The right-hand side summed over <span class="math inline">\(x\ne x'\)</span> is the entropy production <span class="math inline">\(\dot S_{\mathrm{i}}^{\mathrm{cg}}\)</span> computed from the coarse-grained master equation with effective propensities.</p>
+<p>Combining, <span id="eq-cg-inequality"><span class="math display">\[
+\dot S_{\mathrm{i}}^{\mathrm{total}}\ \ge\ \dot S_{\mathrm{i}}^{\mathrm{cg}} + \sum_xP(x)\,\sigma_{\mathrm{fast}}(x)\ \ge\ \dot S_{\mathrm{i}}^{\mathrm{cg}} .
+\tag{18.6}\]</span></span> Coarse-grained models therefore <em>underestimate</em> dissipation, for two distinct reasons. The dissipation of fast cycles is lost entirely, and the averaging of slow transitions over fast states loses information about which microscopic channel each transition used. The first inequality becomes an equality when the ratio <span class="math inline">\(a/b\)</span> for each slow transition does not depend on the fast states involved. The second becomes an equality when the eliminated fast processes are at equilibrium. This has practical consequences. Dissipation estimated from coarse-grained observations (as in the thermodynamic inference methods of <a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>) is always a lower bound on the true dissipation.</p>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: When does the quasi-steady-state approximation fail?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The deterministic QSSA requires <span class="math inline">\(e_T\ll c_S + K_M\)</span>.</p>
+<ul>
+<li><strong>Metabolic enzyme:</strong> <span class="math inline">\(e_T = 1\)</span> µM, <span class="math inline">\(K_M = 10\)</span> µM and <span class="math inline">\(c_S = 5\)</span> µM give <span class="math inline">\(e_T/(c_S+K_M) = 0.07\)</span>. The approximation is excellent.</li>
+<li><strong>Signalling kinase acting on a scaffold-bound substrate:</strong> <span class="math inline">\(e_T = 1\)</span> µM, <span class="math inline">\(K_M = 0.2\)</span> µM and <span class="math inline">\(c_S = 0.5\)</span> µM give <span class="math inline">\(e_T/(c_S+K_M) = 1.4\)</span>. The enzyme sequesters a large fraction of its substrate, and the Michaelis–Menten rate law overestimates the free substrate. Here one must keep the complex explicitly or use the total QSSA, in which the slow variable is total substrate (free plus bound) rather than free substrate.</li>
+</ul>
+<p>The same check applies to transcription factors and promoters, with one difference: a promoter is present in one copy, so the relevant comparison is between time scales, not concentrations (<a href="21-gene-expression.html" class="quarto-xref"><span>Chapter 21</span></a>).</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">18.5</span> Summary</h2>
+<ul>
+<li>When some transitions are much faster than others, the master equation for slow variables can be closed with effective propensities averaged over the conditional stationary distribution of the fast variables.</li>
+<li>Applied to an enzyme, the quasi-stationary approximation yields the Michaelis–Menten rate law and shows that enzymatic synthesis is effectively a Poisson process.</li>
+<li>Rapid-equilibrium and quasi-steady-state forms of Michaelis–Menten correspond to different relative magnitudes of <span class="math inline">\(k_{\mathrm{cat}}\)</span> and <span class="math inline">\(k_{-1}\)</span>; deterministic QSSA requires <span class="math inline">\(e_T\ll c_S + K_M\)</span>.</li>
+<li>Fast regulatory binding produces hyperbolic modulation of slow rates; slow regulation produces switching and bursting.</li>
+<li>Fast subsystems at equilibrium dissipate nothing; coarse-graining a driven fast subsystem hides its dissipation, so coarse-grained entropy production is a lower bound.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">18.6</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="RaoArkin2003">Rao and Arkin (<a href="../references.html#ref-RaoArkin2003" role="doc-biblioref">2003</a>)</span>: the quasi-steady-state approximation in stochastic kinetics.</li>
+<li><span class="citation" data-cites="SantillanQian2011">Santillán and Qian (<a href="../references.html#ref-SantillanQian2011" role="doc-biblioref">2011</a>)</span>: entropy production under coarse-graining of multiscale stochastic systems.</li>
+<li><span class="citation" data-cites="CornishBowden2012">Cornish-Bowden (<a href="../references.html#ref-CornishBowden2012" role="doc-biblioref">2012</a>)</span>: steady-state and rapid-equilibrium enzyme kinetics in depth.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.7</span> Exercises</h2>
+<ol type="1">
+<li>Starting from <a href="#eq-me-fast-slow" class="quarto-xref">Equation&nbsp;<span>18.1</span></a>, derive the exact equation for <span class="math inline">\(P(x,t)\)</span> and identify the effective propensities.</li>
+<li>For the enzyme example, compute the variance of <span class="math inline">\(n_P\)</span> at steady state from the reduced model and from the LNA of the full model, and discuss when they differ.</li>
+<li>Show that if the conditional distribution <span class="math inline">\(P_s(y\mid x)\)</span> is used but the slow propensity depends on <span class="math inline">\(y^2\)</span>, the effective propensity differs from the propensity evaluated at <span class="math inline">\(\langle y\rangle\)</span>. Give an example.</li>
+<li>Derive the deterministic QSSA for Michaelis–Menten and show that the error is small when <span class="math inline">\(e_T/(c_S+K_M)\ll1\)</span>.</li>
+<li>For the regulated-channel example, write the full four-state master equation (bound/unbound × open/closed), verify detailed balance (with the appropriate condition on rates around the cycle) and derive the effective opening rate by the QSA.</li>
+<li>Consider a fast subsystem consisting of a three-state cycle driven by ATP hydrolysis. Show that its dissipation cannot be inferred from the effective slow-level rates alone.</li>
+<li>Add product rebinding, <span class="math inline">\(E+P\xrightarrow{k_{-2}}ES\)</span>, to the enzyme example and set <span class="math inline">\(\gamma = 0\)</span>. Show that the reduced birth–death process for <span class="math inline">\(n_P\)</span> has a stationary distribution satisfying detailed balance, and that its mean obeys the Haldane relation <span class="math inline">\(\bar c_P/c_S = k_1k_{\mathrm{cat}}/(k_{-1}k_{-2})\)</span>.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="18.7.1">
+<h3 data-number="18.7.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">18.7.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] Simulate the full enzyme model (<span class="math inline">\(E\)</span>, <span class="math inline">\(ES\)</span>, <span class="math inline">\(P\)</span>) and the reduced birth–death model for <span class="math inline">\(P\)</span> over a range of <span class="math inline">\(k_{\mathrm{cat}}\)</span> and <span class="math inline">\(\gamma\)</span>, and quantify the error of the reduced model in the mean and the Fano factor.</li>
+<li>For a four-state model with one fast pair of states, compute the entropy production of the full and of the coarse-grained process and verify the inequality of <a href="#sec-timescales" class="quarto-xref"><span>Chapter 18</span></a> as the time-scale ratio varies.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-BriggsHaldane1925" class="csl-entry" role="listitem">
+Briggs, George E., and John B. S. Haldane. 1925. <span>“A Note on the Kinetics of Enzyme Action.”</span> <em>Biochemical Journal</em> 19: 338–39.
+</div>
+<div id="ref-CornishBowden2012" class="csl-entry" role="listitem">
+Cornish-Bowden, Athel. 2012. <em>Fundamentals of Enzyme Kinetics</em>. 4th ed. Wiley-Blackwell.
+</div>
+<div id="ref-MichaelisMenten1913" class="csl-entry" role="listitem">
+Michaelis, Leonor, and Maud L. Menten. 1913. <span>“Die <span>K</span>inetik Der <span>I</span>nvertinwirkung.”</span> <em>Biochemische Zeitschrift</em> 49: 333–69.
+</div>
+<div id="ref-RaoArkin2003" class="csl-entry" role="listitem">
+Rao, Christopher V., and Adam P. Arkin. 2003. <span>“Stochastic Chemical Kinetics and the Quasi-Steady-State Assumption: Application to the <span>G</span>illespie Algorithm.”</span> <em>Journal of Chemical Physics</em> 118: 4999–5010.
+</div>
+<div id="ref-Santillan2014" class="csl-entry" role="listitem">
+Santillán, Moisés. 2014. <em>Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</em>. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer. <a href="https://doi.org/10.1007/978-3-319-06689-9">https://doi.org/10.1007/978-3-319-06689-9</a>.
+</div>
+<div id="ref-SantillanQian2011" class="csl-entry" role="listitem">
+Santillán, Moisés, and Hong Qian. 2011. <span>“Irreversible Thermodynamics in Multiscale Stochastic Dynamical Systems.”</span> <em>Physical Review E</em> 83: 041130. <a href="https://doi.org/10.1103/PhysRevE.83.041130">https://doi.org/10.1103/PhysRevE.83.041130</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/17-brownian-motion.html" class="pagination-link" aria-label="Brownian motion, Langevin and Fokker–Planck equations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/19-stochastic-thermodynamics.html" class="pagination-link" aria-label="Stochastic thermodynamics">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/18-time-scale-separation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

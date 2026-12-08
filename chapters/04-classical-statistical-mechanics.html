@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Classical statistical mechanics – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/05-quantum-statistical-mechanics.html" rel="next">
+<link href="../chapters/03-mixtures-solutions-phases.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-classical-statistical-mechanics.html">Statistical physics</a></li><li class="breadcrumb-item"><a href="../chapters/04-classical-statistical-mechanics.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#microstates-macrostates-and-mesostates" id="toc-microstates-macrostates-and-mesostates" class="nav-link active" data-scroll-target="#microstates-macrostates-and-mesostates"><span class="header-section-number">4.1</span> Microstates, macrostates and mesostates</a>
+  <ul class="collapse">
+  <li><a href="#a-macrostate-as-a-region-of-phase-space" id="toc-a-macrostate-as-a-region-of-phase-space" class="nav-link" data-scroll-target="#a-macrostate-as-a-region-of-phase-space"><span class="header-section-number">4.1.1</span> A macrostate as a region of phase space</a></li>
+  <li><a href="#ensembles" id="toc-ensembles" class="nav-link" data-scroll-target="#ensembles"><span class="header-section-number">4.1.2</span> Ensembles</a></li>
+  <li><a href="#mesostates" id="toc-mesostates" class="nav-link" data-scroll-target="#mesostates"><span class="header-section-number">4.1.3</span> Mesostates</a></li>
+  </ul></li>
+  <li><a href="#equal-a-priori-probabilities-and-the-statistical-entropy" id="toc-equal-a-priori-probabilities-and-the-statistical-entropy" class="nav-link" data-scroll-target="#equal-a-priori-probabilities-and-the-statistical-entropy"><span class="header-section-number">4.2</span> Equal a priori probabilities and the statistical entropy</a>
+  <ul class="collapse">
+  <li><a href="#the-gibbs-entropy" id="toc-the-gibbs-entropy" class="nav-link" data-scroll-target="#the-gibbs-entropy"><span class="header-section-number">4.2.1</span> The Gibbs entropy</a></li>
+  </ul></li>
+  <li><a href="#maximum-entropy-and-the-ensembles" id="toc-maximum-entropy-and-the-ensembles" class="nav-link" data-scroll-target="#maximum-entropy-and-the-ensembles"><span class="header-section-number">4.3</span> Maximum entropy and the ensembles</a>
+  <ul class="collapse">
+  <li><a href="#microcanonical-ensemble" id="toc-microcanonical-ensemble" class="nav-link" data-scroll-target="#microcanonical-ensemble"><span class="header-section-number">4.3.1</span> Microcanonical ensemble</a></li>
+  <li><a href="#canonical-ensemble" id="toc-canonical-ensemble" class="nav-link" data-scroll-target="#canonical-ensemble"><span class="header-section-number">4.3.2</span> Canonical ensemble</a></li>
+  </ul></li>
+  <li><a href="#the-classical-ideal-gas" id="toc-the-classical-ideal-gas" class="nav-link" data-scroll-target="#the-classical-ideal-gas"><span class="header-section-number">4.4</span> The classical ideal gas</a>
+  <ul class="collapse">
+  <li><a href="#canonical-treatment" id="toc-canonical-treatment" class="nav-link" data-scroll-target="#canonical-treatment"><span class="header-section-number">4.4.1</span> Canonical treatment</a></li>
+  <li><a href="#microcanonical-treatment" id="toc-microcanonical-treatment" class="nav-link" data-scroll-target="#microcanonical-treatment"><span class="header-section-number">4.4.2</span> Microcanonical treatment</a></li>
+  </ul></li>
+  <li><a href="#two-defects-and-their-quantum-repair" id="toc-two-defects-and-their-quantum-repair" class="nav-link" data-scroll-target="#two-defects-and-their-quantum-repair"><span class="header-section-number">4.5</span> Two defects and their quantum repair</a></li>
+  <li><a href="#sec-mu-statistical" id="toc-sec-mu-statistical" class="nav-link" data-scroll-target="#sec-mu-statistical"><span class="header-section-number">4.6</span> The chemical potential of an ideal solute</a></li>
+  <li><a href="#energy-fluctuations-and-the-equivalence-of-ensembles" id="toc-energy-fluctuations-and-the-equivalence-of-ensembles" class="nav-link" data-scroll-target="#energy-fluctuations-and-the-equivalence-of-ensembles"><span class="header-section-number">4.7</span> Energy fluctuations and the equivalence of ensembles</a></li>
+  <li><a href="#the-equipartition-theorem" id="toc-the-equipartition-theorem" class="nav-link" data-scroll-target="#the-equipartition-theorem"><span class="header-section-number">4.8</span> The equipartition theorem</a></li>
+  <li><a href="#the-classical-crystal-and-its-failure" id="toc-the-classical-crystal-and-its-failure" class="nav-link" data-scroll-target="#the-classical-crystal-and-its-failure"><span class="header-section-number">4.9</span> The classical crystal and its failure</a></li>
+  <li><a href="#the-maxwellboltzmann-distribution" id="toc-the-maxwellboltzmann-distribution" class="nav-link" data-scroll-target="#the-maxwellboltzmann-distribution"><span class="header-section-number">4.10</span> The Maxwell–Boltzmann distribution</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.11</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">4.12</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.13</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">4.13.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/04-classical-statistical-mechanics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-classical-statistical-mechanics.html">Statistical physics</a></li><li class="breadcrumb-item"><a href="../chapters/04-classical-statistical-mechanics.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-csm" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>connect microstates to entropy through the Boltzmann and Gibbs formulas;</li>
+<li>derive the microcanonical, canonical and grand canonical ensembles from maximum entropy;</li>
+<li>compute thermodynamic quantities from a partition function;</li>
+<li>derive the ideal-solute chemical potential and its standard part from molecular properties;</li>
+<li>relate energy and particle-number fluctuations to response functions.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Thermodynamics tells us how macroscopic quantities are related but not what their values are. Statistical mechanics supplies the values by connecting the fundamental equation to the mechanics of the constituents. The key ingredients are a probabilistic description of microstates, a postulate of equal a priori probabilities, and the identification of thermodynamic entropy with a measure of the number of microstates compatible with the macroscopic constraints. This chapter develops the classical theory. The quantum theory, which repairs its deficiencies, is the subject of <a href="05-quantum-statistical-mechanics.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
+<section id="microstates-macrostates-and-mesostates" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="microstates-macrostates-and-mesostates"><span class="header-section-number">4.1</span> Microstates, macrostates and mesostates</h2>
+<p><strong>Thermodynamic system.</strong> A mechanical system whose number of degrees of freedom <span class="math inline">\(f\)</span> is of the order of Avogadro’s number. Statistical regularities emerge from this enormous number.</p>
+<p><strong>Macrostate.</strong> The equilibrium state, fixed by a few thermodynamic variables: <span class="math inline">\((U,V,N_i)\)</span> in the entropy representation.</p>
+<p><strong>Microstate.</strong> The complete mechanical state of all constituents: in classical mechanics, the values of <span class="math inline">\(f\)</span> generalized coordinates <span class="math inline">\(q_1,\dots,q_f\)</span> and <span class="math inline">\(f\)</span> conjugate momenta <span class="math inline">\(p_1,\dots,p_f\)</span>.</p>
+<p><strong>Phase space (<span class="math inline">\(\Gamma\)</span> space).</strong> The <span class="math inline">\(2f\)</span>-dimensional space of all <span class="math inline">\((q,p)\)</span>. A microstate is a point <span class="math inline">\(\mathbf x\in\Gamma\)</span>; its time evolution, governed by Hamilton’s equations, traces a trajectory in <span class="math inline">\(\Gamma\)</span>. The <em>thermodynamic</em> state space, in contrast, has only a handful of dimensions, and a macrostate is one point in it.</p>
+<section id="a-macrostate-as-a-region-of-phase-space" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="a-macrostate-as-a-region-of-phase-space"><span class="header-section-number">4.1.1</span> A macrostate as a region of phase space</h3>
+<p>At equilibrium, macroscopic variables are constant, but the microstate keeps changing. An enormous number of microstates is compatible with a given macrostate. They form a region <span class="math inline">\(\Omega_\Gamma\subset\Gamma\)</span> whose size and shape are fixed by the macroscopic constraints. The microstate requires <span class="math inline">\(\sim10^{24}\)</span> numbers; the macrostate only says that the representative point lies somewhere in <span class="math inline">\(\Omega_\Gamma\)</span>.</p>
+</section>
+<section id="ensembles" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="ensembles"><span class="header-section-number">4.1.2</span> Ensembles</h3>
+<p>An <strong>ensemble</strong> is a mental construction: a very large number <span class="math inline">\(\mathcal N\)</span> of copies of the system, all with the same Hamiltonian and the same macrostate, but in different microstates. Its microstate is a cloud of <span class="math inline">\(\mathcal N\)</span> points in <span class="math inline">\(\Gamma\)</span>, all inside <span class="math inline">\(\Omega_\Gamma\)</span>.</p>
+</section>
+<section id="mesostates" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="mesostates"><span class="header-section-number">4.1.3</span> Mesostates</h3>
+<p>To connect the two levels, divide <span class="math inline">\(\Omega_\Gamma\)</span> into <span class="math inline">\(r\)</span> cells of equal phase volume <span class="math inline">\(\omega\)</span>, with <span class="math inline">\(1\ll r\)</span>. A <strong>mesostate</strong> of the ensemble is the set of occupation numbers <span class="math inline">\(\{\nu_j\}\)</span>, the number of ensemble members whose representative point lies in cell <span class="math inline">\(j\)</span>, with <span class="math inline">\(\sum_j\nu_j = \mathcal N\)</span>. A mesostate is more detailed than the macrostate (it specifies how the points are distributed in <span class="math inline">\(\Omega_\Gamma\)</span>) and far less detailed than the ensemble microstate (it ignores where in each cell each point lies).</p>
+<div id="fig-ch04-phase-space" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch04-phase-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch04-phase-space.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch04-phase-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Micro-, meso- and macrostates in phase space. The macrostate fixes a region <span class="math inline">\(\Omega_\Gamma\)</span> (shaded). Each dot is the microstate of one member of the ensemble. A mesostate records only how many dots fall in each cell of the grid.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="equal-a-priori-probabilities-and-the-statistical-entropy" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="equal-a-priori-probabilities-and-the-statistical-entropy"><span class="header-section-number">4.2</span> Equal a priori probabilities and the statistical entropy</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Postulate of equal a priori probabilities
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In an isolated system at equilibrium, all microstates compatible with the macroscopic constraints are equally probable.</p>
+</div>
+</div>
+<p>The postulate is not derived from mechanics. Ergodic arguments make it plausible, but its real justification is that its predictions agree with experiment.</p>
+<p>With this postulate, the probability of a mesostate is proportional to the number of ensemble microstates that realize it, its <strong>multiplicity</strong>: <span id="eq-multiplicity"><span class="math display">\[
+W(\{\nu_j\}) = \frac{\mathcal N!}{\prod_j\nu_j!}\prod_j\omega^{\nu_j}.
+\tag{4.1}\]</span></span></p>
+<p><strong>Statistical entropy.</strong> As the system evolves, the ensemble passes through different mesostates. For <span class="math inline">\(\mathcal N\to\infty\)</span>, the multiplicity is overwhelmingly peaked at a most probable mesostate <span class="math inline">\(\{\tilde\nu_j\}\)</span>, which therefore describes equilibrium. The second law says that equilibrium maximizes entropy. This suggests that entropy is a monotonic function of the multiplicity. Entropy is additive over independent systems while multiplicities multiply, so the function must be a logarithm: <span id="eq-boltzmann-ensemble"><span class="math display">\[
+S_{\mathcal{N}} = k_{\mathrm{B}}\ln W(\{\tilde\nu_j\}).
+\tag{4.2}\]</span></span> The constant <span class="math inline">\(k_{\mathrm{B}}\)</span> converts the dimensionless logarithm into thermal units (J K<span class="math inline">\(^{-1}\)</span>).</p>
+<section id="the-gibbs-entropy" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="the-gibbs-entropy"><span class="header-section-number">4.2.1</span> The Gibbs entropy</h3>
+<p>The entropy per system is <span class="math inline">\(S = S_{\mathcal{N}}/\mathcal N\)</span>. Using Stirling’s approximation <span class="math inline">\(\ln\nu! \approx\nu\ln\nu-\nu\)</span> and writing <span class="math inline">\(P_j = \tilde\nu_j/\mathcal N\)</span> for the probability that a system is in cell <span class="math inline">\(j\)</span>, <span class="math display">\[
+S = -k_{\mathrm{B}}\sum_jP_j\ln P_j + k_{\mathrm{B}}\ln\omega .
+\]</span> Introduce the probability density <span class="math inline">\(\rho_j = P_j/\omega\)</span> and let the cells become infinitesimal, <span class="math inline">\(\omega\to\mathrm{d}\Gamma\)</span>: <span id="eq-gibbs-entropy-continuous"><span class="math display">\[
+S = -k_{\mathrm{B}}\int_{\Omega_\Gamma}\rho(\mathbf x)\ln\rho(\mathbf x)\,\mathrm{d}\Gamma,\qquad \int_{\Omega_\Gamma}\rho(\mathbf x)\,\mathrm{d}\Gamma = 1 .
+\tag{4.3}\]</span></span> This is the <strong>Gibbs entropy</strong>. Note that <span class="math inline">\(\rho\)</span> has units of inverse phase-space volume, so the argument of the logarithm is not dimensionless; we fix this below with Planck’s constant.</p>
+<p>The Gibbs entropy is formally identical to Shannon’s information entropy. Jaynes <span class="citation" data-cites="Jaynes1957">(<a href="../references.html#ref-Jaynes1957" role="doc-biblioref">Jaynes 1957</a>)</span> turned this into an interpretation: the equilibrium distribution is the <em>least biased</em> distribution compatible with what we know (the constraints). Either way, the procedure is the same.</p>
+</section>
+</section>
+<section id="maximum-entropy-and-the-ensembles" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="maximum-entropy-and-the-ensembles"><span class="header-section-number">4.3</span> Maximum entropy and the ensembles</h2>
+<p>The second law says that equilibrium maximizes entropy subject to the constraints. Identifying mesostates (distributions <span class="math inline">\(\rho\)</span>) with thermodynamic states, equilibrium is the distribution <span class="math inline">\(\rho\)</span> that maximizes <a href="#eq-gibbs-entropy-continuous" class="quarto-xref">Equation&nbsp;<span>4.3</span></a> subject to normalization and to whatever constraints define the ensemble.</p>
+<section id="microcanonical-ensemble" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="microcanonical-ensemble"><span class="header-section-number">4.3.1</span> Microcanonical ensemble</h3>
+<p>Isolated systems with fixed <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span>, <span class="math inline">\(N\)</span>: the only constraint is normalization. With a Lagrange multiplier <span class="math inline">\(\alpha\)</span>, <span class="math display">\[
+\delta\int[\rho\ln\rho - \alpha\rho]\,\mathrm{d}\Gamma = \int[\ln\rho + 1 - \alpha]\,\delta\rho\,\mathrm{d}\Gamma = 0
+\]</span> for arbitrary <span class="math inline">\(\delta\rho\)</span>, so <span class="math inline">\(\rho\)</span> is constant on <span class="math inline">\(\Omega_\Gamma\)</span>: <span class="math display">\[
+\rho = \frac{1}{\Gamma(U,V,N)},\qquad \Gamma(U,V,N) = \int_{\Omega_\Gamma}\mathrm{d}\Gamma ,
+\]</span> where <span class="math inline">\(\Gamma\)</span> is the phase volume of the energy shell <span class="math inline">\(U-\delta U&lt;H(\mathbf x)&lt;U\)</span>. Substituting into the Gibbs entropy gives <strong>Boltzmann’s formula</strong>: <span id="eq-boltzmann"><span class="math display">\[
+S(U,V,N) = k_{\mathrm{B}}\ln\Gamma(U,V,N).
+\tag{4.4}\]</span></span> This is a fundamental equation in the entropy representation: all thermodynamics follows from it by differentiation.</p>
+</section>
+<section id="canonical-ensemble" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="canonical-ensemble"><span class="header-section-number">4.3.2</span> Canonical ensemble</h3>
+<p>Systems at fixed <span class="math inline">\(V\)</span>, <span class="math inline">\(N\)</span> in thermal contact with a reservoir at temperature <span class="math inline">\(T\)</span>. Now the energy fluctuates, and the extra constraint is the mean energy: <span class="math display">\[
+\int\epsilon(\mathbf x)\rho(\mathbf x)\,\mathrm{d}\Gamma = \bar\epsilon .
+\]</span> (Think of the rest of the ensemble as the reservoir; the ensemble as a whole is isolated.) Maximizing with multipliers for normalization and mean energy gives <span class="math inline">\(\ln\rho = \text{const} - \beta\epsilon(\mathbf x)\)</span>: <span id="eq-canonical"><span class="math display">\[
+\rho(\mathbf x) = \frac{e^{-\beta\epsilon(\mathbf x)}}{Z},\qquad Z(\beta,V,N) = \int e^{-\beta\epsilon(\mathbf x)}\,\mathrm{d}\Gamma .
+\tag{4.5}\]</span></span> <span class="math inline">\(Z\)</span> is the <strong>partition function</strong>. Substituting into the Gibbs entropy, <span class="math display">\[
+S = k_{\mathrm{B}}\beta\bar\epsilon + k_{\mathrm{B}}\ln Z .
+\]</span> The thermodynamic definition <span class="math inline">\(1/T = (\partial S/\partial\bar\epsilon)_{V,N}\)</span> identifies the multiplier: <span class="math inline">\(\beta = 1/k_{\mathrm{B}}T\)</span>. Rearranging, <span class="math inline">\(\bar\epsilon - TS = -k_{\mathrm{B}}T\ln Z\)</span>, so <span id="eq-F-lnZ"><span class="math display">\[
+F(T,V,N) = -k_{\mathrm{B}}T\ln Z(T,V,N),
+\tag{4.6}\]</span></span> the fundamental equation in the Helmholtz representation. Averages follow from derivatives of <span class="math inline">\(\ln Z\)</span>: <span class="math display">\[
+\bar\epsilon = -\frac{\partial\ln Z}{\partial\beta},\qquad P = k_{\mathrm{B}}T\frac{\partial\ln Z}{\partial V},\qquad \mu^{(\mathrm{molec})} = -k_{\mathrm{B}}T\frac{\partial\ln Z}{\partial n}.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Free energy as a constrained maximum of entropy
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Write <span class="math inline">\(F[\rho] = \int\rho\,\epsilon\,\mathrm{d}\Gamma + k_{\mathrm{B}}T\int\rho\ln\rho\,\mathrm{d}\Gamma\)</span>. Minimizing <span class="math inline">\(F[\rho]\)</span> over normalized distributions at fixed <span class="math inline">\(T\)</span> gives exactly <a href="#eq-canonical" class="quarto-xref">Equation&nbsp;<span>4.5</span></a>, and the minimum value is <span class="math inline">\(-k_{\mathrm{B}}T\ln Z\)</span>. This “free-energy functional” will reappear in stochastic thermodynamics (<a href="19-stochastic-thermodynamics.html" class="quarto-xref"><span>Chapter 19</span></a>), where <span class="math inline">\(F[\rho]\)</span> is defined for non-equilibrium distributions too.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="the-classical-ideal-gas" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="the-classical-ideal-gas"><span class="header-section-number">4.4</span> The classical ideal gas</h2>
+<section id="canonical-treatment" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="canonical-treatment"><span class="header-section-number">4.4.1</span> Canonical treatment</h3>
+<p>For <span class="math inline">\(n\)</span> non-interacting point particles of mass <span class="math inline">\(m\)</span> in a volume <span class="math inline">\(V\)</span>, <span class="math inline">\(H = \sum_{i=1}^{3n}p_i^2/2m\)</span>. The partition function factorizes: <span class="math display">\[
+Z = \int_V\mathrm{d}^{3n}q\int\mathrm{d}^{3n}p\,e^{-\beta\sum p_i^2/2m} = V^n\left(\frac{2\pi m}{\beta}\right)^{3n/2} .
+\]</span> The momentum integrals extend over the whole real line: in contact with a reservoir, arbitrarily large energies are possible, though exponentially improbable. Then <span class="math display">\[
+F = -nk_{\mathrm{B}}T\left[\ln V + \tfrac32\ln(2\pi mk_{\mathrm{B}}T)\right],
+\]</span> from which <span class="math display">\[
+P = -\left(\frac{\partial F}{\partial V}\right)_{T,n} = \frac{nk_{\mathrm{B}}T}{V},\qquad \bar\epsilon = F + TS = \tfrac32nk_{\mathrm{B}}T .
+\]</span> In molar terms (<span class="math inline">\(n = N\,N_{\mathrm{A}}\)</span>, <span class="math inline">\(nk_{\mathrm{B}} = NR\)</span>): <span class="math inline">\(PV = NRT\)</span> and <span class="math inline">\(U = \frac32NRT\)</span>. The thermal and caloric equations of state of the ideal gas have been derived from mechanics plus the postulate of equal a priori probabilities.</p>
+</section>
+<section id="microcanonical-treatment" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="microcanonical-treatment"><span class="header-section-number">4.4.2</span> Microcanonical treatment</h3>
+<p>At fixed energy <span class="math inline">\(U\)</span>, the region <span class="math inline">\(\Omega_\Gamma\)</span> is the product of <span class="math inline">\(V^n\)</span> in configuration space and a thin spherical shell of radius <span class="math inline">\(\sqrt{2mU}\)</span> in the <span class="math inline">\(3n\)</span>-dimensional momentum space. In high dimension, the volume of a ball is concentrated near its surface, so the shell volume may be replaced by the ball volume, <span class="math inline">\(\pi^{3n/2}(2mU)^{3n/2}/(3n/2)!\)</span>: <span class="math display">\[
+\Gamma = V^n\frac{(2\pi mU)^{3n/2}}{(3n/2)!},\qquad
+S = nk_{\mathrm{B}}\left\{\ln\left[V\left(\frac{4\pi mU}{3n}\right)^{3/2}\right] + \frac32\right\} .
+\]</span> From <span class="math inline">\(1/T = \partial S/\partial U\)</span> and <span class="math inline">\(P/T = \partial S/\partial V\)</span> we recover <span class="math inline">\(U = \frac32nk_{\mathrm{B}}T\)</span> and <span class="math inline">\(PV = nk_{\mathrm{B}}T\)</span>: the two ensembles agree in the thermodynamic limit.</p>
+</section>
+</section>
+<section id="two-defects-and-their-quantum-repair" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="two-defects-and-their-quantum-repair"><span class="header-section-number">4.5</span> Two defects and their quantum repair</h2>
+<p>The expressions above have two problems.</p>
+<ol type="1">
+<li><strong>Units.</strong> The arguments of the logarithms have dimensions (of phase-space volume). Phase-space volume must be measured in some unit, and classical mechanics provides none.</li>
+<li><strong>Extensivity (the Gibbs paradox).</strong> If we double the system, <span class="math inline">\(V\to2V\)</span>, <span class="math inline">\(n\to2n\)</span>, the entropy does not double, because of the <span class="math inline">\(n\ln V\)</span> term. Equivalently, the entropy of mixing of two samples of the <em>same</em> gas would not be zero.</li>
+</ol>
+<p>Quantum mechanics fixes both. The uncertainty principle implies that each quantum state occupies a phase-space volume <span class="math inline">\(h^{3n}\)</span> (made precise in <a href="05-quantum-statistical-mechanics.html" class="quarto-xref"><span>Chapter 5</span></a>). And identical particles are <strong>indistinguishable</strong>: permuting them does not produce a new microstate, so classical counting overestimates the number of states by <span class="math inline">\(n!\)</span>. The corrected counting is <span class="math display">\[
+S = k_{\mathrm{B}}\ln\frac{\Gamma}{h^{3n}n!},\qquad Z = \frac{1}{n!\,h^{3n}}\int e^{-\beta H}\,\mathrm{d}\Gamma .
+\]</span> For the ideal gas, using Stirling’s formula, <span id="eq-sackur-tetrode"><span class="math display">\[
+S = nk_{\mathrm{B}}\left\{\ln\left[\frac{V}{n}\left(\frac{4\pi mU}{3nh^2}\right)^{3/2}\right] + \frac52\right\},
+\qquad
+F = -nk_{\mathrm{B}}T\left[\ln\frac{V}{n\Lambda^3} + 1\right],
+\tag{4.7}\]</span></span> where <span class="math display">\[
+\Lambda = \frac{h}{\sqrt{2\pi mk_{\mathrm{B}}T}}
+\]</span> is the <strong>thermal de Broglie wavelength</strong>. The first expression is the Sackur–Tetrode equation, now extensive and dimensionally correct.</p>
+</section>
+<section id="sec-mu-statistical" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-mu-statistical"><span class="header-section-number">4.6</span> The chemical potential of an ideal solute</h2>
+<p>Differentiating <a href="#eq-sackur-tetrode" class="quarto-xref">Equation&nbsp;<span>4.7</span></a> with respect to <span class="math inline">\(n\)</span> gives the chemical potential per molecule: <span class="math display">\[
+\mu^{(\mathrm{molec})} = \left(\frac{\partial F}{\partial n}\right)_{T,V} = k_{\mathrm{B}}T\ln\frac{n\Lambda^3}{V}.
+\]</span> It depends on <span class="math inline">\(V\)</span> and <span class="math inline">\(n\)</span> only through the density, as an intensive quantity must, and the argument of the logarithm is dimensionless.</p>
+<p>The same reasoning applies to a molecule with internal structure (vibrations, rotations, conformations) dissolved in a solvent. Let <span class="math inline">\(q_{\mathrm{int}}\)</span> be the partition function of its internal degrees of freedom, including its interaction with the solvent (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>). If solute molecules are dilute enough not to interact, <span class="math inline">\(Z = q^n/n!\)</span> with <span class="math inline">\(q = (V/\Lambda^3)q_{\mathrm{int}}\)</span>, and <span class="math display">\[
+\mu^{(\mathrm{molec})} = -k_{\mathrm{B}}T\ln\frac{q}{n} = k_{\mathrm{B}}T\ln\frac{n\Lambda^3}{Vq_{\mathrm{int}}} .
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Bridge to molar quantities
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Multiply by <span class="math inline">\(N_{\mathrm{A}}\)</span> and write <span class="math inline">\(n/V = N_{\mathrm{A}}c\)</span> (with <span class="math inline">\(c\)</span> in mol per unit volume, see <a href="../appendices/A-units-and-conventions.html" class="quarto-xref"><span>Appendix A</span></a>): <span id="eq-mu-standard-statistical"><span class="math display">\[
+\mu = \mu^\circ + RT\ln\frac{c}{c^\circ},\qquad
+\mu^\circ = -RT\ln\frac{q_{\mathrm{int}}}{N_{\mathrm{A}}c^\circ\Lambda^3}.
+\tag{4.8}\]</span></span> This is the ideal-dilute chemical potential of <a href="03-mixtures-solutions-phases.html" class="quarto-xref"><span>Chapter 3</span></a>, now with a microscopic expression for the standard chemical potential. The term <span class="math inline">\(RT\ln(c/c^\circ)\)</span> is purely entropic (translational freedom). Everything specific to the molecule (its internal energy levels, conformational freedom and solvation) is in <span class="math inline">\(\mu^\circ\)</span>. In my earlier monograph <span class="citation" data-cites="Santillan2014">(<a href="../references.html#ref-Santillan2014" role="doc-biblioref">Santillán 2014</a>)</span> the same result was written per molecule with molecule counts, <span class="math inline">\(\mu = \mu^\circ + k_{\mathrm{B}}T\ln n\)</span>, by choosing the reference concentration <span class="math inline">\(c^\circ = 1/(N_{\mathrm{A}}V)\)</span>. Both forms are correct; only the reference state differs.</p>
+</div>
+</div>
+</section>
+<section id="energy-fluctuations-and-the-equivalence-of-ensembles" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="energy-fluctuations-and-the-equivalence-of-ensembles"><span class="header-section-number">4.7</span> Energy fluctuations and the equivalence of ensembles</h2>
+<p>In the canonical ensemble the energy fluctuates. Differentiating <span class="math inline">\(\ln Z\)</span> twice, <span id="eq-energy-fluct"><span class="math display">\[
+\langle(\Delta\epsilon)^2\rangle = \frac{\partial^2\ln Z}{\partial\beta^2} = -\frac{\partial\bar\epsilon}{\partial\beta} = k_{\mathrm{B}}T^2C_V .
+\tag{4.9}\]</span></span> The variance is proportional to a response function. Positivity of the variance is the stability condition <span class="math inline">\(C_V\ge0\)</span> of <a href="02-formal-structure.html#sec-stability" class="quarto-xref"><span>Section 2.10</span></a>. Since both <span class="math inline">\(\bar\epsilon\)</span> and <span class="math inline">\(C_V\)</span> are extensive (<span class="math inline">\(\propto n\)</span>), <span id="eq-relative-fluct"><span class="math display">\[
+\frac{\sqrt{\langle(\Delta\epsilon)^2\rangle}}{\bar\epsilon}\sim\frac{1}{\sqrt n}.
+\tag{4.10}\]</span></span> For <span class="math inline">\(n\sim10^{23}\)</span> the relative fluctuations are <span class="math inline">\(\sim10^{-12}\)</span>, utterly negligible: the canonical distribution of energy is so sharply peaked that it is practically microcanonical. This is the <strong>equivalence of ensembles</strong> in the thermodynamic limit. For a single protein, or the 10–100 copies of a transcription factor in a bacterium, <span class="math inline">\(1/\sqrt n\)</span> is not small. This is why Part V is needed.</p>
+<div id="fig-ch04-fluctuations" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch04-fluctuations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch04-fluctuations.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch04-fluctuations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Relative fluctuations scale as <span class="math inline">\(1/\sqrt n\)</span> (<a href="#eq-relative-fluct" class="quarto-xref">Equation&nbsp;<span>4.10</span></a>). They are negligible for macroscopic samples but of order 10–100 % for the molecule numbers typical of regulatory proteins in a cell.
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch04-energy-concentration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch04-energy-concentration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch04-energy-concentration.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch04-energy-concentration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: Canonical distribution of the total energy of <span class="math inline">\(N\)</span> classical ideal-gas molecules, scaled by its mean. The relative width falls as <span class="math inline">\(\sqrt{2/3N}\)</span>; for a macroscopic system the canonical energy is as sharp as the microcanonical one, which is why the ensembles agree.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-equipartition-theorem" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="the-equipartition-theorem"><span class="header-section-number">4.8</span> The equipartition theorem</h2>
+<p>Suppose the Hamiltonian is quadratic in some coordinate or momentum <span class="math inline">\(x_j\)</span>: <span class="math inline">\(H = a\,x_j^2 + H'\)</span>, with <span class="math inline">\(H'\)</span> independent of <span class="math inline">\(x_j\)</span>. Then in the canonical ensemble <span class="math display">\[
+\left\langle x_j\frac{\partial H}{\partial x_j}\right\rangle = \frac{\int x_j\,\partial_{x_j}H\,e^{-\beta H}\,\mathrm{d}\Gamma}{Z} = k_{\mathrm{B}}T,
+\]</span> by integration by parts: <span class="math inline">\(x_j\partial_{x_j}H\,e^{-\beta H} = -\beta^{-1}x_j\partial_{x_j}e^{-\beta H}\)</span>, and the boundary terms vanish because <span class="math inline">\(e^{-\beta H}\)</span> decays faster than <span class="math inline">\(x_j\)</span> grows. Since <span class="math inline">\(x_j\partial_{x_j}H = 2ax_j^2\)</span>, <span class="math display">\[
+\langle a\,x_j^2\rangle = \tfrac12k_{\mathrm{B}}T .
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Equipartition
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In classical equilibrium, every quadratic term in the Hamiltonian contributes <span class="math inline">\(\frac12k_{\mathrm{B}}T\)</span> (molar: <span class="math inline">\(\frac12RT\)</span>) to the mean energy.</p>
+</div>
+</div>
+<p>More generally, for a Hamiltonian <span class="math inline">\(H = K(p)+V(q)\)</span> with <span class="math inline">\(K\)</span> and <span class="math inline">\(V\)</span> homogeneous quadratic forms in <span class="math inline">\(f\)</span> momenta and <span class="math inline">\(f\)</span> coordinates, Euler’s theorem gives <span class="math inline">\(\sum_jp_j\partial K/\partial p_j = 2K\)</span> and hence <span class="math inline">\(\langle K\rangle = \frac f2k_{\mathrm{B}}T\)</span>, <span class="math inline">\(\langle V\rangle = \frac f2k_{\mathrm{B}}T\)</span>.</p>
+<p>Equipartition is the classical basis of many biophysical estimates. An optical trap of stiffness <span class="math inline">\(\kappa\)</span> holding a bead satisfies <span class="math inline">\(\frac12\kappa\langle x^2\rangle = \frac12k_{\mathrm{B}}T\)</span>, which is how traps are calibrated. A bond of stiffness <span class="math inline">\(10^3\)</span> N m<span class="math inline">\(^{-1}\)</span> fluctuates by <span class="math inline">\(\sqrt{k_{\mathrm{B}}T/\kappa}\approx 2\)</span> pm.</p>
+</section>
+<section id="the-classical-crystal-and-its-failure" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="the-classical-crystal-and-its-failure"><span class="header-section-number">4.9</span> The classical crystal and its failure</h2>
+<p>A crystal of <span class="math inline">\(N\)</span> atoms oscillating about their equilibrium positions has <span class="math display">\[
+H = \sum_{i=1}^{3n}\frac{p_i^2}{2m} + V(q_1,\dots,q_{3n}),\qquad
+V\approx\frac12\sum_{i,j}\left(\frac{\partial^2V}{\partial q_i\partial q_j}\right)_0q_iq_j
+\]</span> in the harmonic approximation (the linear term vanishes at mechanical equilibrium). The Hamiltonian is quadratic in <span class="math inline">\(6n\)</span> variables, so <span class="math inline">\(U = 3nk_{\mathrm{B}}T = 3NRT\)</span> and the molar heat capacity is <span class="math display">\[
+c_V = 3R\approx25\ \text{J mol}^{-1}\text{K}^{-1},
+\]</span> the <strong>law of Dulong and Petit</strong>. It holds well for many solids at room temperature, but fails badly at low temperature, where experiments show <span class="math inline">\(c_V\propto T^3\)</span>. A temperature-independent heat capacity also contradicts the third law, which requires <span class="math inline">\(c_V\to0\)</span> as <span class="math inline">\(T\to0\)</span>. This failure, like the Gibbs paradox, signals that classical mechanics is not the right microscopic theory: degrees of freedom “freeze out” when <span class="math inline">\(k_{\mathrm{B}}T\)</span> is small compared with their level spacing. The resolution, by Einstein and Debye, is in <a href="05-quantum-statistical-mechanics.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
+</section>
+<section id="the-maxwellboltzmann-distribution" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="the-maxwellboltzmann-distribution"><span class="header-section-number">4.10</span> The Maxwell–Boltzmann distribution</h2>
+<p>Integrating the canonical distribution over all coordinates and all momenta but one particle’s gives the distribution of that particle’s velocity: <span class="math display">\[
+p(\mathbf v)\,\mathrm{d}^3v = \left(\frac{m}{2\pi k_{\mathrm{B}}T}\right)^{3/2}e^{-m v^2/2k_{\mathrm{B}}T}\,\mathrm{d}^3v .
+\]</span> It holds for molecules in a liquid as much as in a gas, because in classical statistics the momentum and configurational integrals factorize regardless of interactions. A 50 kDa protein at 300 K has a root-mean-square speed <span class="math inline">\(\sqrt{3k_{\mathrm{B}}T/m}\approx 12\)</span> m s<span class="math inline">\(^{-1}\)</span>, but its velocity is randomized by collisions within picoseconds. On longer time scales its motion is diffusive (<a href="17-brownian-motion.html" class="quarto-xref"><span>Chapter 17</span></a>).</p>
+<div id="fig-ch04-maxwell" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch04-maxwell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch04-maxwell.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch04-maxwell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.4: Maxwell–Boltzmann speed distributions at body temperature for molecules of different mass. Heavier molecules move more slowly, but all share the same mean kinetic energy, <span class="math inline">\(\frac32k_{\mathrm{B}}T\)</span>.
+</figcaption>
+</figure>
+</div>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: The free-energy cost of concentrating a metabolite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cells often hold metabolites at concentrations far above those outside. What is the minimum free energy needed to move one mole of an ideal solute from 1 µM to 1 mM at 37 °C? From the ideal-solute chemical potential derived in this chapter, <span class="math inline">\(\mu = \mu^\circ + RT\ln(c/c^\circ)\)</span>, the standard part cancels and <span class="math display">\[
+\Delta\mu = RT\ln\frac{1\ \text{mM}}{1\ \mu\text{M}} = (8.314)(310.15)\ln1000 = 17.8\ \text{kJ mol}^{-1}.
+\]</span> This is purely entropic: it is the reduction in translational freedom, <span class="math inline">\(k_{\mathrm{B}}\ln1000\)</span> per molecule, multiplied by <span class="math inline">\(T\)</span>. It amounts to roughly a third of the free energy of ATP hydrolysis in vivo, which is why one ATP can drive accumulation of a solute by about <span class="math inline">\(10^{8}\)</span>-fold only if the transport mechanism uses it efficiently.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+<section id="summary" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.11</span> Summary</h2>
+<ul>
+<li>Statistical mechanics identifies the entropy with <span class="math inline">\(-k_{\mathrm{B}}\int\rho\ln\rho\)</span> and finds the equilibrium distribution by maximizing it subject to the constraints that define each ensemble.</li>
+<li>Microcanonical: <span class="math inline">\(S = k_{\mathrm{B}}\ln\Gamma\)</span>. Canonical: <span class="math inline">\(\rho\propto e^{-\beta\epsilon}\)</span>, <span class="math inline">\(F = -k_{\mathrm{B}}T\ln Z\)</span>, <span class="math inline">\(\beta = 1/k_{\mathrm{B}}T\)</span>.</li>
+<li>Correct counting requires the factors <span class="math inline">\(h^{3n}\)</span> and <span class="math inline">\(n!\)</span> (quantum mechanics and indistinguishability); with them the entropy is extensive.</li>
+<li>For an ideal solute, <span class="math inline">\(\mu = \mu^\circ + RT\ln(c/c^\circ)\)</span>, with <span class="math inline">\(\mu^\circ\)</span> determined by the molecule’s internal partition function.</li>
+<li>Relative fluctuations scale as <span class="math inline">\(1/\sqrt n\)</span>; the ensembles are equivalent only for large systems.</li>
+<li>Equipartition assigns <span class="math inline">\(\frac12k_{\mathrm{B}}T\)</span> per quadratic term; its failure at low temperature calls for quantum statistics.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">4.12</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Jaynes1957">Jaynes (<a href="../references.html#ref-Jaynes1957" role="doc-biblioref">1957</a>)</span>: the maximum-entropy foundation of the ensembles, short and influential.</li>
+<li><span class="citation" data-cites="Sethna2006">Sethna (<a href="../references.html#ref-Sethna2006" role="doc-biblioref">2006</a>)</span>: a modern, compact graduate text with excellent exercises.</li>
+<li><span class="citation" data-cites="Kardar2007">Kardar (<a href="../references.html#ref-Kardar2007" role="doc-biblioref">2007</a>)</span>: rigorous and economical; good for the classical ideal gas and fluctuations.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="4.13">
+<h2 data-number="4.13" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.13</span> Exercises</h2>
+<ol type="1">
+<li>Starting from <a href="#eq-multiplicity" class="quarto-xref">Equation&nbsp;<span>4.1</span></a> and Stirling’s formula, derive <span class="math inline">\(S = -k_{\mathrm{B}}\sum_jP_j\ln P_j + k_{\mathrm{B}}\ln\omega\)</span>.</li>
+<li>Show that the canonical distribution minimizes the free-energy functional <span class="math inline">\(F[\rho]\)</span> and that <span class="math inline">\(F[\rho] - F_{\mathrm{eq}} = k_{\mathrm{B}}T\,D(\rho\|\rho_{\mathrm{eq}})\ge0\)</span>, where <span class="math inline">\(D\)</span> is the Kullback–Leibler divergence.</li>
+<li>Verify that the volume of a <span class="math inline">\(d\)</span>-dimensional shell of radius <span class="math inline">\(R\)</span> and thickness <span class="math inline">\(\delta R\)</span> divided by the volume of the ball tends to 1 as <span class="math inline">\(d\to\infty\)</span> for any fixed <span class="math inline">\(\delta R/R\)</span>.</li>
+<li>Compute the chemical potential of an ideal gas of diatomic rigid rotors and identify the rotational contribution to <span class="math inline">\(\mu^\circ\)</span>.</li>
+<li><strong>Two-level system.</strong> A molecule has two conformations of energies <span class="math inline">\(0\)</span> and <span class="math inline">\(\varepsilon\)</span>. Compute <span class="math inline">\(Z\)</span>, the mean energy, the heat capacity (Schottky anomaly) and the energy variance, and verify <a href="#eq-energy-fluct" class="quarto-xref">Equation&nbsp;<span>4.9</span></a>.</li>
+<li><strong>Optical trap.</strong> A bead in a trap shows <span class="math inline">\(\langle x^2\rangle = 25\)</span> nm<span class="math inline">\(^2\)</span> at 298 K. What is the trap stiffness?</li>
+<li><strong>Entropy of mixing revisited.</strong> Using <a href="#eq-sackur-tetrode" class="quarto-xref">Equation&nbsp;<span>4.7</span></a>, compute the entropy change upon removing a partition between two samples of (a) different and (b) identical ideal gases at the same <span class="math inline">\(T\)</span> and density.</li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="4.13.1">
+<h3 data-number="4.13.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">4.13.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>[S] Draw <span class="math inline">\(N\)</span> velocities from the Maxwell–Boltzmann distribution, compute the kinetic energy of each sample of <span class="math inline">\(N\)</span> molecules, and verify that its relative standard deviation is <span class="math inline">\(\sqrt{2/3N}\)</span> for <span class="math inline">\(N = 10\)</span> to <span class="math inline">\(10^5\)</span>.</li>
+<li>Find the maximum-entropy distribution over 10 energy levels subject to a fixed mean energy by numerical constrained optimization, and verify that it is the Boltzmann distribution with the <span class="math inline">\(\beta\)</span> fixed by the constraint.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Jaynes1957" class="csl-entry" role="listitem">
+Jaynes, Edwin T. 1957. <span>“Information Theory and Statistical Mechanics.”</span> <em>Physical Review</em> 106: 620–30. <a href="https://doi.org/10.1103/PhysRev.106.620">https://doi.org/10.1103/PhysRev.106.620</a>.
+</div>
+<div id="ref-Kardar2007" class="csl-entry" role="listitem">
+Kardar, Mehran. 2007. <em>Statistical Physics of Particles</em>. Cambridge University Press.
+</div>
+<div id="ref-Santillan2014" class="csl-entry" role="listitem">
+Santillán, Moisés. 2014. <em>Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</em>. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer. <a href="https://doi.org/10.1007/978-3-319-06689-9">https://doi.org/10.1007/978-3-319-06689-9</a>.
+</div>
+<div id="ref-Sethna2006" class="csl-entry" role="listitem">
+Sethna, James P. 2006. <em>Statistical Mechanics: Entropy, Order Parameters, and Complexity</em>. Oxford University Press.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/03-mixtures-solutions-phases.html" class="pagination-link" aria-label="Mixtures, solutions and phase equilibria">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/05-quantum-statistical-mechanics.html" class="pagination-link" aria-label="Quantum statistical mechanics">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/04-classical-statistical-mechanics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

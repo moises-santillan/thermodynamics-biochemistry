@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22&nbsp; Ion channels and membrane transport – Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/23-molecular-motors.html" rel="next">
+<link href="../chapters/21-gene-expression.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/22-ion-channels-transport.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Thermodynamics, Statistical Physics and Stochastic Processes for Biochemistry</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/moises-santillan/thermodynamics-biochemistry" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Equilibrium thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-concepts-and-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Concepts and laws of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-formal-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The formal structure of thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-mixtures-solutions-phases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mixtures, solutions and phase equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical physics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-classical-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Classical statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-quantum-statistical-mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quantum statistical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-interacting-systems-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interacting systems and solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-macromolecules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistical mechanics of macromolecules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Thermodynamics of chemical and biochemical processes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-chemical-equilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chemical equilibrium and biochemical thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-binding-cooperativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Binding, cooperativity and allostery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-self-assembly-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Self-assembly and biological membranes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-electrochemistry-membranes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Electrochemistry and membrane equilibria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Kinetics and irreversible thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-chemical-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chemical kinetics and rate theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-linear-irreversible-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear irreversible thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-nonequilibrium-steady-states.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Nonequilibrium steady states</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Stochastic processes and thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-processes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov processes and the master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-chemical-master-equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The chemical master equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Brownian motion, Langevin and Fokker–Planck equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-time-scale-separation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Time-scale separation and coarse-graining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-stochastic-thermodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Stochastic thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Applications to biochemistry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-enzymes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Enzymes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-gene-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-ion-channels-transport.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-molecular-motors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/A-units-and-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Units, notation and the molar–molecular bridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/B-mathematical-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Mathematical tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/C-symbols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">List of symbols</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/D-hints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hints and answers to selected exercises</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/E-course-plans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Course plans</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-single-channel" id="toc-a-single-channel" class="nav-link active" data-scroll-target="#a-single-channel"><span class="header-section-number">22.1</span> A single channel</a>
+  <ul class="collapse">
+  <li><a href="#from-diffusion-to-channel-conductance" id="toc-from-diffusion-to-channel-conductance" class="nav-link" data-scroll-target="#from-diffusion-to-channel-conductance"><span class="header-section-number">22.1.1</span> From diffusion to channel conductance</a></li>
+  </ul></li>
+  <li><a href="#many-channels-macroscopic-currents" id="toc-many-channels-macroscopic-currents" class="nav-link" data-scroll-target="#many-channels-macroscopic-currents"><span class="header-section-number">22.2</span> Many channels: macroscopic currents</a>
+  <ul class="collapse">
+  <li><a href="#voltage-dependent-gating" id="toc-voltage-dependent-gating" class="nav-link" data-scroll-target="#voltage-dependent-gating"><span class="header-section-number">22.2.1</span> Voltage-dependent gating</a></li>
+  <li><a href="#the-hodgkinhuxley-model" id="toc-the-hodgkinhuxley-model" class="nav-link" data-scroll-target="#the-hodgkinhuxley-model"><span class="header-section-number">22.2.2</span> The Hodgkin–Huxley model</a></li>
+  </ul></li>
+  <li><a href="#ligand-gated-channels-and-regulation" id="toc-ligand-gated-channels-and-regulation" class="nav-link" data-scroll-target="#ligand-gated-channels-and-regulation"><span class="header-section-number">22.3</span> Ligand-gated channels and regulation</a></li>
+  <li><a href="#thermodynamics-of-passive-transport" id="toc-thermodynamics-of-passive-transport" class="nav-link" data-scroll-target="#thermodynamics-of-passive-transport"><span class="header-section-number">22.4</span> Thermodynamics of passive transport</a></li>
+  <li><a href="#transporters-and-pumps-energy-converters" id="toc-transporters-and-pumps-energy-converters" class="nav-link" data-scroll-target="#transporters-and-pumps-energy-converters"><span class="header-section-number">22.5</span> Transporters and pumps: energy converters</a>
+  <ul class="collapse">
+  <li><a href="#secondary-active-transport" id="toc-secondary-active-transport" class="nav-link" data-scroll-target="#secondary-active-transport"><span class="header-section-number">22.5.1</span> Secondary active transport</a></li>
+  <li><a href="#the-nak-atpase" id="toc-the-nak-atpase" class="nav-link" data-scroll-target="#the-nak-atpase"><span class="header-section-number">22.5.2</span> The Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">22.6</span> Summary</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">22.7</span> Further reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">22.8</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">22.8.1</span> Computational exercises</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/22-ion-channels-transport.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-enzymes.html">Applications to biochemistry</a></li><li class="breadcrumb-item"><a href="../chapters/22-ion-channels-transport.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-channels" class="quarto-section-identifier"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ion channels and membrane transport</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- objectives:start -->
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After working through this chapter you should be able to:</p>
+<ul>
+<li>analyse single-channel records and macroscopic currents;</li>
+<li>derive Boltzmann activation curves for voltage-gated channels;</li>
+<li>reduce ligand-gated channel models and impose thermodynamic consistency;</li>
+<li>compute the dissipation of passive transport;</li>
+<li>analyse secondary active transporters and pumps as free-energy converters.</li>
+</ul>
+</div>
+</div>
+<!-- objectives:end -->
+<p>Membranes separate the cell from its environment and organelles from the cytoplasm. They are almost impermeable to ions and polar molecules (<a href="06-interacting-systems-solutions.html" class="quarto-xref"><span>Chapter 6</span></a>), so every flux across them is mediated by proteins. <strong>Channels</strong> open a passive pathway down the electrochemical gradient. <strong>Transporters</strong> couple the movement of one solute to another. <strong>Pumps</strong> couple transport to a chemical reaction such as ATP hydrolysis. This chapter treats all three with the methods of the book <span class="citation" data-cites="Santillan2014 Hille2001">(<a href="../references.html#ref-Santillan2014" role="doc-biblioref">Santillán 2014</a>, Ch. 9; <a href="../references.html#ref-Hille2001" role="doc-biblioref">Hille 2001</a>)</span>. Channels gate stochastically, so single-channel currents are telegraph signals. Many channels produce smooth macroscopic currents. Ligands and voltage regulate gating. Transporters and pumps are energy converters whose thermodynamic limits follow from <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a> and <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>.</p>
+<section id="a-single-channel" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="a-single-channel"><span class="header-section-number">22.1</span> A single channel</h2>
+<p>A channel is a protein with a pore that is either <strong>open</strong> (<span class="math inline">\(O\)</span>) or <strong>closed</strong> (<span class="math inline">\(C\)</span>). It switches stochastically with propensities <span class="math inline">\(k_{co}\)</span> (<span class="math inline">\(C\to O\)</span>) and <span class="math inline">\(k_{oc}\)</span> (<span class="math inline">\(O\to C\)</span>). This is the two-state process of <a href="15-markov-processes.html" class="quarto-xref"><span>Chapter 15</span></a>:</p>
+<ul>
+<li>The open probability relaxes to <span class="math inline">\(\bar P_O = k_{co}/(k_{co}+k_{oc})\)</span> at rate <span class="math inline">\(k_{co}+k_{oc}\)</span>.</li>
+<li>Open and closed dwell times are exponentially distributed with means <span class="math inline">\(1/k_{oc}\)</span> and <span class="math inline">\(1/k_{co}\)</span>.</li>
+</ul>
+<p>When the channel is open, ions flow through it. For an ion with electrochemical driving force <span class="math inline">\(\Delta\tilde\mu = zF(V_m - E_X)\)</span> (<a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>), the single-channel current in the ohmic approximation is <span class="math display">\[
+i = g\,(V_m - E_X),
+\]</span> with single-channel conductance <span class="math inline">\(g\)</span> typically 1–300 pS. At 100 mV driving force, a 10 pS channel passes 1 pA, about <span class="math inline">\(6\times10^6\)</span> ions per second. A patch-clamp recording of a single channel is therefore a <strong>random telegraph signal</strong>, switching between <span class="math inline">\(0\)</span> and <span class="math inline">\(i\)</span>. The dwell-time histograms of such recordings are the primary data of channel kinetics. Multi-exponential dwell-time distributions reveal additional closed or open substates, and the number of exponential components gives the minimal number of states in a Markov model (Exercise 5 of <a href="15-markov-processes.html" class="quarto-xref"><span>Chapter 15</span></a>).</p>
+<div id="fig-ch22-single-channel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch22-single-channel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch22-single-channel.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch22-single-channel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;22.1: Left: simulated patch-clamp record of one channel with brief openings (<span class="math inline">\(k_{co} = 0.4\)</span> ms<span class="math inline">\(^{-1}\)</span>, <span class="math inline">\(k_{oc} = 3\)</span> ms<span class="math inline">\(^{-1}\)</span>, unitary current <span class="math inline">\(-2\)</span> pA, recording noise added; inward current downward). Right: open-time histogram on a logarithmic axis; a single straight line signals a single open state.
+</figcaption>
+</figure>
+</div>
+<section id="from-diffusion-to-channel-conductance" class="level3" data-number="22.1.1">
+<h3 data-number="22.1.1" class="anchored" data-anchor-id="from-diffusion-to-channel-conductance"><span class="header-section-number">22.1.1</span> From diffusion to channel conductance</h3>
+<p>Where does <span class="math inline">\(g\)</span> come from? The simplest picture (<a href="17-brownian-motion.html" class="quarto-xref"><span>Chapter 17</span></a>) treats the pore as a narrow cylinder of diffusive conductance <span class="math inline">\(\mathcal G = Da/\ell\)</span> joining two well-mixed compartments, outside (<span class="math inline">\(o\)</span>) and inside (<span class="math inline">\(i\)</span>). Without a field, the mean molar flux into the cell is <span class="math inline">\(\mathcal G(c_o - c_i)\)</span>, Fick’s law for the pore. If the ion carries charge <span class="math inline">\(z\)</span> and the membrane potential drops by <span class="math inline">\(\Delta\phi = \phi_o - \phi_i\)</span> across the pore, a single symmetric barrier in the middle of the pore multiplies the inward and outward one-way fluxes by <span class="math inline">\(e^{\pm zF\Delta\phi/2RT}\)</span>: <span class="math display">\[
+J_{\mathrm{in}} = \mathcal G\left(c_oe^{zF\Delta\phi/2RT} - c_ie^{-zF\Delta\phi/2RT}\right),
+\]</span> which vanishes at the Nernst potential and is linear in <span class="math inline">\(\Delta\phi\)</span> near it. This single-barrier model (Eyring rate theory for permeation) is the discrete analogue of the GHK flux equation. Multi-barrier and multi-site models explain saturation of conductance with concentration and the single-file behaviour of K<span class="math inline">\(^+\)</span> channels.</p>
+</section>
+</section>
+<section id="many-channels-macroscopic-currents" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="many-channels-macroscopic-currents"><span class="header-section-number">22.2</span> Many channels: macroscopic currents</h2>
+<p>A membrane patch or cell contains <span class="math inline">\(N\)</span> identical, independent channels. The number of open channels is binomial (<a href="15-markov-processes.html" class="quarto-xref"><span>Chapter 15</span></a>): <span class="math display">\[
+P(n_O) = \binom{N}{n_O}\bar P_O^{\,n_O}(1-\bar P_O)^{N-n_O},\qquad\langle n_O\rangle = N\bar P_O,\qquad \mathrm{CV} = \sqrt{\frac{1-\bar P_O}{N\bar P_O}} .
+\]</span> The mean obeys the deterministic equation <span class="math display">\[
+\frac{\mathrm d\langle n_O\rangle}{\mathrm dt} = k_{co}(N - \langle n_O\rangle) - k_{oc}\langle n_O\rangle ,
+\]</span> and the macroscopic current is <span id="eq-macroscopic-current"><span class="math display">\[
+I(t) = \langle n_O\rangle(t)\,g\,(V_m - E_X) = G_{\mathrm{max}}P_O(t)(V_m - E_X),
+\tag{22.1}\]</span></span> where <span class="math inline">\(G_{\mathrm{max}} = Ng\)</span>. For <span class="math inline">\(N\sim10^3\)</span>–<span class="math inline">\(10^5\)</span> channels per cell, fluctuations are small, and the current is effectively deterministic. Hodgkin and Huxley’s description of the action potential is this macroscopic limit. The fluctuations are not useless: <strong>noise analysis</strong> of macroscopic currents measures <span class="math inline">\(N\)</span> and <span class="math inline">\(g\)</span> separately. Since <span class="math inline">\(\operatorname{Var}(I) = i\langle I\rangle - \langle I\rangle^2/N\)</span>, a parabola fit of variance against mean current gives both.</p>
+<div id="fig-ch22-macroscopic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch22-macroscopic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch22-macroscopic.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch22-macroscopic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;22.2: Response of <span class="math inline">\(N\)</span> channels to a sudden change that allows them to open (all closed at <span class="math inline">\(t = 0\)</span>). The fraction open fluctuates around the deterministic relaxation (black), which becomes the smooth macroscopic current when <span class="math inline">\(N\)</span> is large.
+</figcaption>
+</figure>
+</div>
+<section id="voltage-dependent-gating" class="level3" data-number="22.2.1">
+<h3 data-number="22.2.1" class="anchored" data-anchor-id="voltage-dependent-gating"><span class="header-section-number">22.2.1</span> Voltage-dependent gating</h3>
+<p>Voltage-gated channels contain charged sensors that move in the membrane field when the channel opens. If opening moves an effective gating charge <span class="math inline">\(z_g e\)</span> across the potential <span class="math inline">\(V_m\)</span>, the free-energy difference between open and closed states is <span class="math inline">\(\Delta G_{CO}(V_m) = \Delta G^\circ_{CO} - z_gFV_m\)</span>, and at equilibrium <span class="math display">\[
+\bar P_O(V_m) = \frac{1}{1 + e^{-z_gF(V_m - V_{1/2})/RT}},\qquad V_{1/2} = \frac{\Delta G^\circ_{CO}}{z_gF}.
+\]</span> This Boltzmann curve, with <span class="math inline">\(z_g\approx12\)</span>–13 for Shaker K<span class="math inline">\(^+\)</span> channels, makes the open probability extremely steep in voltage. Transition rates also depend on voltage through the barrier, <span class="math inline">\(k_{co}\propto e^{\delta z_gFV_m/RT}\)</span> and <span class="math inline">\(k_{oc}\propto e^{-(1-\delta)z_gFV_m/RT}\)</span>, where <span class="math inline">\(\delta\)</span> locates the barrier along the field. Coupling this voltage-dependent gating to <a href="#eq-macroscopic-current" class="quarto-xref">Equation&nbsp;<span>22.1</span></a> and to the membrane’s capacitance yields the Hodgkin–Huxley equations <span class="citation" data-cites="HodgkinHuxley1952">(<a href="../references.html#ref-HodgkinHuxley1952" role="doc-biblioref">Hodgkin and Huxley 1952</a>)</span> and the action potential.</p>
+<div id="fig-ch22-gating" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch22-gating-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch22-gating.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch22-gating-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;22.3: Boltzmann activation curves of voltage-gated channels with <span class="math inline">\(V_{1/2} = -30\)</span> mV at 310 K. The larger the gating charge <span class="math inline">\(z_g\)</span>, the steeper the voltage dependence.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-hodgkinhuxley-model" class="level3" data-number="22.2.2">
+<h3 data-number="22.2.2" class="anchored" data-anchor-id="the-hodgkinhuxley-model"><span class="header-section-number">22.2.2</span> The Hodgkin–Huxley model</h3>
+<p>Hodgkin and Huxley described the squid axon membrane as a capacitor <span class="math inline">\(C_m\)</span> in parallel with three conductances. Charge conservation for a patch of membrane gives <span id="eq-hh-voltage"><span class="math display">\[
+C_m\frac{\mathrm dV_m}{\mathrm dt} = -\bar g_{\mathrm{Na}}m^3h\,(V_m - E_{\mathrm{Na}}) - \bar g_{\mathrm{K}}n^4\,(V_m - E_{\mathrm{K}}) - g_L(V_m - E_L) + I_{\mathrm{ext}},
+\tag{22.2}\]</span></span> where <span class="math inline">\(\bar g\)</span> are maximal conductances per unit area and <span class="math inline">\(E\)</span> the Nernst (or reversal) potentials of <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>.</p>
+<p>The <strong>gating variables</strong> <span class="math inline">\(m\)</span>, <span class="math inline">\(h\)</span> and <span class="math inline">\(n\)</span> are exactly the open probabilities of two-state processes (<a href="15-markov-processes.html" class="quarto-xref"><span>Chapter 15</span></a>) with voltage-dependent propensities: <span id="eq-hh-gates"><span class="math display">\[
+\frac{\mathrm dx}{\mathrm dt} = \alpha_x(V_m)(1-x) - \beta_x(V_m)\,x,\qquad x\in\{m,h,n\},
+\tag{22.3}\]</span></span> so that at fixed voltage each relaxes to <span class="math inline">\(x_\infty = \alpha_x/(\alpha_x+\beta_x)\)</span> with time constant <span class="math inline">\(\tau_x = 1/(\alpha_x+\beta_x)\)</span>. The powers have a probabilistic reading. A K<span class="math inline">\(^+\)</span> channel conducts only when all four of its independent voltage sensors are in the permissive state, which has probability <span class="math inline">\(n^4\)</span>. A Na<span class="math inline">\(^+\)</span> channel needs three activation gates (<span class="math inline">\(m^3\)</span>) and the absence of the inactivation particle (<span class="math inline">\(h\)</span>). The structure of the channel proteins, a tetramer for K<span class="math inline">\(_{\mathrm{V}}\)</span> channels and four homologous domains for Na<span class="math inline">\(_{\mathrm{V}}\)</span>, later confirmed this picture qualitatively, although the real gating schemes are more cooperative. With <span class="math inline">\(N\)</span> channels, <a href="#eq-hh-voltage" class="quarto-xref">Equation&nbsp;<span>22.2</span></a> is the deterministic, large-<span class="math inline">\(N\)</span> limit of the stochastic gating of <a href="16-chemical-master-equation.html" class="quarto-xref"><span>Chapter 16</span></a>; in small axons and dendrites, channel noise makes spike timing measurably random.</p>
+<p><strong>How the action potential arises.</strong> Three time scales do the work:</p>
+<ol type="1">
+<li><strong>Fast activation of Na<span class="math inline">\(^+\)</span> channels.</strong> A small depolarization increases <span class="math inline">\(m\)</span> within a fraction of a millisecond. Na<span class="math inline">\(^+\)</span> entry depolarizes the membrane further, which opens more Na<span class="math inline">\(^+\)</span> channels: positive feedback drives <span class="math inline">\(V_m\)</span> towards <span class="math inline">\(E_{\mathrm{Na}}\)</span>.</li>
+<li><strong>Slower inactivation.</strong> Over about a millisecond, <span class="math inline">\(h\)</span> falls and shuts the Na<span class="math inline">\(^+\)</span> conductance even though the membrane stays depolarized.</li>
+<li><strong>Delayed K<span class="math inline">\(^+\)</span> activation.</strong> <span class="math inline">\(n\)</span> rises on a similar time scale, and the K<span class="math inline">\(^+\)</span> current repolarizes the membrane, briefly overshooting towards <span class="math inline">\(E_{\mathrm{K}}\)</span>. Until <span class="math inline">\(h\)</span> recovers, a second spike cannot be triggered (the refractory period).</li>
+</ol>
+<p>Mathematically, the resting state loses stability when the depolarizing stimulus is large enough, and the trajectory makes a large excursion before returning: the membrane is an <strong>excitable</strong> system. Under sustained current, the excursions repeat as a limit cycle, like the oscillator of <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>.</p>
+<p><strong>Energetics.</strong> Each spike lets Na<span class="math inline">\(^+\)</span> in and K<span class="math inline">\(^+\)</span> out down their electrochemical gradients. The free energy dissipated is replaced by the Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase at 3 Na<span class="math inline">\(^+\)</span> per ATP (next section). The minimum Na<span class="math inline">\(^+\)</span> charge needed to depolarize the membrane by <span class="math inline">\(\Delta V\)</span> is <span class="math inline">\(C_m\Delta V\)</span>, about 0.1 µC cm<span class="math inline">\(^{-2}\)</span> for a 100 mV spike. In the original squid model at 6.3 °C, the Na<span class="math inline">\(^+\)</span> and K<span class="math inline">\(^+\)</span> currents overlap strongly, and the Na<span class="math inline">\(^+\)</span> entry computed from <a href="#eq-hh-voltage" class="quarto-xref">Equation&nbsp;<span>22.2</span></a> is about an order of magnitude larger than this minimum. Mammalian axons have faster inactivation and delayed K<span class="math inline">\(^+\)</span> activation, and come much closer to the minimum <span class="citation" data-cites="Alle2009">(<a href="../references.html#ref-Alle2009" role="doc-biblioref">Alle et al. 2009</a>)</span>. This is a vivid case of the general principle of <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>: the same function, here a spike, can be bought with more or less dissipation, and evolution has optimized the cost where it matters.</p>
+<div id="fig-ch22-hodgkin-huxley" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch22-hodgkin-huxley-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch22-hodgkin-huxley.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch22-hodgkin-huxley-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;22.4: Action potential of the Hodgkin–Huxley model (squid axon parameters at 6.3 °C, 1 ms stimulus of 10 µA cm<span class="math inline">\(^{-2}\)</span>). Top: membrane potential, which approaches but does not reach <span class="math inline">\(E_{\mathrm{Na}}\)</span> and undershoots towards <span class="math inline">\(E_{\mathrm{K}}\)</span>. Bottom: the Na<span class="math inline">\(^+\)</span> conductance rises and inactivates within about a millisecond; the K<span class="math inline">\(^+\)</span> conductance rises later and repolarizes the membrane. The overlap of the two currents sets the metabolic cost of the spike.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="ligand-gated-channels-and-regulation" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="ligand-gated-channels-and-regulation"><span class="header-section-number">22.3</span> Ligand-gated channels and regulation</h2>
+<p>Synaptic transmission, chemosensation and second-messenger signalling all require changing a membrane current within milliseconds. Of the factors in <a href="#eq-macroscopic-current" class="quarto-xref">Equation&nbsp;<span>22.1</span></a>, the channel number changes only through synthesis or trafficking (minutes or longer), the single-channel conductance is fixed by the structure of the pore, and the reversal potential is fixed by gradients that take a long time to rebuild. What can change quickly is the open probability, and the most common way of changing it is the binding of a ligand: a neurotransmitter, a cyclic nucleotide, Ca<span class="math inline">\(^{2+}\)</span> or a lipid.</p>
+<p>The minimal model crosses the two-state gate with a two-state binding site, giving the four states of <a href="#fig-ch22-four-state" class="quarto-xref">Figure&nbsp;<span>22.5</span></a>: closed or open (<span class="math inline">\(C\)</span>, <span class="math inline">\(O\)</span>), each unbound or bound (<span class="math inline">\(u\)</span>, <span class="math inline">\(b\)</span>). The ligand <span class="math inline">\(L\)</span> acts as an agonist if the bound channel opens more readily. In the simplest version opening is accelerated by a factor <span class="math inline">\(\kappa&gt;1\)</span> in the bound state, closing is unaffected, and binding (propensity <span class="math inline">\(k_+c_L\)</span>) and unbinding (<span class="math inline">\(k_-\)</span>) proceed in both conformations; the callout below shows that thermodynamic consistency forbids taking the unbinding rate to be the same in both.</p>
+<p>The four-state master equation can be reduced, if binding is fast compared with gating, by the quasi-stationary approximation of <a href="18-time-scale-separation.html" class="quarto-xref"><span>Chapter 18</span></a>. Defining <span class="math inline">\(P_O = P_{Ou}+P_{Ob}\)</span>: <span class="math display">\[
+\frac{\mathrm dP_O}{\mathrm dt} = \Lambda_{co}(1-P_O) - \Lambda_{oc}P_O,\qquad
+\Lambda_{oc} = k_{oc},\qquad
+\Lambda_{co} = k_{co}\left[\kappa\frac{c_L}{c_L+K_L} + \frac{K_L}{c_L+K_L}\right],
+\]</span> with <span class="math inline">\(K_L = k_-/k_+\)</span>. The effective opening rate rises hyperbolically from <span class="math inline">\(k_{co}\)</span> to <span class="math inline">\(\kappa k_{co}\)</span> with ligand concentration. The stationary open probability and macroscopic current are bounded: <span class="math display">\[
+\frac{k_{co}}{k_{co}+k_{oc}}\le\bar P_O\le\frac{\kappa k_{co}}{\kappa k_{co}+k_{oc}},\qquad
+I_{\mathrm{min}}\le I\le I_{\mathrm{max}}.
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Thermodynamic consistency of the four-state model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>As stated, the model assumes ligand affinity is the same in open and closed states, while opening is <span class="math inline">\(\kappa\)</span> times faster when bound and closing is unaffected. Detailed balance around the cycle <span class="math inline">\(Cu\to Ou\to Ob\to Cb\to Cu\)</span> (<a href="12-chemical-kinetics.html" class="quarto-xref"><span>Chapter 12</span></a>) then fails unless <span class="math inline">\(\kappa = 1\)</span>. A closed, unpowered channel must satisfy <span class="math display">\[
+\frac{k_{co}}{k_{oc}}\cdot\frac{K_L^{(C)}}{K_L^{(O)}} = \frac{\kappa k_{co}}{k_{oc}},
+\]</span> i.e.&nbsp;a ligand that favours opening must bind the open state <span class="math inline">\(\kappa\)</span>-fold more tightly than the closed state. This is the MWC logic of <a href="09-binding-cooperativity.html" class="quarto-xref"><span>Chapter 9</span></a>. The simple model is a useful kinetic approximation, but a thermodynamically consistent version must let the ligand’s affinity depend on the channel state. Otherwise the model implicitly describes a channel driven by an external energy source.</p>
+</div>
+</div>
+<div id="fig-ch22-four-state" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch22-four-state-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/ch22-four-state.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch22-four-state-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;22.5: Four-state model of a ligand-gated channel: closed (C) or open (O), unbound (u) or bound (b). Thermodynamic consistency (detailed balance around the cycle) requires <span class="math inline">\(k_-^C = \kappa k_-^O\)</span>: a ligand that promotes opening must bind the open state more tightly.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="thermodynamics-of-passive-transport" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="thermodynamics-of-passive-transport"><span class="header-section-number">22.4</span> Thermodynamics of passive transport</h2>
+<p>Passive transport is the simplest nonequilibrium steady state of <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>, with the two sides of the membrane playing the roles of source and sink. Suppose the outside and inside concentrations of a neutral solute are held at <span class="math inline">\(c_o\)</span> and <span class="math inline">\(c_i\)</span> (for an ion, replace <span class="math inline">\(RT\ln(c_o/c_i)\)</span> by the electrochemical difference <span class="math inline">\(\Delta\tilde\mu\)</span> of <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>). With <span class="math inline">\(N\)</span> channels of open probability <span class="math inline">\(\bar P_O\)</span>, the steady inward flux is <span class="math inline">\(J_{\mathrm{in}} = N\bar P_O\mathcal G(c_o-c_i)\)</span>, and every mole that crosses releases <span class="math inline">\(\Delta\mu = RT\ln(c_o/c_i)\)</span> as heat: <span id="eq-channel-dissipation"><span class="math display">\[
+\dot Q = J_{\mathrm{in}}\,\Delta\mu = N\bar P_O\,\mathcal G\,RT\,(c_o - c_i)\ln\frac{c_o}{c_i}\ \ge0 .
+\tag{22.4}\]</span></span> The product <span class="math inline">\((c_o-c_i)\ln(c_o/c_i)\)</span> is positive whatever the sign of the gradient, as the second law requires. The gating machinery, by contrast, contributes nothing to <span class="math inline">\(\dot Q\)</span>: opening and closing interconvert a fixed number of proteins and, absent an energy source coupled to gating, obey detailed balance (<a href="#fig-ch22-four-state" class="quarto-xref">Figure&nbsp;<span>22.5</span></a>).</p>
+<p>The dissipated power is set by the leak, and the leak is what pumps must pay for. A resting neuron with a K<span class="math inline">\(^+\)</span> leak conductance of a few nS and a driving force of 10–20 mV dissipates of order <span class="math inline">\(10^{-12}\)</span> W in that leak alone (current times driving force, about 75 pA × 15 mV), and the Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase must replace every ion that leaks (see the next section). Gating changes <span class="math inline">\(\bar P_O\)</span> and therefore <em>how fast</em> the stored gradient is spent; it never changes the free energy released per ion.</p>
+</section>
+<section id="transporters-and-pumps-energy-converters" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="transporters-and-pumps-energy-converters"><span class="header-section-number">22.5</span> Transporters and pumps: energy converters</h2>
+<section id="secondary-active-transport" class="level3" data-number="22.5.1">
+<h3 data-number="22.5.1" class="anchored" data-anchor-id="secondary-active-transport"><span class="header-section-number">22.5.1</span> Secondary active transport</h3>
+<p>A <strong>symporter</strong> couples the downhill movement of one solute to the uphill movement of another. The Na<span class="math inline">\(^+\)</span>/glucose cotransporter SGLT1 moves 2 Na<span class="math inline">\(^+\)</span> and 1 glucose inward per cycle. The overall process is <span class="math display">\[
+2\,\mathrm{Na}^+_{\mathrm{o}} + \mathrm{Glc}_{\mathrm{o}}\ \rightleftharpoons\ 2\,\mathrm{Na}^+_{\mathrm{i}} + \mathrm{Glc}_{\mathrm{i}},\qquad
+\Delta G = 2F(V_m - E_{\mathrm{Na}}) + RT\ln\frac{[\mathrm{Glc}]_{\mathrm{i}}}{[\mathrm{Glc}]_{\mathrm{o}}}.
+\]</span> At thermodynamic equilibrium of the transporter (<span class="math inline">\(\Delta G = 0\)</span>), the maximal accumulation ratio is <span class="math display">\[
+\frac{[\mathrm{Glc}]_{\mathrm{i}}}{[\mathrm{Glc}]_{\mathrm{o}}}\Big|_{\mathrm{max}} = e^{-2F(V_m-E_{\mathrm{Na}})/RT}.
+\]</span> With <span class="math inline">\(V_m = -70\)</span> mV and <span class="math inline">\(E_{\mathrm{Na}} = +67\)</span> mV at 310 K, this is <span class="math inline">\(e^{10.3}\approx3\times10^4\)</span>. Mechanistically, transporters work by <strong>alternating access</strong>: the protein exposes its binding sites alternately to the two sides. Tight coupling requires that the empty transporter or the transporter with only one substrate bound cannot switch sides. Each leak pathway reduces the degree of coupling <span class="math inline">\(q\)</span> (<a href="13-linear-irreversible-thermodynamics.html" class="quarto-xref"><span>Chapter 13</span></a>) and the achievable accumulation.</p>
+</section>
+<section id="the-nak-atpase" class="level3" data-number="22.5.2">
+<h3 data-number="22.5.2" class="anchored" data-anchor-id="the-nak-atpase"><span class="header-section-number">22.5.2</span> The Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase</h3>
+<p>The sodium pump exports 3 Na<span class="math inline">\(^+\)</span> and imports 2 K<span class="math inline">\(^+\)</span> per ATP hydrolysed, against both gradients. The free energy required per cycle at <span class="math inline">\(V_m = -70\)</span> mV (using the concentrations of <a href="11-electrochemistry-membranes.html" class="quarto-xref"><span>Chapter 11</span></a>) is <span class="math display">\[
+\Delta G_{\mathrm{transport}} = 3F(E_{\mathrm{Na}} - V_m) + 2F(V_m - E_{\mathrm{K}})\approx3(13.2) + 2(1.8)\approx43\ \text{kJ mol}^{-1},
+\]</span> supplied by <span class="math inline">\(\Delta G_{\mathrm{ATP}}\approx50\)</span>–55 kJ mol<span class="math inline">\(^{-1}\)</span> (<a href="08-chemical-equilibrium.html" class="quarto-xref"><span>Chapter 8</span></a>). The pump operates at about 80 % thermodynamic efficiency and is driven forward by a modest net affinity of roughly 10 kJ mol<span class="math inline">\(^{-1}\approx4RT\)</span>. Its kinetic cycle (the Post–Albers scheme) is a driven cycle in the sense of <a href="14-nonequilibrium-steady-states.html" class="quarto-xref"><span>Chapter 14</span></a>, with a cycle affinity of <span class="math inline">\(\Delta G_{\mathrm{ATP}} - \Delta G_{\mathrm{transport}}\)</span>, and its stationary cycle flux can be computed with the matrix-tree theorem. Because it moves net charge (one positive charge out per cycle), the pump is <strong>electrogenic</strong> and contributes directly a few millivolts to <span class="math inline">\(V_m\)</span>.</p>
+<p>The pump, the leak channels and the GHK membrane potential together form a nonequilibrium steady state. Free energy from ATP is converted into ion gradients, which are dissipated by leaks and harnessed by secondary transporters and excitable channels. A large fraction of the resting energy budget of animals, and most of the brain’s, is spent maintaining this steady state.</p>
+<!-- worked:start -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Worked example: Ions through one open channel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A K<span class="math inline">\(^+\)</span> channel with single-channel conductance 20 pS is open in a neuron at <span class="math inline">\(V_m = -70\)</span> mV, with <span class="math inline">\(E_{\mathrm{K}} = -90\)</span> mV. The single-channel current is <span class="math display">\[
+i = g(V_m - E_{\mathrm{K}}) = (20\times10^{-12})(20\times10^{-3}) = 0.40\ \text{pA},
+\]</span> an outward flow of <span class="math inline">\(0.40\times10^{-12}/1.60\times10^{-19} = 2.5\times10^{6}\)</span> ions per second. A typical opening of 2 ms therefore passes about 5000 ions.</p>
+<p>Each ion carries free energy <span class="math inline">\(F(V_m - E_{\mathrm{K}}) = 1.9\)</span> kJ mol<span class="math inline">\(^{-1}\)</span> down its electrochemical gradient. One ATP used by the Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase (50 kJ mol<span class="math inline">\(^{-1}\)</span>) moves 2 K<span class="math inline">\(^+\)</span> in and 3 Na<span class="math inline">\(^+\)</span> out, about 25 times the free energy a single K<span class="math inline">\(^+\)</span> ion releases here. The pump is thermodynamically comfortable at rest, but must work harder after intense activity, when the gradients have partly run down.</p>
+</div>
+</div>
+<!-- worked:end -->
+</section>
+</section>
+<section id="summary" class="level2" data-number="22.6">
+<h2 data-number="22.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">22.6</span> Summary</h2>
+<ul>
+<li>The Hodgkin–Huxley equations combine membrane capacitance with conductances gated by independent two-state particles (<span class="math inline">\(n^4\)</span>, <span class="math inline">\(m^3h\)</span>); fast Na<span class="math inline">\(^+\)</span> activation, slower inactivation and delayed K<span class="math inline">\(^+\)</span> activation produce the action potential, whose metabolic cost depends on how much the currents overlap.</li>
+<li>A single channel is a two-state Markov process; its current is a telegraph signal, and dwell-time statistics reveal its kinetic scheme.</li>
+<li><span class="math inline">\(N\)</span> channels give binomial open-channel numbers and a deterministic macroscopic current <span class="math inline">\(I = G_{\mathrm{max}}P_O(V_m - E_X)\)</span>; noise analysis gives <span class="math inline">\(N\)</span> and <span class="math inline">\(g\)</span>.</li>
+<li>Voltage gating follows a Boltzmann function of <span class="math inline">\(V_m\)</span> with gating charge <span class="math inline">\(z_g\)</span>; ligand gating can be reduced by time-scale separation to effective opening rates, which must respect detailed balance.</li>
+<li>Passive transport dissipates <span class="math inline">\(J\Delta\mu\ge0\)</span>; gating dissipates nothing.</li>
+<li>Transporters and pumps are energy converters whose maximal performance follows from thermodynamics: SGLT1 can concentrate glucose ~<span class="math inline">\(10^4\)</span>-fold; the Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase uses ~80 % of the ATP free energy.</li>
+</ul>
+<!-- further-reading:start -->
+</section>
+<section id="further-reading" class="level2" data-number="22.7">
+<h2 data-number="22.7" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">22.7</span> Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="Hille2001">Hille (<a href="../references.html#ref-Hille2001" role="doc-biblioref">2001</a>)</span>: the standard reference on ion channels.</li>
+<li><span class="citation" data-cites="KeenerSneyd2009">Keener and Sneyd (<a href="../references.html#ref-KeenerSneyd2009" role="doc-biblioref">2009</a>)</span>: models of channels, transporters and excitability.</li>
+<li><span class="citation" data-cites="Hill1977">Hill (<a href="../references.html#ref-Hill1977" role="doc-biblioref">1977</a>)</span>: transporters and pumps as cycles.</li>
+</ul>
+<!-- further-reading:end -->
+</section>
+<section id="exercises" class="level2" data-number="22.8">
+<h2 data-number="22.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">22.8</span> Exercises</h2>
+<ol type="1">
+<li><p>A single channel has <span class="math inline">\(k_{co} = 0.4\)</span> ms<span class="math inline">\(^{-1}\)</span> and <span class="math inline">\(k_{oc} = 3\)</span> ms<span class="math inline">\(^{-1}\)</span> (as in <a href="#fig-ch22-single-channel" class="quarto-xref">Figure&nbsp;<span>22.1</span></a>). Compute <span class="math inline">\(\bar P_O\)</span>, mean open and closed times, and the fraction of time open in a long recording.</p></li>
+<li><p>Derive <span class="math inline">\(\operatorname{Var}(I) = i\langle I\rangle - \langle I\rangle^2/N\)</span> from the binomial distribution and explain how to use it to estimate <span class="math inline">\(N\)</span> and <span class="math inline">\(i\)</span>.</p></li>
+<li><p>For a voltage-gated channel with <span class="math inline">\(z_g = 12\)</span> and <span class="math inline">\(V_{1/2} = -30\)</span> mV, compute the change in <span class="math inline">\(V_m\)</span> that raises <span class="math inline">\(\bar P_O\)</span> from 0.1 to 0.9.</p></li>
+<li><p>Write the four-state master equation for the ligand-gated channel and verify the effective opening rate by the quasi-stationary approximation. Then modify the model so that it satisfies detailed balance, and show that the bounds on <span class="math inline">\(\bar P_O\)</span> are unchanged.</p></li>
+<li><p>Using <a href="#eq-channel-dissipation" class="quarto-xref">Equation&nbsp;<span>22.4</span></a>, compute the heat dissipated per second by <span class="math inline">\(10^4\)</span> open K<span class="math inline">\(^+\)</span> channels of 10 pS at a driving force of 20 mV.</p></li>
+<li><p>Compute the maximum accumulation ratio of a H<span class="math inline">\(^+\)</span>/lactose symporter (1:1) in <em>E. coli</em> with <span class="math inline">\(\Delta\psi = -140\)</span> mV and <span class="math inline">\(\Delta\mathrm{pH} = 0.5\)</span> (inside alkaline).</p></li>
+<li><p>Show that the Na<span class="math inline">\(^+\)</span>/K<span class="math inline">\(^+\)</span>-ATPase would stall (zero net cycle flux) if <span class="math inline">\(\Delta G_{\mathrm{ATP}}\)</span> fell below about 43 kJ mol<span class="math inline">\(^{-1}\)</span>, and discuss what happens to <span class="math inline">\(V_m\)</span> during ischemia.</p></li>
+<li><p>Show that if a channel opens only when four independent subunits are each permissive with probability <span class="math inline">\(n(t)\)</span>, and each subunit is a two-state process, the open probability after a voltage step from rest rises as <span class="math inline">\((1-e^{-t/\tau_n})^4\)</span> when <span class="math inline">\(n(0)\approx0\)</span>. Explain the sigmoidal delay this produces in the K<span class="math inline">\(^+\)</span> current.</p></li>
+<li><p>Estimate the number of Na<span class="math inline">\(^+\)</span> ions entering 1 µm<span class="math inline">\(^2\)</span> of membrane during a spike if the entry is twice the minimum <span class="math inline">\(C_m\Delta V\)</span> (<span class="math inline">\(C_m = 1\)</span> µF cm<span class="math inline">\(^{-2}\)</span>, <span class="math inline">\(\Delta V = 100\)</span> mV), and the ATP needed to pump them out.</p></li>
+</ol>
+<!-- computational:start -->
+<section id="computational-exercises" class="level3" data-number="22.8.1">
+<h3 data-number="22.8.1" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">22.8.1</span> Computational exercises</h3>
+<p>These exercises can be done in any language. Those marked [S] have reference solutions in <code>computational/solutions.py</code> in the book’s repository.</p>
+<ol type="1">
+<li>Simulate a patch containing 20 channels gated by the four-state ligand model, compute the mean current and its variance, and estimate <span class="math inline">\(N\)</span> and <span class="math inline">\(i\)</span> by noise analysis.</li>
+<li>Integrate the Hodgkin–Huxley equations and compute the free energy dissipated by Na<span class="math inline">\(^+\)</span> and K<span class="math inline">\(^+\)</span> currents during one action potential.</li>
+</ol>
+<!-- computational:end -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Alle2009" class="csl-entry" role="listitem">
+Alle, Henrik, Arnd Roth, and Jörg R. P. Geiger. 2009. <span>“Energy-Efficient Action Potentials in Hippocampal Mossy Fibers.”</span> <em>Science</em> 325: 1405–8.
+</div>
+<div id="ref-Hill1977" class="csl-entry" role="listitem">
+Hill, Terrell L. 1977. <em>Free Energy Transduction in Biology</em>. Academic Press.
+</div>
+<div id="ref-Hille2001" class="csl-entry" role="listitem">
+Hille, Bertil. 2001. <em>Ion Channels of Excitable Membranes</em>. 3rd ed. Sinauer.
+</div>
+<div id="ref-HodgkinHuxley1952" class="csl-entry" role="listitem">
+Hodgkin, Alan L., and Andrew F. Huxley. 1952. <span>“A Quantitative Description of Membrane Current and Its Application to Conduction and Excitation in Nerve.”</span> <em>Journal of Physiology</em> 117: 500–544.
+</div>
+<div id="ref-KeenerSneyd2009" class="csl-entry" role="listitem">
+Keener, James, and James Sneyd. 2009. <em>Mathematical Physiology</em>. 2nd ed. Springer.
+</div>
+<div id="ref-Santillan2014" class="csl-entry" role="listitem">
+Santillán, Moisés. 2014. <em>Chemical Kinetics, Stochastic Processes, and Irreversible Thermodynamics</em>. Lecture Notes on Mathematical Modelling in the Life Sciences. Springer. <a href="https://doi.org/10.1007/978-3-319-06689-9">https://doi.org/10.1007/978-3-319-06689-9</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/moises-santillan\.github\.io\/thermodynamics-biochemistry\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/21-gene-expression.html" class="pagination-link" aria-label="Gene expression and its regulation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Gene expression and its regulation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/23-molecular-motors.html" class="pagination-link" aria-label="Molecular motors and free-energy transduction">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Molecular motors and free-energy transduction</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Preprint, version 0.1 · © 2026 Moisés Santillán · Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: MIT</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/edit/main/chapters/22-ion-channels-transport.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/moises-santillan/thermodynamics-biochemistry/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
